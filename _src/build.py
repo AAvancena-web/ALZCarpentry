@@ -54,7 +54,7 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/home/hero.
     ld = {
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
         "name": S["name"], "url": S["domain"] + "/", "telephone": S["phone_tel"], "email": S["email"],
-        "image": S["domain"] + "/assets/img/logo.png", "priceRange": "$$",
+        "image": S["domain"] + "/assets/img/logo.jpg", "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["suburb"],
                     "addressRegion": S["state"], "postalCode": S["postcode"], "addressCountry": "AU"},
         "areaServed": AREAS_PRIMARY + AREAS_SECONDARY,
@@ -106,7 +106,7 @@ def header(p, active=""):
   <div><span class="hide-sm"><a href="mailto:{S['email']}">{S['email']}</a></span><span><a href="tel:{S['phone_tel']}">Call Ali {S['phone']}</a></span></div>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="220" height="80"></a>
+  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.jpg')}" alt="ALZ Carpentry" width="220" height="80"></a>
   <nav class="nav" aria-label="Main">
     {nav('', 'Home', 'home')}
     <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Services {ICON['chev']}</button>
@@ -139,7 +139,7 @@ def footer(p):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="{p.u('')}"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="220" height="80" loading="lazy"></a>
+      <a class="logo" href="{p.u('')}"><img src="{p.u('assets/img/logo.jpg')}" alt="ALZ Carpentry" width="220" height="80" loading="lazy"></a>
       <p>Carpentry, extensions and renovations by Ali and the ALZ team. Based in Greensborough, building across Melbourne's north and north-east for {S['years']} years.</p>
       <p><b style="color:#fff">Licensed &amp; fully insured · Workmanship warranty</b></p>
       <div class="socials">

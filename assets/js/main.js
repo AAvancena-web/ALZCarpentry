@@ -15,7 +15,8 @@
     var btn = dd.querySelector('button');
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var open = dd.classList.toggle('open');
+      var hoverable = window.matchMedia('(hover: hover) and (min-width: 961px)').matches;
+      var open = hoverable ? dd.classList.add('open') || true : dd.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     if (window.matchMedia('(hover: hover) and (min-width: 961px)').matches) {
