@@ -182,7 +182,7 @@ def quote_form(p, title="Get a Free Quote", default="", heading_tag="h2", form_i
   <form action="{S['form_action']}" method="POST">
     <input type="hidden" name="_subject" value="New quote request: alzcarpentrymelb.com.au">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{S['domain']}/thank-you/">
+    <input type="hidden" name="_next" value="{S['domain']}/thank-you/" data-rel="{p.u('thank-you/')}">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="form-grid">
       <div class="field"><label for="{form_id}-name">Name</label><input id="{form_id}-name" name="name" autocomplete="name" required></div>

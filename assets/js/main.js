@@ -37,6 +37,11 @@
     if (v) s.value = v;
   });
 
+  // Send form redirects back to wherever the site is hosted (custom domain or GitHub Pages)
+  document.querySelectorAll('input[name="_next"][data-rel]').forEach(function (i) {
+    i.value = new URL(i.getAttribute('data-rel'), location.href).href;
+  });
+
   // Gallery filters
   var filters = document.querySelector('.filters');
   if (filters) {
