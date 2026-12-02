@@ -105,7 +105,7 @@ def header(p, active=""):
   <div><span>Licensed &amp; fully insured</span><span class="hide-sm">Workmanship warranty</span><span class="hide-sm">{S['years']} years' experience</span></div>
   <div><span class="hide-sm"><a href="mailto:{S['email']}">{S['email']}</a></span><span><a href="tel:{S['phone_tel']}">Call Ali {S['phone']}</a></span></div>
 </div></div>
-<header class="site-header"><div class="wrap">
+<header class="site-header"><div class="progress" aria-hidden="true"></div><div class="wrap">
   <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.jpg')}" alt="ALZ Carpentry" width="220" height="80"></a>
   <nav class="nav" aria-label="Main">
     {nav('', 'Home', 'home')}
@@ -242,7 +242,7 @@ def gallery_items(p, nums, label=True):
         cat, alt = GALLERY[n]
         src = p.u(f"assets/img/gallery/project-{n:02d}.jpg")
         tag = f"<span>{E(GALLERY_CATS[cat])}</span>" if label else ""
-        out.append(f'<a href="{src}" data-cat="{cat}"><img src="{src}" alt="{E(alt)}" loading="lazy" width="500" height="500">{tag}</a>')
+        out.append(f'<a href="{src}" data-cat="{cat}"><img src="{src}" alt="{E(alt)}" loading="lazy" width="500" height="500">{tag}<i class="zoom" aria-hidden="true">+</i></a>')
     return "".join(out)
 
 
@@ -266,6 +266,35 @@ def trust_strip():
         f'<div class="trust-item">{ICON[i]}<div><b>{t}</b><span>{d}</span></div></div>' for i, t, d in items) + "</div></section>"
 
 
+def marquee():
+    items = "".join(f"<span>{E(s.get('nav', s['name']))}</span><i>✦</i>" for s in SERVICES)
+    return f'''<div class="marquee" aria-hidden="true"><div class="marquee-track">{items}{items}</div></div>'''
+
+
+def stats_band():
+    n_areas = len(AREAS_PRIMARY) + len(AREAS_SECONDARY) + len(AREAS_ALSO)
+    stats = [(S["years"], "", "Years' experience", "On the tools across Melbourne"),
+             (S["review_count"], "", "Google reviews", f"Rated {S['rating_label'].lower()} by local clients"),
+             (len(SERVICES), "", "Services in-house", "One team from frame to finish"),
+             (n_areas, "", "Suburbs serviced", "Across the north and north-east")]
+    cells = "".join(f'''<div class="stat reveal"><b><span data-count="{n}">{n}</span>{suf}</b><h3>{t}</h3><p>{d}</p></div>''' for n, suf, t, d in stats)
+    return f'<section class="stats on-dark"><div class="wrap stats-grid">{cells}</div></section>'
+
+
+def process_section(p):
+    steps = [("Call or send a request", f"Ring Ali on {S['phone']} or fill in the quote form. We'll get back to you within one business day."),
+             ("Free on-site visit", "We come out, measure up, look at what you've got and talk through what you want."),
+             ("Clear, fixed quote", "A written scope, price and timeline, with no surprises once we start."),
+             ("Build and handover", "One team builds it, keeps you updated, cleans up daily and walks you through the finished job.")]
+    cells = "".join(f'''<div class="pstep reveal"><div class="pnum">{i + 1:02d}</div><h3>{E(a)}</h3><p>{E(b)}</p></div>''' for i, (a, b) in enumerate(steps))
+    return f'''<section class="process"><div class="wrap">
+  <div class="section-head center reveal"><div class="eyebrow">How it works</div><h2>From First Call to Final Clean-Up</h2>
+  <p class="lead">Booking ALZ is simple. Four steps, one point of contact, and a quote that doesn't move.</p></div>
+  <div class="process-grid"><div class="pline" aria-hidden="true"><span></span></div>{cells}</div>
+  <div class="btn-row" style="justify-content:center;margin-top:44px"><a class="btn btn-yellow btn-pulse" href="tel:{S['phone_tel']}">{ICON['phone']} Call Ali {S['phone']}</a><a class="btn btn-dark" href="#quote">Book a free quote</a></div>
+</div></section>'''
+
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -280,7 +309,7 @@ def page_home():
     other = [s for s in SERVICES if not s.get("main")]
     feat = "".join(f"""<a class="feature-card reveal" href="{p.u('services/' + s['slug'] + '/')}">
 <img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])} by ALZ Carpentry" loading="lazy">
-<div class="fc-body"><div class="num">0{i + 1}</div><h3>{E(s.get('nav', s['name']))}</h3><p>{E(s['short'])}</p><span class="go">View service →</span></div></a>"""
+<div class="fc-body"><div class="num">0{i + 1}</div><h3>{E(s.get('nav', s['name']))}</h3><p>{E(s['short'])}</p><span class="go">View service <em>→</em></span></div></a>"""
                    for i, s in enumerate(main))
     lst = "".join(f'<a href="{p.u("services/" + s["slug"] + "/")}"><span><b>{E(s.get("nav", s["name"]))}</b><span>{E(s["short"])}</span></span><i>→</i></a>' for s in other)
     areas = "".join(f'<a class="primary{" home" if a == "Greensborough" else ""}" href="{p.u("service-areas/")}">{a}</a>' for a in AREAS_PRIMARY)
@@ -288,11 +317,11 @@ def page_home():
     gal = gallery_items(p, [15, 29, 6, 24, 18, 3, 33, 38])
     body = f"""
 <section class="hero">
-  <div class="hero-bg"><img src="{p.u('assets/img/home/hero.jpg')}" alt="" fetchpriority="high"></div>
+  <div class="hero-bg kb"><img src="{p.u('assets/img/home/hero.jpg')}" alt="" fetchpriority="high"></div>
   <div class="wrap">
     <div>
       <div class="badge-row">
-        <div class="exp-badge" role="img" aria-label="{S['years']} years' experience"><b>{S['years']}</b><span>Years'<br>experience</span></div>
+        <div class="exp-badge" role="img" aria-label="{S['years']} years' experience"><b data-count="{S['years']}">{S['years']}</b><span>Years'<br>experience</span></div>
         <a class="rating-chip" href="{S['google']}" target="_blank" rel="noopener"><span class="stars">★★★★★</span><b>{S['rating_label']} on Google</b><span>{S['review_count']} reviews from local clients</span></a>
       </div>
       <div class="eyebrow">Greensborough · Melbourne's north &amp; north-east</div>
@@ -312,12 +341,13 @@ def page_home():
   </div>
 </section>
 {trust_strip()}
+{marquee()}
 
 <section><div class="wrap">
-  <div class="section-head"><div class="eyebrow">What we do best</div><h2>Our Main Services</h2>
+  <div class="section-head reveal"><div class="eyebrow">What we do best</div><h2>Our Main Services</h2>
     <p class="lead">Whether you need more room for a growing family, a bathroom that finally works, or somewhere to entertain outside, we handle the job from first measure to final clean-up.</p></div>
   <div class="feature-grid">{feat}</div>
-  <div class="service-list">{lst}</div>
+  <div class="service-list stagger">{lst}</div>
 </div></section>
 
 <section class="on-white"><div class="wrap split">
@@ -333,8 +363,11 @@ def page_home():
   </div>
 </div></section>
 
+{stats_band()}
+{process_section(p)}
+
 <section class="on-dark"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Why ALZ</div><h2>Why Melbourne Homeowners Choose Us</h2></div>
+  <div class="section-head reveal"><div class="eyebrow">Why ALZ</div><h2>Why Melbourne Homeowners Choose Us</h2></div>
   <div class="values">
     <div class="reveal"><div class="n">01</div><h3>One team for the whole job</h3><p>Carpentry, framing, plastering, flooring and finishing, with no juggling of separate trades.</p></div>
     <div class="reveal"><div class="n">02</div><h3>Straight answers</h3><p>Clear quotes, realistic timelines and regular updates while we work.</p></div>
@@ -347,7 +380,7 @@ def page_home():
   <div class="reviews-head"><div class="section-head" style="margin:0"><div class="eyebrow">Recent projects</div><h2>Our Work</h2>
     <p class="lead">Real jobs from around Melbourne's north and north-east: decks, extensions, carports, weatherboards and renovations.</p></div>
     <a class="btn btn-dark" href="{p.u('gallery/')}">View full gallery</a></div>
-  <div class="gallery">{gal}</div>
+  <div class="gallery stagger">{gal}</div>
 </div></section>
 
 {reviews_section(p)}
@@ -394,9 +427,9 @@ def block_html(kind, data):
     if kind == "ul":
         return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in data) + "</ul>"
     if kind == "defs":
-        return '<div class="def-list">' + "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in data) + "</div>"
+        return '<div class="def-list stagger">' + "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in data) + "</div>"
     if kind == "steps":
-        return '<div class="steps">' + "".join(f"<div><p style='margin:0'><b>{E(a)}</b><span>{E(b)}</span></p></div>" for a, b in data) + "</div>"
+        return '<div class="steps stagger">' + "".join(f"<div><p style='margin:0'><b>{E(a)}</b><span>{E(b)}</span></p></div>" for a, b in data) + "</div>"
     raise ValueError(kind)
 
 
@@ -415,7 +448,7 @@ def page_service(s):
         gal = f"""<section class="on-white"><div class="wrap">
   <div class="reviews-head"><div class="section-head" style="margin:0"><div class="eyebrow">Recent work</div><h2>{E(s.get('nav', s['name']))} Projects</h2></div>
   <a class="btn btn-dark" href="{p.u('gallery/')}">Full gallery</a></div>
-  <div class="gallery strip">{gallery_items(p, s['gallery'][:6], label=False)}</div></div></section>"""
+  <div class="gallery strip stagger">{gallery_items(p, s['gallery'][:6], label=False)}</div></div></section>"""
     why = [
         ("Licensed & fully insured", "Licensed carpenters working to Victorian building standards, fully insured on every job."),
         ("Workmanship warranty", "We stand behind what we build. If something isn't right, we come back and fix it."),
@@ -431,7 +464,7 @@ def page_service(s):
                   "areaServed": AREAS_PRIMARY, "description": s["intro"]}
     body = f"""
 <section class="page-hero">
-  <div class="hero-bg"><img src="{p.u('assets/img/' + s['img'])}" alt="" fetchpriority="high"></div>
+  <div class="hero-bg kb"><img src="{p.u('assets/img/' + s['img'])}" alt="" fetchpriority="high"></div>
   <div class="wrap">
     <div>
       {crumbs}
@@ -445,6 +478,7 @@ def page_service(s):
   </div>
 </section>
 {trust_strip()}
+{marquee()}
 <section><div class="wrap content-grid">
   <div class="prose">{prose}</div>
   <aside class="sidebar">
@@ -456,9 +490,10 @@ def page_service(s):
   </aside>
 </div></section>
 {gal}
+{process_section(p)}
 <section class="on-dark"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Why ALZ</div><h2>Why Choose ALZ Carpentry for {E(s.get('nav', s['name']))}?</h2></div>
-  <div class="why-list">{why_html}</div>
+  <div class="section-head reveal"><div class="eyebrow">Why ALZ</div><h2>Why Choose ALZ Carpentry for {E(s.get('nav', s['name']))}?</h2></div>
+  <div class="why-list stagger">{why_html}</div>
 </div></section>
 {reviews_section(p, cls="on-paper2", items=REVIEWS[:3])}
 <section><div class="wrap split" style="align-items:start">
@@ -477,7 +512,7 @@ def page_service(s):
 
 
 def simple_hero(p, crumb, eyebrow, h1, lead, img=None):
-    bg = f'<div class="hero-bg"><img src="{p.u("assets/img/" + img)}" alt=""></div>' if img else ""
+    bg = f'<div class="hero-bg kb"><img src="{p.u("assets/img/" + img)}" alt=""></div>' if img else ""
     return f"""<section class="page-hero simple">{bg}<div class="wrap"><div>
 <div class="crumbs"><a href="{p.u('')}">Home</a><span>/</span>{crumb}</div>
 <div class="eyebrow">{eyebrow}</div><h1>{h1}</h1><p class="hero-lead" style="max-width:46em">{lead}</p>
@@ -495,9 +530,9 @@ def page_services():
 <div class="fc-body"><h3 style="font-size:1.6rem">{E(s.get('nav', s['name']))}</h3><p>{E(s['short'])}</p><span class="go">View →</span></div></a>""" for s in other)
     body = simple_hero(p, "Services", "Carpentry &amp; building services", "Our Services",
                        "Thirteen services, one team. From framing and fix-out to full extensions and renovations, ALZ Carpentry handles the whole job so you're not juggling trades.", "services/house-renovations.jpg") + trust_strip() + f"""
-<section><div class="wrap"><div class="section-head"><div class="eyebrow">Main services</div><h2>What We're Known For</h2></div>
+<section><div class="wrap"><div class="section-head reveal"><div class="eyebrow">Main services</div><h2>What We're Known For</h2></div>
 <div class="feature-grid">{feat}</div></div></section>
-<section class="on-paper2"><div class="wrap"><div class="section-head"><div class="eyebrow">More services</div><h2>Everything Else We Build</h2></div>
+<section class="on-paper2"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">More services</div><h2>Everything Else We Build</h2></div>
 <div class="feature-grid">{grid}</div></div></section>
 {cta_band(p)}"""
     write(p.path, head(p, "Carpentry & Renovation Services Melbourne | ALZ Carpentry",
@@ -514,7 +549,7 @@ def page_gallery():
                        "A selection of recent jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations across Melbourne. Tap any photo to enlarge.", "gallery/project-15.jpg") + f"""
 <section><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{btns}</div>
-  <div class="gallery">{gallery_items(p, nums)}</div>
+  <div class="gallery stagger">{gallery_items(p, nums)}</div>
   <p style="margin-top:28px">Follow new projects as they happen on <a href="{S['instagram']}" target="_blank" rel="noopener"><b>Instagram @alz_carpentry</b></a>.</p>
 </div></section>
 {cta_band(p, "Like what you see?", "Tell us about your project and Ali will come out for a free, no-obligation quote.")}"""
@@ -544,7 +579,7 @@ def page_about():
   </div>
 </div></section>
 <section class="on-dark"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">What we stand for</div><h2>Our Values</h2></div>
+  <div class="section-head reveal"><div class="eyebrow">What we stand for</div><h2>Our Values</h2></div>
   <div class="values">
     <div class="reveal"><div class="n">01</div><h3>Craftsmanship</h3><p>Accurate measurements, square cuts and clean finishes, because the details are what you notice every day.</p></div>
     <div class="reveal"><div class="n">02</div><h3>Reliability</h3><p>We show up on time, return calls and stick to the plan.</p></div>
@@ -557,7 +592,7 @@ def page_about():
     <p>Our carpenters are licensed and experienced, and we're fully insured on every job. Every project is backed by a workmanship warranty.</p>
     <p>As a local business, our reputation lives in the suburbs we work in, from Greensborough and Eltham to Doncaster and Preston. So we build like our neighbours are watching.</p>
     <p style="color:var(--muted);font-size:.92rem">ABN {S['abn']}</p></div>
-  <div class="def-list">
+  <div class="def-list stagger">
     <div><b>One-stop renovation team</b><span>Extensions, renovations, decks, bathrooms, carpentry, flooring, plastering, painting, weatherboards, doors and windows.</span></div>
     <div><b>Homeowners and builders</b><span>We work directly for homeowners and as the carpentry trade for builders and developers.</span></div>
     <div><b>Based in Greensborough</b><span>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span></div>
@@ -623,7 +658,7 @@ def page_areas():
   <div><iframe class="map-embed" style="min-height:560px" title="ALZ Carpentry service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
      src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
 </div></section>
-<section class="on-white"><div class="wrap"><div class="section-head"><div class="eyebrow">Popular in your area</div><h2>Services Across the North-East</h2></div>
+<section class="on-white"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">Popular in your area</div><h2>Services Across the North-East</h2></div>
 <div class="service-list" style="margin-top:0">{''.join(f'<a href="{p.u("services/" + s["slug"] + "/")}"><span><b>{E(s.get("nav", s["name"]))}</b><span>{E(s["short"])}</span></span><i>→</i></a>' for s in SERVICES)}</div></div></section>
 {cta_band(p)}"""
     write(p.path, head(p, "Service Areas | Carpenters Greensborough, Eltham, Doncaster | ALZ Carpentry",
