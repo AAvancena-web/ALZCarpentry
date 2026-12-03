@@ -455,3 +455,67 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* =====================================================================
+   Brand header & banners — logo black + ALZ yellow
+   ===================================================================== */
+:root { --brand: #ffc61a; --brand-2: #f2b600; --brand-ink: #121413; }
+.site-header { background: rgba(18,20,19,.94); }
+.site-header.scrolled { background: rgba(18,20,19,.97); border-bottom-color: rgba(255,255,255,.08); }
+.nav > a, .nav .dd > button { color: #ece8e1; }
+.nav > a:hover, .nav .dd > button:hover { color: #fff; }
+.nav > a::after, .nav .dd > button::after { background: var(--brand); }
+.nav > a[aria-current="page"], .nav .dd > button[aria-current="page"] { color: var(--brand); }
+.hdr-phone { color: #fff; }
+.hdr-phone svg { color: var(--brand); }
+.hdr-phone:hover { color: var(--brand); }
+.menu-toggle { color: #fff; }
+.btn-brand, .site-header .btn-primary, .hero .btn-primary, .page-hero .btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-brand:hover, .site-header .btn-primary:hover, .hero .btn-primary:hover, .page-hero .btn-primary:hover { background: var(--brand-2); }
+
+/* Banners */
+.hero, .page-hero { position: relative; overflow: hidden; background: var(--brand-ink); color: #f1eee8; isolation: isolate; }
+.hero { padding: 56px 0 84px; }
+.hero::before, .page-hero::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(900px 520px at 8% 0%, rgba(255,198,26,.10), transparent 65%), radial-gradient(700px 500px at 100% 100%, rgba(255,255,255,.04), transparent 60%); }
+.hero h1, .page-hero h1 { color: #fff; }
+.hero h1 em { color: var(--brand); }
+.hero-sub, .page-hero .hero-sub { color: #c9c4bb; }
+.hero .chip { background: rgba(255,255,255,.07); color: #e7e3dc; border: 1px solid rgba(255,255,255,.1); }
+.hero .chip i { background: var(--brand); box-shadow: 0 0 0 4px rgba(255,198,26,.18); }
+.hero .btn-outline, .page-hero .btn-outline { border-color: rgba(255,255,255,.28); color: #fff; }
+.hero .btn-outline:hover, .page-hero .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+.hero .ticks svg { color: var(--brand); }
+.hero .ticks li { color: #e7e3dc; }
+.hero-media figcaption { color: #8f8a82; }
+.hero-slides, .hero-media > img { background: #222; }
+.hero .crumbs, .page-hero .crumbs, .hero .crumbs a, .page-hero .crumbs a { color: #8f8a82; }
+.hero .crumbs span, .page-hero .crumbs span { color: var(--brand); }
+.hero .crumbs a:hover, .page-hero .crumbs a:hover { color: #fff; }
+.page-hero { border-bottom: 0; padding: 80px 0 72px; }
+.float-card { color: var(--ink); }
+
+/* Logo speed-lines motif */
+.speed { position: absolute; left: -40px; bottom: 34px; z-index: -1; display: grid; gap: 7px; transform: skewX(-24deg); opacity: .9; pointer-events: none; }
+.speed i { display: block; height: 6px; border-radius: 2px; background: var(--brand); animation: speed 1.4s var(--ease) both; }
+.speed i:nth-child(1) { width: 120px; opacity: .9; animation-delay: .3s; }
+.speed i:nth-child(2) { width: 180px; opacity: .6; animation-delay: .4s; }
+.speed i:nth-child(3) { width: 240px; opacity: .35; animation-delay: .5s; }
+.speed i:nth-child(4) { width: 300px; opacity: .15; animation-delay: .6s; }
+@keyframes speed { from { transform: translateX(-120%); opacity: 0; } }
+.page-hero::after { content: ""; position: absolute; right: 6%; top: 50%; width: 220px; height: 54px; margin-top: -27px; z-index: -1; transform: skewX(-24deg);
+  background: repeating-linear-gradient(180deg, var(--brand) 0 6px, transparent 6px 14px); opacity: .5; }
+
+/* Trust bar sits on the brand yellow edge */
+.trustbar { border-top: 3px solid var(--brand); }
+
+@media (max-width: 960px) {
+  .nav { background: var(--brand-ink); }
+  .nav > a, .nav .dd > button { border-bottom-color: rgba(255,255,255,.1); }
+  .dd-others a, .dd-main span { color: #ece8e1; }
+  .dd-others .mono { color: #8f8a82; }
+  .page-hero::after { display: none; }
+  .speed { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .speed i { animation: none; } }
+@media (max-width: 960px) { .mobile-bar .quote { background: var(--brand); color: var(--brand-ink); } }

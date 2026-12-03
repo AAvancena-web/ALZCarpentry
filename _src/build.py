@@ -67,7 +67,7 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/services/d
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{S['domain']}/{canonical}">
 <meta property="og:image" content="{S['domain']}/{og_img}">
-<meta name="theme-color" content="#f6f3ee">
+<meta name="theme-color" content="#141715">
 <link rel="icon" href="{p.u('assets/img/favicon.jpg')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@ def header(p, active=""):
 
     svc_cur = ' aria-current="page"' if active == "services" else ""
     return f"""<header class="site-header"><div class="wrap hdr">
-  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo-dark.png')}" alt="ALZ Carpentry" width="160" height="60"></a>
+  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="160" height="60"></a>
   <nav class="nav" aria-label="Main">
     <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{svc_cur}>Services {ICON['chev']}</button>
       <div class="dd-panel">
@@ -300,6 +300,7 @@ def page_home():
     sec_areas = ", ".join(AREAS_SECONDARY)
     body = f"""
 <section class="hero">
+  <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="chip"><i></i>Greensborough · {S['years']} years' experience</span>
@@ -407,6 +408,7 @@ def page_service(s):
                   "areaServed": AREAS_PRIMARY, "description": s["intro"]}
     body = f"""
 <section class="hero hero-svc">
+  <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       {crumbs}
