@@ -1437,3 +1437,15 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .ft-bottom { padding-right: 84px; }
 @media (max-width: 960px) { .ft-bottom { padding-right: 0; padding-bottom: 84px; } }
 .final .final-copy .idx::before { display: none; }
+/* Review arrows sit in their own gutter, never over the text */
+.gr-carousel { padding: 0 68px; }
+.gr-prev { left: 0; }
+.gr-next { right: 0; }
+@media (max-width: 1100px) { .gr-carousel { padding: 0 60px; } .gr-prev { left: 0; } .gr-next { right: 0; } }
+@media (max-width: 620px) {
+  .gr-carousel { padding: 0 44px; }
+  .gr-nav { width: 38px; height: 38px; }
+  .gr-nav svg { width: 18px; height: 18px; }
+  .gr-prev { left: 0; } .gr-next { right: 0; }
+  .gr-track { grid-auto-columns: 100%; }
+}
