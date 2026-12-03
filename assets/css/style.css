@@ -1674,3 +1674,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 
 /* Why ALZ on About sits on grey so it stands apart from the white section above */
 .ab-why .home-why, .ab-why .sec.home-why { background: #f1f1ef !important; }
+.faq-call { margin: 32px 0 24px; max-width: 460px; }

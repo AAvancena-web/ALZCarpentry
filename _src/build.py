@@ -470,7 +470,8 @@ def faq_section(p, keys, cls="sec home-faq"):
     return f"""<section class="{cls}"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
-    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
+    <div class="side-card side-call faq-call"><span class="mono">Talk to Ali</span><b>Not sure where to start?</b><p>Call for honest advice and a free on-site quote.</p>
+      <a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>
     <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
   <div class="faq-list reveal">{faq_details(keys)}</div>
 </div></section>"""
