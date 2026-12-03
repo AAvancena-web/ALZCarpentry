@@ -200,7 +200,7 @@ def trust_bar(next_cls=""):
     star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
     items = [
         (TB_ICONS["years"], f'{S["years"]} Years', "Local experience"),
-        (star, f'{S["review_count"]} Google Reviews', '<span class="stars">★★★★★</span>'),
+        (star, "Excellent", '<span class="stars">★★★★★</span> on Google'),
         (TB_ICONS["licensed"], "Licensed", "Qualified carpenters"),
         (TB_ICONS["insured"], "Fully Insured", "Covered on every job"),
         (TB_ICONS["warranty"], "Warranty", "On all workmanship"),
