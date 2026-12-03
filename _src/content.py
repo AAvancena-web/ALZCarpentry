@@ -35,7 +35,7 @@ SERVICES = [
     {
         "slug": "home-extensions", "name": "Home Extensions", "main": True,
         "short": "Single and double-storey additions that blend with your existing home.",
-        "img": "gallery/project-36.jpg",
+        "img": "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Home Extensions Melbourne | Single & Double Storey | ALZ Carpentry",
         "meta_desc": "Need more space? ALZ Carpentry builds single and double-storey home extensions across Melbourne's north and north-east. Permits handled. Free quotes.",
         "tagline": "Love your location. Need more room.",
@@ -302,7 +302,7 @@ SERVICES = [
     {
         "slug": "plastering", "name": "Plastering",
         "short": "New plaster, patching and decorative finishes for walls and ceilings.",
-        "img": "services/building-restructuring.jpg",
+        "img": "gallery/project-14.jpg",
         "meta_title": "Plastering Services Melbourne | Repairs & New Plaster | ALZ Carpentry",
         "meta_desc": "Plaster repairs, new installations and decorative finishes for walls and ceilings across Melbourne. Smooth, durable results. Free quotes.",
         "tagline": "Transforming spaces, one coat at a time",
@@ -560,7 +560,7 @@ CREDENTIALS = {
 # (title, tagline, service slug the card links to, image under assets/img/)
 HOME_CARDS = [
     ("Decks & Pergolas", "Transform your outdoors with style", "decks-pergolas", "services/decks-pergolas.jpg"),
-    ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "gallery/project-36.jpg"),
+    ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop"),
     ("Plastering Services", "Perfect finishes, every time", "interior-improvements#plastering", "gallery/project-14.jpg"),
     ("Bathroom & Laundry Renovations", "Spaces with style and function", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
     ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "exterior-carpentry#timber-restoration", "services/timber-restoration.jpg"),
@@ -602,7 +602,7 @@ SERVICE_GROUPS = [
         "slug": "interior-improvements", "name": "Interior Improvements",
         "children": ["plastering", "painting", "building-restructuring"],
         "short": "Plastering, painting, wall removal and layout changes.",
-        "img": "gallery/project-14.jpg",
+        "img": "https://images.unsplash.com/photo-1575517112311-c371a9d614a8?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Interior Improvements Melbourne | Plastering, Painting & Wall Removal | ALZ Carpentry",
         "meta_desc": "Plastering, interior and exterior painting, wall removal and layout changes across Melbourne's north and north-east. One team, tidy work, free quotes.",
         "tagline": "Better rooms, without the runaround",

@@ -53,6 +53,8 @@ class Page:
         self.path, self.depth = path, depth
 
     def u(self, target):
+        if target and "https://" in target:   # remote image (e.g. Unsplash), use as-is
+            return target[target.index("https://"):]
         return ("../" * self.depth) + target if target else ("./" if self.depth == 0 else "../" * self.depth)
 
 
@@ -97,7 +99,7 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/services/d
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{S['domain']}/{canonical}">
-<meta property="og:image" content="{S['domain']}/{og_img}">
+<meta property="og:image" content="{og_img[og_img.index('https://'):] if 'https://' in og_img else S['domain'] + '/' + og_img}">
 <meta name="theme-color" content="#141715">
 <link rel="icon" href="{p.u('assets/img/favicon.jpg')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -514,7 +516,7 @@ def side_services(p, cur=None):
 
 
 # Full-width banners need large, sharp photos (1400px+). Smaller images are swapped for a sharp one.
-HERO_HI = {"home/hero.jpg", "home/kitchen.jpg", "home/section.jpg", "services/building-restructuring.jpg", "services/timber-restoration.jpg"}
+HERO_HI = {"https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1575517112311-c371a9d614a8?w=1600&q=80&auto=format&fit=crop", "home/hero.jpg", "home/kitchen.jpg", "home/section.jpg", "services/building-restructuring.jpg", "services/timber-restoration.jpg"}
 HERO_MAP = {"gallery/project-36.jpg": "services/building-restructuring.jpg", "services/house-renovations.jpg": "home/kitchen.jpg",
             "services/bathroom-laundry.jpg": "home/section.jpg", "services/decks-pergolas.jpg": "services/timber-restoration.jpg",
             "gallery/project-39.jpg": "home/hero.jpg", "services/timber-flooring.jpg": "home/section.jpg",
@@ -768,7 +770,7 @@ def page_about():
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vicons = ["hammer", "clock", "shield", "award"]
     vals_html = "".join(f'<div class="val-item"><span class="val-ico">{ICON[vicons[i]]}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(vals))
-    aud_imgs = ["services/house-renovations.jpg", "gallery/project-36.jpg", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
+    aud_imgs = ["services/house-renovations.jpg", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
     aud_svc = [SVC[next(k for k in ks if k in SVC)] for _, _, ks in AUDIENCES]
     aud = "".join(f'''<a class="aud-panel" href="{svc_url(p, aud_svc[i])}"><img src="{p.u('assets/img/' + aud_imgs[i])}" alt="" loading="lazy">
 <span class="aud-panel-in"><span class="aud-panel-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><span class="aud-panel-desc">{E(t)}</span>
