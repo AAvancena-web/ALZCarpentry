@@ -150,7 +150,7 @@ def header(p, active=""):
 
 def insta_section(p):
     # Placeholder feed: recent project photos linking to Instagram. On the live site, replace .ig-row with the Instagram feed plugin embed.
-    shots = [33, 36, 31, 24, 37, 29]
+    shots = [33, 36, 31, 24, 37, 29, 17, 39]
     tiles = "".join(f'<a class="ig-tile" href="{S['instagram']}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="{p.u(f"assets/img/gallery/project-{n:02d}.jpg")}" alt="" loading="lazy"><span>{ICON['ig']}</span></a>' for n in shots)
     return f"""<section class="ig-sec" aria-label="Instagram"><div class="wrap">
   {sec_head("", "Instagram", "Follow our latest projects", "Builds, before-and-afters and behind-the-scenes from the team, straight from @alz_carpentry.", center=True)}
