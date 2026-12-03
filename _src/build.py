@@ -189,7 +189,7 @@ def sec_head(num, label, title, lead="", center=False, extra=""):
 def trust_bar():
     items = [
         (f'<b>{S["years"]} years</b>', "Building Melbourne homes"),
-        (f'<b>{S["rating"]} <span class="stars">★★★★★</span></b>', f'{S["review_count"]} Google reviews'),
+        ('<b class="stars">★★★★★</b>', f'{S["review_count"]} Google reviews'),
         ("<b>Licensed</b>", "Qualified carpenters"),
         ("<b>Insured</b>", "Fully insured on every job"),
         ("<b>Warranty</b>", "On all workmanship"),
@@ -209,7 +209,7 @@ def review_cards(items):
 
 def reviews_section(p, num="06", items=None, cls="sec-dark", title="What our clients say"):
     items = items or REVIEWS[:3]
-    g = f"""<a class="g-badge" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><b>{S['rating']}</b><span class="stars">★★★★★</span><small>{S['review_count']} Google reviews</small></span></a>"""
+    g = f"""<a class="g-badge" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><small>{S['review_count']} Google reviews</small></span></a>"""
     return f"""<section class="{cls}" id="reviews"><div class="wrap">
   {sec_head(num, "Testimonials", title, "", extra=g)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
@@ -314,7 +314,7 @@ def page_home():
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-outline btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
       </div>
-      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['rating']}</b> · {S['review_count']} Google reviews</span></a>
+      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['review_count']} Google reviews</b></span></a>
     </div>
     <div class="hero-form">{quote_form(p, title="Get a free quote", tag="h2")}</div>
   </div>
@@ -539,7 +539,7 @@ def page_about():
 
 def page_reviews():
     p = Page("reviews/index.html", 1)
-    body = page_hero(p, "Reviews", "What our clients say", f"Rated {S['rating']} out of 5 on Google from {S['review_count']} reviews. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
+    body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
 <section class="sec sec-first"><div class="wrap"><div class="reviews r-all">{review_cards(REVIEWS)}</div>
 <div class="sec-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
