@@ -1177,3 +1177,22 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .reviews-sec, .sec-white.reviews-sec { background: #f1f1ef; }
 .reviews-sec .gr { background: var(--white); border-color: rgba(18,20,19,.08); box-shadow: 0 14px 30px -26px rgba(18,20,19,.45); }
 .reviews-sec .gr-pill { background: var(--white); border-color: rgba(18,20,19,.08); }
+
+/* Free quote: white info column, light-grey form column */
+.final { border-top: 1px solid var(--line); }
+.final-copy::after { background: var(--white); }
+.final .final-copy { color: var(--ink); }
+.final .final-copy .idx { color: var(--timber); }
+.final .final-copy .idx::before { background: var(--brand); }
+.final .final-copy h2 { color: var(--ink); }
+.final .final-copy .lead { color: var(--muted); }
+.final .final-copy .ticks li { color: var(--ink); }
+.final .final-copy .ticks svg { color: var(--brand-ink); background: var(--brand); border-radius: 50%; padding: 3px; width: 20px; height: 20px; margin-top: 2px; }
+.final .cinfo li { background: #f6f6f4; border: 1px solid rgba(18,20,19,.08); backdrop-filter: none; }
+.final .cinfo li:hover { background: #fff; border-color: var(--brand); }
+.final .ci-txt small { color: var(--muted); }
+.final .ci-txt span, .final .ci-txt a { color: var(--ink); }
+.final .ci-txt a:hover { color: var(--timber); }
+.final-form { background: #f1f1ef; border-left: 1px solid var(--line); }
+.final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--white); border-color: rgba(18,20,19,.1); }
+@media (max-width: 960px) { .final-form { border-left: 0; border-top: 1px solid var(--line); } }
