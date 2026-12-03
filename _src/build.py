@@ -14,6 +14,7 @@ from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
                      AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL, SERVICE_GROUPS)
 from icons import ICON
+from blog import POSTS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 E = html.escape
@@ -132,6 +133,7 @@ def header(p, active=""):
     {nav('projects/', 'Projects', 'projects')}
     {nav('service-areas/', 'Areas', 'areas')}
     {nav('faqs/', 'FAQs', 'faqs')}
+    {nav('blog/', 'Blog', 'blog')}
     {nav('contact/', 'Contact', 'contact')}
     <a class="nav-quote" href="{p.u('contact/')}">Get a Quote</a>
   </nav>
@@ -163,7 +165,7 @@ def footer(p):
     <div><h4>Services</h4><ul>{svc}<li><a href="{p.u('services/')}">All services</a></li></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="{p.u('about-us/')}">About Us</a></li><li><a href="{p.u('projects/')}">Our Projects</a></li>
-      <li><a href="{p.u('reviews/')}">Reviews</a></li><li><a href="{p.u('faqs/')}">FAQs</a></li>
+      <li><a href="{p.u('reviews/')}">Reviews</a></li><li><a href="{p.u('faqs/')}">FAQs</a></li><li><a href="{p.u('blog/')}">Blog</a></li>
       <li><a href="{p.u('service-areas/')}">Service areas</a></li><li><a href="{p.u('contact/')}">Contact / Request a Quote</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li><a class="ft-phone" href="tel:{S['phone_tel']}">{S['phone']}</a></li>
@@ -322,7 +324,7 @@ def why_items():
 def cta_band(p, title="Ready to start your project?", text="Tell us what you're planning. Ali will come out, take a look and give you a clear, fixed quote."):
     return f"""<section class="cta-band"><div class="wrap cta-inner reveal">
   <div><h2>{E(title)}</h2><p>{E(text)}</p></div>
-  <div class="btn-row"><a class="btn btn-light" href="{p.u('contact/')}#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-ghost-light" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="{p.u('contact/')}">Get a free quote {ICON['arrow']}</a><a class="btn btn-ghost-light" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>
 </div></section>"""
 
 
@@ -497,6 +499,12 @@ def page_home():
     </div>
   </div>
   {area_map()}
+</div></section>
+
+<section class="sec sec-grey home-blog"><div class="wrap">
+  {sec_head("", "Blog", "Ideas &amp; advice", "Practical tips to help you plan your next project.")}
+  <div class="blog-grid">{blog_cards(p, POSTS[:3])}</div>
+  {sec_cta(p.u('blog/'), "View all articles")}
 </div></section>
 
 <section class="sec"><div class="wrap faq-grid">
@@ -770,7 +778,7 @@ def page_404():
     body = page_hero(p, "Not found", "Page not found", "That page has moved or doesn't exist. Try our services, or just give Ali a call.")
     out = head(p, "Page Not Found | ALZ Carpentry", "Page not found.", "404.html") + header(p) + body + footer(p)
     out = out.replace('href="./', 'href="/').replace('src="./', 'src="/').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
-    for prefix in ("services/", "projects/", "about-us/", "reviews/", "faqs/", "service-areas/", "contact/"):
+    for prefix in ("services/", "projects/", "about-us/", "reviews/", "faqs/", "service-areas/", "contact/", "blog/"):
         out = out.replace(f'href="{prefix}', f'href="/{prefix}')
     write("404.html", out)
 
@@ -795,8 +803,68 @@ def redirects():
         redirect(f"services/{c}/index.html", f"services/{g}/#{c}", 2)
 
 
+def read_mins(post):
+    words = sum(len((d if isinstance(d, str) else " ".join(d)).split()) for _, d in post["body"])
+    return max(2, round(words / 200))
+
+
+def blog_cards(p, posts):
+    return "".join(f"""<a class="blog-card reveal" href="{p.u('blog/' + b['slug'] + '/')}">
+  <div class="blog-img"><img src="{p.u('assets/img/' + b['img'])}" alt="" loading="lazy"><span class="blog-cat">{E(b['category'])}</span></div>
+  <div class="blog-body"><span class="mono">{read_mins(b)} min read</span><h3>{E(b['title'])}</h3><p>{E(b['excerpt'])}</p><span class="link-arrow">Read article {ICON['arrow']}</span></div></a>""" for b in posts)
+
+
+def blog_block(kind, data):
+    if kind == "h2":
+        return f"<h2>{E(data)}</h2>"
+    return block_html(kind, data)
+
+
+def page_blog():
+    p = Page("blog/index.html", 1)
+    body = page_hero(p, "Blog", "Ideas, tips &amp; advice", "Practical advice from Ali and the ALZ team on extensions, renovations, flooring, bathrooms and carpentry, to help you plan your next project with confidence.", False) + f"""
+<section class="sec sec-first"><div class="wrap"><div class="blog-grid">{blog_cards(p, POSTS)}</div></div></section>
+{cta_band(p, "Got a project in mind?")}"""
+    write(p.path, head(p, "Blog | Renovation & Carpentry Advice | ALZ Carpentry Melbourne",
+                       "Practical advice on home extensions, renovations, timber flooring, bathrooms and carpentry from ALZ Carpentry, Greensborough.",
+                       "blog/") + header(p, "blog") + body + footer(p))
+
+
+def page_post(b):
+    p = Page(f"blog/{b['slug']}/index.html", 2)
+    svc = SVC[b["service"]]
+    prose = "".join(blog_block(k, d) for k, d in b["body"])
+    others = [x for x in POSTS if x is not b][:3]
+    art_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["excerpt"],
+              "image": f"{S['domain']}/assets/img/{b['img']}", "author": {"@type": "Organization", "name": S["name"]},
+              "publisher": {"@type": "Organization", "name": S["name"]}, "mainEntityOfPage": f"{S['domain']}/blog/{b['slug']}/"}
+    body = f"""<section class="page-hero post-hero"><div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <a href="{p.u('blog/')}">Blog</a> / <span>{E(b['category'])}</span></nav>
+<span class="post-meta"><span class="blog-cat">{E(b['category'])}</span><span class="mono">{read_mins(b)} min read · By ALZ Carpentry</span></span>
+<h1>{E(b['title'])}</h1><p class="hero-sub">{E(b['excerpt'])}</p>
+</div></section>
+<section class="sec sec-first"><div class="wrap content-grid">
+  <article class="prose post reveal">
+    <figure class="post-img"><img src="{p.u('assets/img/' + b['img'])}" alt="{E(b['title'])}" fetchpriority="high"></figure>
+    {prose}
+    <div class="post-cta"><div><b>Planning a project?</b><span>Get a free, fixed quote from Ali.</span></div><a class="btn btn-primary" href="{p.u('contact/')}">Get a quote {ICON['arrow']}</a></div>
+  </article>
+  <aside class="sidebar">
+    {quote_form(p, title="Get a free quote", default=svc['name'] if not svc.get('group') else '', tag="h2")}
+    <a class="side-svc" href="{svc_url(p, svc)}"><img src="{p.u('assets/img/' + svc['img'])}" alt="" loading="lazy"><span><small class="mono">Related service</small><b>{E(nm(svc))}</b></span></a>
+  </aside>
+</div></section>
+<section class="sec sec-grey"><div class="wrap">
+  {sec_head("", "Keep reading", "More from the blog", "")}
+  <div class="blog-grid">{blog_cards(p, others)}</div>
+  {sec_cta(p.u('blog/'), "View all articles")}
+</div></section>"""
+    write(p.path, head(p, f"{b['title']} | ALZ Carpentry", b["excerpt"], f"blog/{b['slug']}/", [art_ld], og_img="assets/img/" + b["img"])
+          + header(p, "blog") + body + footer(p))
+
+
 def sitemap():
-    urls = ["", "about-us/", "services/"] + [f"services/{s['slug']}/" for s in PAGES] + ["projects/", "service-areas/", "faqs/", "reviews/", "contact/"]
+    urls = ["", "about-us/", "services/"] + [f"services/{s['slug']}/" for s in PAGES] + ["projects/", "service-areas/", "faqs/", "blog/"] + [f"blog/{b['slug']}/" for b in POSTS] + ["reviews/", "contact/"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
         "".join(f"  <url><loc>{S['domain']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", xml)
@@ -809,6 +877,9 @@ if __name__ == "__main__":
     for s in PAGES:
         page_service(s)
     redirects()
+    page_blog()
+    for b in POSTS:
+        page_post(b)
     page_gallery()
     page_about()
     page_reviews()
