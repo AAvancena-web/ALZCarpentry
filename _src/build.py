@@ -149,18 +149,24 @@ def header(p, active=""):
 
 
 def insta_section(p):
-    # Placeholder feed: recent project photos linking to Instagram. On the live site, replace .ig-grid with the Instagram feed plugin embed.
-    shots = [33, 36, 31, 24, 37, 17, 39, 29]
-    tiles = "".join(f'<a class="ig-tile" href="{S['instagram']}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="{p.u(f"assets/img/gallery/project-{n:02d}.jpg")}" alt="" loading="lazy"><span>{ICON['ig']}</span></a>' for n in shots)
-    return f"""<section class="ig-sec" aria-label="Instagram">
-  <div class="wrap ig-head">
-    <div><span class="idx mono">Instagram</span><h2>Follow our latest projects</h2>
-      <p class="lead">Behind-the-scenes builds, before-and-afters and finished jobs from around Melbourne's north and north-east.</p></div>
-    <a class="btn btn-primary" href="{S['instagram']}" target="_blank" rel="noopener">{ICON['ig']} Follow @alz_carpentry</a>
+    # Placeholder feed: recent project photos linking to Instagram. On the live site, replace .ig-mosaic with the Instagram feed plugin embed.
+    shots = [33, 36, 31, 24, 37, 17, 39, 29, 35]
+    tiles = "".join(f'<a class="ig-tile{" ig-big" if k == 0 else ""}" href="{S['instagram']}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="{p.u(f"assets/img/gallery/project-{n:02d}.jpg")}" alt="" loading="lazy"><span>{ICON['ig']}</span></a>' for k, n in enumerate(shots))
+    return f"""<section class="ig-sec" aria-label="Instagram"><div class="wrap ig-grid2">
+  <div class="ig-card reveal">
+    <div class="ig-profile">
+      <span class="ig-avatar"><img src="{p.u('assets/img/logo-alt.jpg')}" alt="ALZ Carpentry"></span>
+      <div><b>alz_carpentry</b><small>ALZ Carpentry · Melbourne</small></div>
+    </div>
+    <span class="idx mono">Instagram</span>
+    <h2>Follow our latest projects</h2>
+    <p>Behind-the-scenes builds, before-and-afters and finished jobs from homes across Melbourne's north and north-east.</p>
+    <ul class="ig-tags"><li>#renovations</li><li>#carpentry</li><li>#framing</li><li>#decks</li></ul>
+    <a class="btn btn-primary btn-block" href="{S['instagram']}" target="_blank" rel="noopener">Follow @alz_carpentry {ICON['arrow']}</a>
   </div>
-  <!-- Instagram feed plugin: replace the grid below with the plugin embed on the live site -->
-  <div class="ig-grid">{tiles}</div>
-</section>"""
+  <!-- Instagram feed plugin: replace .ig-mosaic below with the plugin embed on the live site -->
+  <div class="ig-mosaic reveal">{tiles}</div>
+</div></section>"""
 
 
 def footer(p, quote="Get your free, fixed quote"):
