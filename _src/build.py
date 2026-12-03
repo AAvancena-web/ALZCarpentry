@@ -294,7 +294,7 @@ def cta_band(p, title="Ready to start your project?", text="Tell us what you're 
 </div></section>"""
 
 
-def final_quote(p, num="10", title="Get your free, fixed quote", default=""):
+def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote"):
     pts = ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"]
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
     return f"""<section class="final" id="get-quote"><div class="wrap final-grid">
@@ -304,9 +304,13 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default=""):
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
     <a class="big-phone" href="tel:{S['phone_tel']}"><small>Prefer to talk? Call Ali</small>{S['phone']}</a>
-    <p class="final-meta">{S['street']}, {S['suburb']} {S['state']} {S['postcode']} · Mon–Fri 7am–5pm · Sat 9am–5pm</p>
+    <dl class="final-info">
+      <div>{ICON['mail']}<dd><a href="mailto:{S['email']}">{S['email']}</a></dd></div>
+      <div>{ICON['pin']}<dd>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</dd></div>
+      <div>{ICON['clock']}<dd>Mon–Fri 7am–5pm · Sat 9am–5pm · Sun by appointment</dd></div>
+    </dl>
   </div>
-  <div class="reveal">{quote_form(p, default=default, form_id="quote", tag="h3")}</div>
+  <div class="reveal">{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
 </div></section>"""
 
 
@@ -421,36 +425,27 @@ def page_home():
 
 {how_section(p)}
 
-<section class="sec sec-beige"><div class="wrap">
-  {sec_head("", "Service areas", "Local to Melbourne's north &amp; north-east", f"Based in {S['suburb']}, so quotes are quick and we're on site on time.")}
-  <div class="areas-stack reveal">
-    <div class="area-chips center">{areas}</div>
-    <p class="muted center">Also servicing {sec_areas} and surrounds.</p>
-    <div class="map"><iframe title="ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-     src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
-  </div>
-  {sec_cta(p.u("service-areas/"), "All service areas")}
-</div></section>
-
-<section class="sec"><div class="wrap">
-  {sec_head("", "FAQs", "Common questions", "Straight answers to what homeowners ask us most.")}
-  <div class="faq-list faq-center reveal">{faq_details(HOME_FAQS[:6])}</div>
-  {sec_cta(p.u("faqs/"), "View all 24 FAQs")}
-</div></section>
-
-<section class="final final-cta" id="get-quote"><div class="wrap final-grid">
-  <div class="final-copy reveal">
-    <span class="idx mono">Free quote</span>
-    <h2>Get your free, fixed quote</h2>
-    <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
-    <div class="btn-row"><a class="btn btn-brand btn-lg" href="#quote">Request a free quote {ICON['arrow']}</a></div>
-  </div>
+<section class="sec sec-beige"><div class="wrap areas-grid">
   <div class="reveal">
-    <a class="big-phone" href="tel:{S['phone_tel']}"><small>Prefer to talk? Call Ali</small>{S['phone']}</a>
-    <ul class="ticks">{"".join(f"<li>{ICON['check']} {x}</li>" for x in ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"])}</ul>
-    <p class="final-meta">{S['street']}, {S['suburb']} {S['state']} {S['postcode']} · Mon–Fri 7am–5pm · Sat 9am–5pm</p>
+    <span class="idx mono">Service areas</span>
+    <h2>Local to Melbourne's north &amp; north-east</h2>
+    <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
+    <div class="area-chips">{areas}</div>
+    <p class="muted">Also servicing {sec_areas} and surrounds.</p>
+    <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
   </div>
+  <div class="map reveal"><iframe title="ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+     src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
 </div></section>
+
+<section class="sec"><div class="wrap faq-grid">
+  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
+    <p class="lead">Straight answers to what homeowners ask us most.</p>
+    <a class="btn btn-primary" href="{p.u('faqs/')}">View all 24 FAQs {ICON['arrow']}</a></div>
+  <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
+</div></section>
+
+{final_quote(p, "", form_id="quote2")}
 """
     write("index.html", head(p, "Home Extension Services Melbourne | Alz Carpentry",
                              "Quality carpentry, home extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
@@ -519,10 +514,11 @@ def page_service(s):
   <div class="why-list">{why_items()}</div>
 </div></section>
 {reviews_section(p, "", REVIEWS[:4])}
-<section class="sec"><div class="wrap">
-  {sec_head("", "FAQs", "Common questions", "")}
-  <div class="faq-list faq-center reveal">{faq_details(s['faqs'])}</div>
-  {sec_cta(p.u("faqs/"), "View all FAQs")}
+<section class="sec"><div class="wrap faq-grid">
+  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
+    <p class="lead">Straight answers to what homeowners ask us most.</p>
+    <a class="btn btn-primary" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
+  <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
 </div></section>
 <section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
 {cta_band(p, s['cta'])}

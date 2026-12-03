@@ -801,3 +801,35 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .how-step.active .how-card { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) { .how-line span { transform: none; } }
+
+/* No green: charcoal primary, brand-yellow quote section */
+:root { --forest: #1d211f; --forest-2: #000000; }
+.btn-primary { background: var(--ink); }
+.btn-primary:hover { background: #000; }
+.area-chips span.home { background: var(--brand); color: var(--brand-ink); }
+.areas-grid .lead + .area-chips { margin-top: 24px; }
+.areas-grid .muted { margin-bottom: 28px; }
+.faq-grid .lead { margin-bottom: 28px; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255,198,26,.35); }
+.chip i { background: var(--brand); }
+
+.final { background: var(--brand); color: var(--brand-ink); position: relative; overflow: hidden; }
+.final::before { content: ""; position: absolute; right: -80px; top: 0; bottom: 0; width: 520px; background: repeating-linear-gradient(180deg, rgba(0,0,0,.06) 0 12px, transparent 12px 26px); transform: skewX(-24deg); pointer-events: none; }
+.final .wrap { position: relative; }
+.final .idx { color: var(--brand-ink); opacity: .7; }
+.final h2 { color: var(--brand-ink); }
+.final .lead { color: #3b3520; }
+.final .ticks svg { color: var(--brand-ink); }
+.final .ticks li { color: var(--brand-ink); font-weight: 500; }
+.final .big-phone { color: var(--brand-ink); }
+.final .big-phone:hover { color: #000; }
+.final .big-phone small { opacity: .75; }
+.final-info { margin: 28px 0 0; display: grid; gap: 12px; }
+.final-info div { display: flex; gap: 12px; align-items: flex-start; }
+.final-info svg { width: 18px; height: 18px; flex: none; margin-top: 4px; }
+.final-info dd { margin: 0; }
+.final-info a { text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.25); }
+.final .quote-card { box-shadow: 0 40px 70px -30px rgba(0,0,0,.45); }
+.final .quote-card .btn-primary { background: var(--brand-ink); color: #fff; }
+.final .quote-card .btn-primary:hover { background: #000; }
+.final .field input, .final .field select, .final .field textarea { background: #f6f3ee; }
