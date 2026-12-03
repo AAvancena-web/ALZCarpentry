@@ -453,7 +453,7 @@ def page_home():
 
 {reviews_section(p, "", REVIEWS[:8])}
 
-<section class="sec"><div class="wrap">
+<section class="sec sec-white home-services"><div class="wrap">
   {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
   <div class="svc-grid12">{home_cards}</div>
   {sec_cta(p.u("services/"), "View all services")}
