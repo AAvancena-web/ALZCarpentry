@@ -114,6 +114,21 @@
     });
   }
 
+  // Reviews carousel arrows
+  document.querySelectorAll('.gr-carousel').forEach(function (c) {
+    var track = c.querySelector('.gr-track'), prev = c.querySelector('.gr-prev'), next = c.querySelector('.gr-next');
+    function step() { var card = track.querySelector('.gr'); return card ? card.getBoundingClientRect().width + 20 : track.clientWidth; }
+    function update() {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+    window.addEventListener('resize', update); update();
+  });
+
   // Gallery filters (Projects page groups, and the home page grid with a photo limit)
   document.querySelectorAll('.filters').forEach(function (filters) {
     var gridId = filters.getAttribute('data-grid'), limit = parseInt(filters.getAttribute('data-limit') || '0', 10);

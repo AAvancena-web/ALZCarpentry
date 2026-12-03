@@ -272,7 +272,11 @@ def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our 
   {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
   <div class="ti-widget-slot"></div>
-  <div class="gr-grid">{review_cards(items)}</div>
+  <div class="gr-carousel">
+    <button class="gr-nav gr-prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="gr-grid gr-track" tabindex="0" aria-label="Customer reviews">{review_cards(items + [r for r in REVIEWS if r not in items])}</div>
+    <button class="gr-nav gr-next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
   <div class="sec-foot gr-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all {S['review_count']} reviews on Google {ICON['arrow']}</a></div>
 </div></section>"""
 

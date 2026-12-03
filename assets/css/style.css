@@ -1377,3 +1377,27 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .toc i { width: 12px; height: 12px; }
 .toc::before { right: 5px; }
 @media (min-width: 1500px) { .toc { right: 18px; } .toc i { width: 14px; height: 14px; } .toc::before { right: 6px; } }
+
+/* Reviews carousel with arrows */
+.gr-carousel { position: relative; }
+.gr-track { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 6px 2px 18px; margin: -6px -2px -18px; scrollbar-width: none; }
+.gr-track::-webkit-scrollbar { display: none; }
+.gr-track > .gr { scroll-snap-align: start; }
+.gr-nav { position: absolute; top: 50%; z-index: 3; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--brand-ink); color: #fff; display: grid; place-content: center; cursor: pointer; box-shadow: 0 16px 30px -14px rgba(0,0,0,.6); transform: translateY(-50%); transition: background .2s, color .2s, opacity .3s, transform .3s var(--ease); }
+.gr-nav svg { width: 22px; height: 22px; }
+.gr-prev { left: -26px; }
+.gr-next { right: -26px; }
+.gr-nav:hover { background: var(--brand); color: var(--brand-ink); transform: translateY(-50%) scale(1.06); }
+.gr-nav[disabled] { opacity: 0; pointer-events: none; }
+@media (max-width: 1100px) { .gr-track { grid-auto-columns: calc((100% - 20px) / 2); } .gr-prev { left: -10px; } .gr-next { right: -10px; } }
+@media (max-width: 620px) { .gr-track { grid-auto-columns: 86%; } .gr-nav { width: 44px; height: 44px; } .gr-prev { left: -6px; } .gr-next { right: -6px; } }
+/* Review arrows below the cards (clear of the side dot nav) */
+.gr-carousel { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.gr-track { order: 1; flex: 1 1 100%; width: 100%; }
+.gr-nav, .gr-prev, .gr-next { position: static; order: 2; transform: none; margin-top: 22px; left: auto; right: auto; }
+.gr-nav:hover { transform: scale(1.06); }
+.gr-nav[disabled] { opacity: .3; pointer-events: none; }
+.reviews-sec .sec-foot { margin-top: 28px; }
+/* Dot labels only on hover, so they never cover content */
+.toc a.active .toc-label { opacity: 0; transform: translateX(8px); }
+.toc a:hover .toc-label, .toc:hover a .toc-label { opacity: 1; transform: none; }
