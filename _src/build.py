@@ -124,11 +124,9 @@ def header(p, active=""):
   <nav class="nav" aria-label="Main">
     {nav('', 'Home', 'home')}
     {nav('about-us/', 'About', 'about')}
-    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{svc_cur}>Services {ICON['chev']}</button>
+    <div class="dd"><a class="dd-top" href="{p.u('services/')}" aria-haspopup="true"{svc_cur}>Services <span class="dd-chev" role="button" tabindex="0" aria-label="Show services" aria-expanded="false">{ICON['chev']}</span></a>
       <div class="dd-panel dd-list">
-        <span class="mono">Our services</span>
         <div class="dd-links">{links}</div>
-        <a class="dd-all" href="{p.u('services/')}">View all services →</a>
       </div>
     </div>
     {nav('projects/', 'Projects', 'projects')}

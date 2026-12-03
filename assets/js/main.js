@@ -12,13 +12,15 @@
 
   // Services dropdown
   document.querySelectorAll('.dd').forEach(function (dd) {
-    var btn = dd.querySelector('button');
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = hoverable ? true : !dd.classList.contains('open');
+    var btn = dd.querySelector('.dd-chev');
+    function toggle(e) {
+      e.preventDefault(); e.stopPropagation();
+      var open = !dd.classList.contains('open');
       dd.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    }
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
     if (hoverable) {
       dd.addEventListener('mouseenter', function () { dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); });
       dd.addEventListener('mouseleave', function () { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
