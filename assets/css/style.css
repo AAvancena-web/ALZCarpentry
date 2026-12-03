@@ -1317,3 +1317,26 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* Hazard stripe above the map too */
 .site-map::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 2; background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--brand-ink) 14px 28px); }
 .site-map iframe { margin-top: 10px; }
+
+/* Free quote on black, no column divider */
+.final { border-top: 0; }
+.final-card { background: var(--brand-ink); }
+.final-copy::after { background: var(--brand-ink); }
+.final-form, .final-form::before { background: var(--brand-ink); border-left: 0; border-top: 0; }
+.final-form::before { background: radial-gradient(600px 400px at 100% 0%, rgba(255,198,26,.12), transparent 65%); }
+.final .final-copy { color: #f1eee8; }
+.final .final-copy .idx { color: var(--brand); }
+.final .final-copy h2 { color: #fff; }
+.final .final-copy .lead { color: #bdb8af; }
+.final .final-copy .ticks li { color: #ece8e1; }
+.final .cinfo li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); box-shadow: none; }
+.final .cinfo li:hover { background: rgba(255,255,255,.08); border-color: var(--brand); }
+.final .ci-txt small { color: var(--brand); }
+.final .ci-txt span, .final .ci-txt a { color: #fff; }
+.final .ci-txt a:hover { color: var(--brand); }
+.fq-rating { color: #fff; }
+.fq-rating > svg { background: #fff; border: 0; }
+.fq-rating small { color: #a9a49b; }
+.fq-rating:hover b { color: var(--brand); }
+.final-form .quote-card { box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); border: 0; }
+@media (max-width: 960px) { .final-form { border-top: 0; } }
