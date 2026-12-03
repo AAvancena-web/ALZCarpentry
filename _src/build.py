@@ -430,7 +430,7 @@ def write(path, content):
 
 
 
-def why_section(p, title="Why choose ALZ Carpentry?", img="gallery/project-35.jpg", cls="sec home-why"):
+def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cls="sec home-why"):
     items = [
         (f"{S['years']} years' experience", f"Ali has built and renovated homes across Melbourne's north and north-east for {S['years']} years, and visits every site himself."),
         ("Workmanship you can see", "Square cuts, clean joins and finishes you'll notice every day, done properly the first time."),
@@ -538,7 +538,7 @@ def page_home():
     featured = [3, 24, 2, 17, 6, 11, 29, 15, 33]
     order = []
     for n in featured + BA_HORIZONTAL + BA_VERTICAL + sorted(GALLERY):
-        if n not in order and n != 35:   # 35 is already used as the Why ALZ photo
+        if n not in order:
             order.append(n)
     work = gallery_items(p, order, label=True)
     # keep each photo once, in order
@@ -731,7 +731,7 @@ def page_about():
 <div class="aud-tags">{"".join(f'<a href="{svc_url(p, SVC[k])}">{E(nm(SVC[k]))}</a>' for k in ks if k in SVC)}</div></div>''' for i, (w, t, ks) in enumerate(AUDIENCES))
     stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/section.jpg") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="services/house-renovations.jpg") + f"""
 <section class="sec ab-story"><div class="wrap split">
   {framed_photo(p.u('assets/img/home/kitchen.jpg'), "Kitchen renovation with timber joinery", S['years'], "Years of<br>experience")}
   <div class="reveal">
@@ -758,7 +758,7 @@ def page_about():
   <div class="aud-grid2">{aud}</div>
   {sec_cta(p.u("services/"), "Explore our services")}
 </div></section>
-{why_section(p, img="home/facebook-project-1.jpg", cls="sec ab-why2")}"""
+{why_section(p, cls="sec ab-why2")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
