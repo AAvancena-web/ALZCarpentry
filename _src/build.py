@@ -420,7 +420,10 @@ def page_home():
     home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
-    work = gallery_items(p, [3, 24, 2, 17, 6, 11, 29, 15, 33], label=True)
+    featured = [3, 24, 2, 17, 6, 11, 29, 15, 33]
+    work = gallery_items(p, featured + [n for n in BA_HORIZONTAL + BA_VERTICAL + sorted(GALLERY) if n not in featured], label=True)
+    # keep each photo once, in order
+    tabs = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
     areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
     sec_areas = "".join(area_btn(a) for a in AREAS_SECONDARY)
     body = f"""
@@ -455,9 +458,10 @@ def page_home():
   {sec_cta(p.u("services/"), "View all services")}
 </div></section>
 
-<section class="sec sec-showcase"><div class="wrap">
+<section class="sec sec-white home-work"><div class="wrap">
   {sec_head("02", "Our work", "Real projects, real homes", "Completed jobs and before-and-afters from homes across Melbourne's north and north-east.")}
-  <div class="showcase">{work}</div>
+  <div class="filters center reveal" role="toolbar" aria-label="Filter projects" data-grid="home-grid" data-limit="9">{tabs}</div>
+  <div class="showcase" id="home-grid">{work}</div>
   {sec_cta(p.u("projects/"), "View all projects", cls="btn-brand")}
 </div></section>
 

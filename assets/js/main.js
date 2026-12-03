@@ -114,17 +114,28 @@
     });
   }
 
-  // Gallery filters
-  var filters = document.querySelector('.filters');
-  if (filters) filters.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    filters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
-    var cat = b.getAttribute('data-filter');
-    document.querySelectorAll('.gallery a').forEach(function (a) { a.classList.toggle('hide', cat !== 'all' && a.getAttribute('data-cat') !== cat); });
-    // hide a group heading + grid when the filter leaves it empty
-    document.querySelectorAll('.g-group').forEach(function (h) {
-      var g = h.nextElementSibling, any = g && g.querySelector('a:not(.hide)');
-      h.classList.toggle('hide', !any); if (g) g.style.display = any ? '' : 'none';
+  // Gallery filters (Projects page groups, and the home page grid with a photo limit)
+  document.querySelectorAll('.filters').forEach(function (filters) {
+    var gridId = filters.getAttribute('data-grid'), limit = parseInt(filters.getAttribute('data-limit') || '0', 10);
+    var items = gridId ? document.querySelectorAll('#' + gridId + ' a') : document.querySelectorAll('.gallery a');
+    function apply(cat) {
+      var shown = 0;
+      items.forEach(function (a) {
+        var match = cat === 'all' || a.getAttribute('data-cat') === cat;
+        var show = match && (!limit || shown < limit);
+        if (show) shown++;
+        a.classList.toggle('hide', !show);
+      });
+      if (!gridId) document.querySelectorAll('.g-group').forEach(function (h) {
+        var g = h.nextElementSibling, any = g && g.querySelector('a:not(.hide)');
+        h.classList.toggle('hide', !any); if (g) g.style.display = any ? '' : 'none';
+      });
+    }
+    apply('all');
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      filters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      apply(b.getAttribute('data-filter'));
     });
   });
 
