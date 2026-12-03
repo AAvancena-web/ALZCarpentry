@@ -443,11 +443,21 @@ def page_home():
     <span class="idx mono">Service areas</span>
     <h2>Local to Melbourne's north &amp; north-east</h2>
     <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
-    <p class="area-hint mono">Tap a suburb to see it on the map</p>
-    <div class="area-chips" data-map-group>{areas}</div>
-    <p class="muted area-also">Also servicing:</p>
-    <div class="area-chips light" data-map-group>{sec_areas}</div>
-    <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
+    <ul class="area-facts">
+      <li>{ICON['pin']}<span><b>Greensborough</b>Home base</span></li>
+      <li>{ICON['clock']}<span><b>Fast quotes</b>Quick call-backs</span></li>
+      <li>{ICON['check']}<span><b>{len(AREAS_PRIMARY) + len(AREAS_SECONDARY)} suburbs</b>North &amp; north-east</span></li>
+    </ul>
+    <div class="area-card">
+      <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
+      <div class="area-chips">{areas}</div>
+      <div class="area-card-head sub"><span class="mono">Also servicing</span></div>
+      <div class="area-chips light">{sec_areas}</div>
+    </div>
+    <div class="area-cta">
+      <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
+      <a class="area-call" href="tel:{S['phone_tel']}">Suburb not listed? <b>Call Ali {S['phone']}</b></a>
+    </div>
   </div>
   {area_map()}
 </div></section>

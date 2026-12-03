@@ -861,3 +861,37 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .trustbar .tb-item b { color: var(--brand-ink); }
 .trustbar .tb-item b .stars { color: var(--brand-ink); }
 .trustbar .tb-sub { color: #4a4228; }
+
+/* Service areas: equal-height map + richer left column */
+.areas-grid { align-items: stretch; }
+.areas-grid > .reveal:first-child { display: flex; flex-direction: column; }
+.area-map { display: flex; flex-direction: column; min-height: 520px; }
+.area-map iframe { flex: 1; height: 100%; min-height: 0; border-radius: 18px; box-shadow: 0 30px 60px -34px rgba(18,20,19,.5); }
+.map-label { left: 18px; top: 18px; }
+.area-facts { list-style: none; padding: 0; margin: 26px 0 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.area-facts li { display: flex; align-items: center; gap: 12px; background: var(--white); border-radius: 14px; padding: 14px 16px; }
+.area-facts svg { width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); flex: none; }
+.area-facts span { display: flex; flex-direction: column; line-height: 1.25; font-size: .85rem; color: var(--muted); }
+.area-facts b { color: var(--ink); font-size: .98rem; font-family: var(--display); }
+.area-card { background: var(--white); border-radius: 18px; padding: 24px 24px 22px; box-shadow: 0 20px 40px -32px rgba(18,20,19,.4); flex: 1; }
+.area-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.area-card-head .mono { color: var(--timber); }
+.area-card-head.sub { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.area-tap { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); }
+.area-tap svg { width: 14px; height: 14px; color: var(--timber); }
+.area-card .area-chips { margin: 14px 0 0; }
+.area-card .area-btn { background: var(--bg); }
+.area-card .area-chips.light .area-btn { background: transparent; }
+.area-card .area-btn.active { background: var(--brand); }
+.area-hint { display: none; }
+.area-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 26px; }
+.area-call { text-decoration: none; color: var(--muted); font-size: .95rem; }
+.area-call b { color: var(--ink); border-bottom: 1.5px solid var(--brand); }
+.area-call:hover b { color: var(--timber); }
+.areas-grid .area-chips + .muted { display: none; }
+@media (max-width: 960px) {
+  .area-map { min-height: 380px; }
+}
+@media (max-width: 620px) {
+  .area-facts { grid-template-columns: 1fr; }
+}
