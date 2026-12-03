@@ -140,7 +140,7 @@ def header(p, active=""):
   </nav>
   <div class="hdr-cta">
     <a class="hdr-phone" href="tel:{S['phone_tel']}">{ICON['phone']}<span>{S['phone']}</span></a>
-    <a class="btn btn-primary btn-sm" href="{p.u('contact/')}"{' aria-current="page"' if active == "contact" else ""}>Get a Quote</a>
+    <a class="btn btn-primary" href="{p.u('contact/')}"{' aria-current="page"' if active == "contact" else ""}>Get a Quote {ICON['arrow']}</a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">{ICON['menu']}</button>
   </div>
 </div></header>
