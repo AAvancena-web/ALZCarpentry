@@ -227,8 +227,7 @@ def review_cards(items):
 
 def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our clients say"):
     items = items or REVIEWS[:4]
-    summary = f"""<a class="gr-summary" href="{S['google']}" target="_blank" rel="noopener">
-    <b>EXCELLENT</b><span class="gr-sum-stars">★★★★★</span><small>Based on <u>{S['review_count']} reviews</u></small>{GWORD}</a>"""
+    summary = f"""<a class="gr-pill" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<b>Excellent</b><span class="gr-sum-stars">★★★★★</span><small>{S['review_count']} Google reviews</small></a>"""
     return f"""<section class="{cls} reviews-sec" id="reviews"><div class="wrap">
   {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
