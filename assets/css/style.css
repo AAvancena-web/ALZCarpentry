@@ -1074,3 +1074,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .showcase a.hide { display: none; }
 .home-work .showcase a { animation: fadeUp .5s var(--ease) both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
+.home-work .g-tag { display: none !important; }
