@@ -711,7 +711,8 @@ def page_about():
             ("Reliability", "We show up on time, return calls and stick to the plan."),
             ("Honesty", "Upfront pricing and straight advice, even if that means telling you what you don't need."),
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
-    vals_html = "".join(f'<div class="why reveal"><span class="mono">0{i + 1}</span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
+    vicons = ["hammer", "clock", "shield", "award"]
+    vals_html = "".join(f'<div class="val-card reveal"><span class="val-ico">{ICON[vicons[i]]}<i>{i + 1:02d}</i></span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
     aud = "".join(f'<div class="aud reveal"><h3>{E(w)}</h3><p>{E(t)}</p></div>' for w, t, _ in AUDIENCES)
     body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/kitchen.jpg") + f"""
 <section class="sec sec-first"><div class="wrap split">
@@ -723,9 +724,9 @@ def page_about():
     <p class="sig">Ali <small class="mono">Owner, ALZ Carpentry</small></p>
   </div>
 </div></section>
-<section class="sec sec-beige"><div class="wrap why-grid">
-  <div class="why-intro reveal"><span class="idx mono">Values</span><h2>What we stand for</h2><p class="lead">Four simple rules we hold ourselves to on every job.</p></div>
-  <div class="why-list">{vals_html}</div>
+<section class="sec values-sec"><div class="wrap">
+  {sec_head("", "Values", "What we stand for", "Four simple rules we hold ourselves to on every job.", center=True)}
+  <div class="val-grid">{vals_html}</div>
 </div></section>
 <section class="sec"><div class="wrap">
   {sec_head("03", "Who we help", "A renovation partner for every stage of home life")}
