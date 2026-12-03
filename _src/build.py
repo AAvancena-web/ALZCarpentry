@@ -438,8 +438,8 @@ def why_section(p, title="Why choose ALZ Carpentry?", img="gallery/project-35.jp
         ("Licensed, insured &amp; guaranteed", "Fully insured on every job and backed by our workmanship warranty."),
     ]
     why_html = "".join(f'<div class="ab-why-item"><span class="aud-num mono">{i + 1:02d}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(items))
-    return f"""<section class="{cls} why-split"><div class="wrap split ab-split">
-  {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", S['review_count'], "Five-star<br>Google reviews")}
+    return f"""<section class="{cls} why-split"><div class="wrap split ab-split ab-split-rev">
+  {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", ICON['award'], "Workmanship<br>warranty on every job", cls="ab-photo-right")}
   <div class="reveal">
     <span class="idx mono">Why ALZ</span><h2>{title}</h2>
     <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>

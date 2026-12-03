@@ -1715,3 +1715,12 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .ab-why-item p { margin: 0; color: var(--muted); font-size: .96rem; }
 @media (max-width: 960px) { .ab-split { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .val-list { grid-template-columns: 1fr; } }
+
+/* Why ALZ: content left, framed photo right */
+.ab-split-rev > .ab-photo { order: 2; }
+.ab-split-rev { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.ab-photo-right figcaption { left: auto; right: -46px; }
+.ab-photo figcaption b svg { width: 40px; height: 40px; color: var(--brand); display: block; }
+@media (max-width: 960px) { .ab-split-rev > .ab-photo { order: 0; } .ab-photo-right figcaption { right: auto; left: 12px; } }
+@media (max-width: 960px) { .ab-split.ab-split-rev { grid-template-columns: 1fr; } }
+@media (min-width: 961px) { .ab-photo-right figcaption { right: -18px; } }
