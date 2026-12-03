@@ -680,7 +680,6 @@ def page_services():
     def cards(items, start=0):
         return "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}"><div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="" loading="lazy"></div>
 <div class="svc-body"><span class="mono">{start + i + 1:02d}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(items))
-    jump = "".join(f'<a href="#{x["slug"]}">{E(nm(x))}</a>' for x in PAGES)
     rows = ""
     for i, x in enumerate(PAGES):
         ticks = "".join(f"<li>{ICON['check']} {E(t)}</li>" for t in x["points"])
@@ -699,7 +698,6 @@ def page_services():
   </div>
 </div></section>"""
     body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="services/house-renovations.jpg") + f"""
-<nav class="svc-jump" aria-label="Jump to a service"><div class="wrap">{jump}</div></nav>
 {rows}
 {how_section(p)}
 {why_section(p, photo_right=len(PAGES) % 2 == 1)}
