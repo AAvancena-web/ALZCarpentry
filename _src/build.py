@@ -531,7 +531,7 @@ def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a 
         <a class="btn btn-secondary btn-lg" href="{p.u('projects/')}">Our projects {ICON['arrow']}</a>
       </div>"""
     img = hero_bg(img)
-    return f"""<section class="hero hero-home hero-inner">
+    return f"""<section class="hero hero-home hero-inner hero-photo">
   <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/' + img)}" alt="" fetchpriority="high"></div>
   <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
@@ -652,17 +652,7 @@ def page_service(s):
     jump = ""
     if s.get("group"):
         jump = '<div class="jump">' + "".join(f'<a href="#{c}">{E(SVC[c]["name"])}</a>' for c in s["children"]) + "</div>"
-    prose = ""
-    for i, sec in enumerate(s["body"]):
-        h2, blocks = sec[0], sec[1]
-        sid = f' id="{sec[2]}"' if len(sec) > 2 else ""
-        inner = "".join(block_html(k, d) for k, d in blocks).replace("{IMG}", p.u("assets/img/"))
-        if len(sec) > 2:
-            prose += f'<section class="prose-group"{sid}><h2>{E(h2)}</h2>{inner}</section>'
-        else:
-            prose += f'<h2>{E(h2)}</h2>' + inner
-        if i == 1 and s.get("img2"):
-            prose += f'<figure class="prose-img"><img src="{p.u("assets/img/" + s["img2"])}" alt="Pergola by ALZ Carpentry" loading="lazy"></figure>'
+    prose = service_bands(p, s)
     others = "".join(f'<a href="{svc_url(p, x)}">{E(nm(x))}</a>' for x in PAGES if x is not s)
     gal = ""
     if s["gallery"]:
@@ -677,10 +667,7 @@ def page_service(s):
     body = f"""
 {form_hero(p, crumbs, E(s['h1']), E(s['intro']), s['img'], extra=f'<ul class="ticks">{pts}</ul>{jump}', default="" if s.get("group") else s['name'], form_title="Free " + E(nm(s)).lower() + " quote")}
 {intro_strip(p)}
-<section class="sec sec-white"><div class="wrap content-grid">
-  <article class="prose reveal">{prose}</article>
-  <aside class="sidebar">{side_services(p, s)}</aside>
-</div></section>
+{prose}
 {gal}
 {why_section(p, "Why choose ALZ for " + E(nm(s)).lower() + "?")}
 {how_section(p)}
@@ -690,13 +677,49 @@ def page_service(s):
           + header(p, "services") + body + footer(p, s['cta']))
 
 
+def service_bands(p, s):
+    """Each body section as a full-width band, styled like the services/about splits:
+    eyebrow + heading + content, alternating backgrounds, photo on alternate sides where one is available."""
+    shown = set(s["gallery"][:6])
+    hero = hero_bg(s["img"])
+    pool = [x for x in [s.get("img2"), s["img"]] if x and x != hero] + [f"gallery/project-{n:02d}.jpg" if isinstance(n, int) else n for n in s["gallery"] if n not in shown]
+    n = len(s["body"])
+    out = ""
+    for i, sec in enumerate(s["body"]):
+        h2, blocks = sec[0], list(sec[1])
+        sid = f' id="{sec[2]}"' if len(sec) > 2 else ""
+        photo = None
+        if blocks and blocks[0][0] == "img":
+            photo = blocks.pop(0)[1]
+        blocks = [b for b in blocks if b[0] != "img"]
+        if photo is None and i % 2 == 0 and pool:
+            photo = pool.pop(0)
+        inner = "".join(block_html(k, d) for k, d in blocks).replace("{IMG}", p.u("assets/img/"))
+        alt = " svx-alt" if i % 2 else ""
+        head_html = f'<span class="idx mono">{i + 1:02d} / {n:02d}</span><h2>{E(h2)}</h2>'
+        if photo:
+            src = photo if photo.startswith("http") else p.u("assets/img/" + photo)
+            out += f"""<section class="svx svc-band{alt}"{sid}><div class="wrap svx-grid svc-band-grid{' rev' if i % 2 else ''}">
+  <div class="svx-img svc-band-img reveal"><img src="{src}" alt="{E(h2)} by ALZ Carpentry" loading="lazy"><span class="svx-num mono">{i + 1:02d}</span></div>
+  <div class="svx-body prose svc-band-body reveal">{head_html}{inner}</div>
+</div></section>"""
+        else:
+            out += f"""<section class="svx svc-band svc-band-text{alt}"{sid}><div class="wrap svc-text-grid">
+  <div class="svc-text-head reveal">{head_html}</div>
+  <div class="prose svc-band-body reveal">{inner}</div>
+</div></section>"""
+    return out
+
+
 # ---------------------------------------------------------------- other pages
 def page_hero(p, crumb, title, lead, buttons=True, img="services/house-renovations.jpg", form=True, reviews=True, extra="", btns=None, rating=True):
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <span>{crumb}</span></nav>'
     if form:
         return form_hero(p, crumbs, title, lead, img, extra=extra, btns=btns, rating=rating) + ("\n" + intro_strip(p) if reviews else "")
     btn_html = f"""<div class="btn-row"><a class="btn btn-primary btn-lg" href="{p.u('contact/')}#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>""" if buttons else ""
-    return f"""<section class="page-hero"><div class="wrap">
+    return f"""<section class="page-hero hero-photo">
+<div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/' + hero_bg(img))}" alt="" fetchpriority="high"></div>
+<div class="wrap">
 {crumbs}
 <h1>{title}</h1><p class="hero-sub">{lead}</p>{btn_html}
 </div></section>"""
@@ -739,8 +762,9 @@ def page_gallery():
     p = Page("projects/index.html", 1)
     btns = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
     body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg") + f"""
-<section class="sec sec-first"><div class="wrap">
-  <div class="filters" role="toolbar" aria-label="Filter projects">{btns}</div>
+<section class="sec sec-first proj-sec"><div class="wrap">
+  <div class="proj-tabs-wrap"><span class="proj-tabs-label mono">Filter by project type</span>
+  <div class="filters proj-tabs" role="toolbar" aria-label="Filter projects">{btns}</div></div>
   <h2 class="g-group">Before &amp; after: side by side</h2>
   <div class="gallery">{gallery_items(p, BA_HORIZONTAL)}</div>
   <h2 class="g-group">Before &amp; after: top and bottom</h2>
@@ -827,9 +851,19 @@ def page_reviews():
 def page_faqs():
     p = Page("faqs/index.html", 1)
     keys = [k for _, items in FAQ_GROUPS for k, _, _ in items]
-    groups = "".join(f'<div class="faq-group reveal"><h3 class="mono">{E(g)}</h3>{faq_details([k for k, _, _ in items])}</div>' for g, items in FAQ_GROUPS)
+    def gid(g):
+        return "faq-" + re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")
+    chips = "".join(f'<a href="#{gid(g)}">{E(g)} <span>{len(items)}</span></a>' for g, items in FAQ_GROUPS)
+    groups = "".join(f"""<div class="faq-group faq-block reveal" id="{gid(g)}">
+  <div class="faq-block-head"><span class="faq-block-num mono">{i + 1:02d}</span><h2>{E(g)}</h2><span class="faq-block-count">{len(items)} questions</span></div>
+  <div class="faq-list">{faq_details([k for k, _, _ in items])}</div></div>""" for i, (g, items) in enumerate(FAQ_GROUPS))
     body = page_hero(p, "FAQs", "Frequently asked questions", "Straight answers about decks, extensions, renovations, flooring, permits, insurance and quotes. Can't see yours? Call Ali.") + f"""
-<section class="sec sec-white"><div class="wrap faq-page">{groups}</div></section>"""
+<section class="sec sec-white faq-sec"><div class="wrap faq-one">
+  <div class="faq-jump reveal"><span class="mono">Jump to a topic</span><nav aria-label="FAQ topics">{chips}</nav></div>
+  {groups}
+  <div class="faq-more reveal"><div><b>Can't see your question?</b><p>Ali is happy to talk it through. Call for straight advice and a free on-site quote.</p></div>
+  <a class="btn btn-primary" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>
+</div></section>"""
     write(p.path, head(p, "FAQs | ALZ Carpentry Melbourne",
                        "Answers to common questions about decks, extensions, renovations, timber flooring, permits, insurance, warranties and quotes from ALZ Carpentry.",
                        "faqs/", [faq_ld(keys)]) + header(p) + body + footer(p))
