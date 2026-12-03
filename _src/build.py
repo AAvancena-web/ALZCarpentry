@@ -12,13 +12,14 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, AREAS_PRIMARY,
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
-                     AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL, SERVICE_GROUPS)
+                     AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL, SERVICE_GROUPS, TOP_REVIEWS)
 from icons import ICON
 from blog import POSTS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 E = html.escape
 S = SITE
+TOP = [r for n in TOP_REVIEWS for r in REVIEWS if r[0] == n]
 FAQ = {k: (q, a) for _, items in FAQ_GROUPS for k, q, a in items}
 SVC = {s["slug"]: s for s in SERVICES}
 CHILD_OF = {c: g["slug"] for g in SERVICE_GROUPS for c in g["children"]}
@@ -459,7 +460,7 @@ def page_home():
 
 {trust_bar('to-white')}
 
-{reviews_section(p, "", REVIEWS[:8])}
+{reviews_section(p, "", TOP)}
 
 <section class="sec sec-white home-services"><div class="wrap">
   {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
@@ -603,7 +604,7 @@ def page_service(s):
     <p class="lead">Experienced, local and easy to deal with. Here's what you can expect.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
-{reviews_section(p, "", REVIEWS[:4])}
+{reviews_section(p, "", TOP)}
 <section class="sec"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
@@ -693,7 +694,7 @@ def page_about():
   <p class="lead">You're trusting us with your biggest investment.</p><p class="muted">ABN {S['abn']}. Certificates of currency and references available on request.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
-{reviews_section(p, "", REVIEWS[:4], cls="sec")}
+{reviews_section(p, "", TOP, cls="sec")}
 {final_quote(p, "06", "Talk to Ali about your project")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",

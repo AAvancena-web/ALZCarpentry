@@ -615,3 +615,6 @@ SERVICE_GROUPS = [
         "faqs": ["plaster", "cabinetry", "cleanup", "quote"],
     },
 ]
+
+# The four most persuasive reviews, shown on the home page and service pages.
+TOP_REVIEWS = ["Rizan Ramadan", "Jodie Peel", "Naomi Soumaya", "Khodar Assaad"]
