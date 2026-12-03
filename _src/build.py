@@ -318,9 +318,9 @@ def page_home():
     services = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}">
   <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
   <div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
-    home_cards = "".join(f"""<a class="svc-card svc-12 reveal" href="{p.u('services/' + slug + '/')}">
-  <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)}" loading="lazy"></div>
-  <div class="svc-body"><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">View service {ICON['arrow']}</span></div></a>""" for title, tag, slug, img in HOME_CARDS)
+    home_cards = "".join(f"""<a class="fcard reveal" href="{p.u('services/' + slug + '/')}">
+  <img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy">
+  <div class="fcard-body"><span class="fcard-num">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="fcard-go">View service <em>→</em></span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
     work = gallery_items(p, [17, 29, 3, 24, 22], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
