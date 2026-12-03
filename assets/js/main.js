@@ -58,6 +58,44 @@
     }
   });
 
+  // How it works: light the steps up 1 -> 4, then keep cycling gently
+  var track = document.querySelector('.how-track');
+  if (track) {
+    var hsteps = track.querySelectorAll('.how-step'), n = hsteps.length, line = track.querySelector('.how-line');
+    function sizeLine() {
+      if (!line) return;
+      if (window.innerWidth <= 960) {
+        var icos = track.querySelectorAll('.how-ico'), tr = track.getBoundingClientRect();
+        var a = icos[0].getBoundingClientRect(), z = icos[icos.length - 1].getBoundingClientRect();
+        line.style.top = (a.top + a.height / 2 - tr.top) + 'px';
+        line.style.height = (z.top - a.top) + 'px'; line.style.bottom = 'auto';
+      } else { line.style.top = ''; line.style.height = ''; line.style.bottom = ''; }
+    }
+    sizeLine(); window.addEventListener('resize', sizeLine); window.addEventListener('load', sizeLine);
+    function setStep(k) {
+      hsteps.forEach(function (s, i) { s.classList.toggle('done', i <= k); s.classList.toggle('active', i === k); });
+      if (line) line.style.setProperty('--prog', n > 1 ? Math.max(0, k) / (n - 1) : 1);
+    }
+    if (reduce) { setStep(n - 1); hsteps.forEach(function (s) { s.classList.remove('active'); }); }
+    else {
+      var k = -1, timer = null, hovering = false;
+      function tick() {
+        if (hovering || document.hidden) return;
+        k = k >= n - 1 ? 0 : k + 1;
+        if (k === 0) { setStep(-1); setTimeout(function () { setStep(0); }, 450); } else setStep(k);
+      }
+      hsteps.forEach(function (s, i) {
+        s.addEventListener('mouseenter', function () { hovering = true; k = i; setStep(i); });
+        s.addEventListener('mouseleave', function () { hovering = false; });
+      });
+      var started = false;
+      var hio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; tick(); timer = setInterval(tick, 1600); } });
+      }, { threshold: 0.35 });
+      hio.observe(track);
+    }
+  }
+
   // Gallery filters
   var filters = document.querySelector('.filters');
   if (filters) filters.addEventListener('click', function (e) {

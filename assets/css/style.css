@@ -767,3 +767,37 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .why-intro .why-photo figcaption { position: static; margin-top: 12px; }
 }
 .why-intro .why-photo img { object-position: center 20%; }
+
+/* How it works: animated 1 -> 4 process on the brand black */
+.how { background: var(--brand-ink); color: #f1eee8; position: relative; overflow: hidden; }
+.how::before { content: ""; position: absolute; inset: 0; background: radial-gradient(800px 400px at 50% 0%, rgba(255,198,26,.08), transparent 70%); pointer-events: none; }
+.how .idx { color: var(--brand); }
+.how .lead { color: #a9a49b; }
+.how-track { position: relative; }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; z-index: 1; }
+.how-line { position: absolute; left: 12.5%; right: 12.5%; top: 44px; height: 3px; background: rgba(255,255,255,.12); border-radius: 3px; z-index: 0; }
+.how-line span { position: absolute; inset: 0; background: var(--brand); border-radius: 3px; transform: scaleX(var(--prog, 0)); transform-origin: left; transition: transform .9s var(--ease); box-shadow: 0 0 18px rgba(255,198,26,.5); }
+.how-step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.how-ico { position: relative; width: 88px; height: 88px; border-radius: 50%; display: grid; place-content: center; background: #1f2321; border: 2px solid rgba(255,255,255,.14); color: #8f8a82; margin-bottom: 28px; transition: background .45s, color .45s, border-color .45s, transform .5s var(--ease), box-shadow .5s; }
+.how-ico svg { width: 32px; height: 32px; }
+.how-badge { position: absolute; top: -4px; right: -4px; width: 28px; height: 28px; border-radius: 50%; background: #2b302d; color: #c9c4bb; font: 700 .8rem var(--sans); display: grid; place-content: center; border: 2px solid var(--brand-ink); transition: background .45s, color .45s; }
+.how-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 26px 22px 24px; width: 100%; flex: 1; transition: background .45s, border-color .45s, transform .5s var(--ease), box-shadow .5s; }
+.how-card .mono { color: #8f8a82; transition: color .45s; }
+.how-card h3 { color: #fff; font-size: 1.5rem; margin: 10px 0 8px; }
+.how-card p { color: #a9a49b; font-size: .96rem; margin: 0; }
+.how-step.done .how-ico { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.how-step.done .how-badge { background: var(--brand-ink); color: var(--brand); }
+.how-step.done .how-card .mono { color: var(--brand); }
+.how-step.active .how-ico { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255,198,26,.14), 0 0 40px rgba(255,198,26,.35); }
+.how-step.active .how-card { background: rgba(255,198,26,.08); border-color: rgba(255,198,26,.45); transform: translateY(-6px); box-shadow: 0 24px 40px -26px rgba(0,0,0,.8); }
+.how-step:hover .how-card { border-color: rgba(255,198,26,.45); }
+.how .sec-cta .btn { box-shadow: 0 14px 30px -14px rgba(255,198,26,.55); }
+@media (max-width: 960px) {
+  .how-steps { grid-template-columns: 1fr; gap: 18px; }
+  .how-line { left: 43px; right: auto; top: 44px; bottom: 44px; width: 3px; height: auto; }
+  .how-line span { transform: scaleY(var(--prog, 0)); transform-origin: top; }
+  .how-step { flex-direction: row; align-items: stretch; text-align: left; gap: 18px; }
+  .how-ico { flex: none; margin: 0; }
+  .how-step.active .how-card { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .how-line span { transform: none; } }

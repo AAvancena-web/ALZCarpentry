@@ -257,11 +257,23 @@ def faq_ld(keys):
 
 
 def process_steps():
-    steps = [("Consultation", f"Call Ali on {S['phone']} or send a request. We'll talk through what you have in mind."),
-             ("Site visit", "We come out, measure up and give you honest advice on what will work best."),
-             ("Fixed quote", "A clear written scope, price and timeline, with no surprises once we start."),
-             ("Construction", "One team builds it, keeps you updated, cleans up daily and walks you through the finished job.")]
-    return "".join(f'<li class="reveal"><span class="mono">0{i + 1}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(steps))
+    steps = [("phone", "Consultation", f"Call Ali on {S['phone']} or send a request. We'll talk through what you have in mind."),
+             ("pin", "Site visit", "We come out, measure up and give you honest advice on what will work best."),
+             ("file", "Fixed quote", "A clear written scope, price and timeline, with no surprises once we start."),
+             ("hammer", "Construction", "One team builds it, keeps you updated, cleans up daily and walks you through the finished job.")]
+    return "".join(f'''<li class="how-step" data-i="{i}"><div class="how-ico">{ICON[ic]}<span class="how-badge">{i + 1}</span></div>
+  <div class="how-card"><span class="mono">Step {i + 1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></div></li>''' for i, (ic, a, b) in enumerate(steps))
+
+
+def how_section(p):
+    return f"""<section class="sec how"><div class="wrap">
+  {sec_head("", "How it works", "Four simple steps to a better home", "From your first call to the final clean-up, here's exactly what happens.")}
+  <div class="how-track reveal">
+    <div class="how-line" aria-hidden="true"><span></span></div>
+    <ol class="how-steps">{process_steps()}</ol>
+  </div>
+  {sec_cta("#quote", "Start with a free quote", cls="btn-brand")}
+</div></section>"""
 
 
 def why_items():
@@ -407,10 +419,7 @@ def page_home():
 </div></section>
 
 
-<section class="sec"><div class="wrap">
-  {sec_head("05", "How it works", "Four simple steps", "", center=True)}
-  <ol class="steps-row">{process_steps()}</ol>
-</div></section>
+{how_section(p)}
 
 <section class="sec sec-beige"><div class="wrap">
   {sec_head("", "Service areas", "Local to Melbourne's north &amp; north-east", f"Based in {S['suburb']}, so quotes are quick and we're on site on time.")}
