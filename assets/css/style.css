@@ -976,3 +976,10 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .sec-first .ci-ico { background: var(--brand); color: var(--brand-ink); }
 .faq-btn { margin-top: 24px; } .faq-photo { margin-top: 28px; }
 .hero-home h1 { font-weight: 800; letter-spacing: -.035em; }
+/* Quote section: smaller title + 2x2 contact cards to balance the form */
+.final h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); }
+.final-grid { align-items: center; }
+.cinfo { grid-template-columns: 1fr 1fr; gap: 12px; }
+.cinfo li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+.cinfo li:hover { transform: translateY(-3px); }
+@media (max-width: 520px) { .cinfo { grid-template-columns: 1fr; } .cinfo li { flex-direction: row; align-items: center; } }
