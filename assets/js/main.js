@@ -96,6 +96,24 @@
     }
   }
 
+  // Service areas: clicking a suburb re-centres the map on it
+  var amap = document.querySelector('.area-map');
+  if (amap) {
+    var frame = amap.querySelector('iframe'), label = amap.querySelector('.ml-text');
+    var btns = document.querySelectorAll('.area-btn');
+    frame.addEventListener('load', function () { amap.classList.remove('loading'); });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var area = b.getAttribute('data-area');
+        btns.forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        amap.classList.add('loading');
+        frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(area + ' VIC, Australia') + '&z=' + (area === 'Greensborough' ? 12 : 13) + '&output=embed';
+        label.innerHTML = '<b>' + area + '</b> · ' + (area === 'Greensborough' ? 'ALZ Carpentry home base' : 'We service this area');
+        if (window.innerWidth <= 960) amap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+  }
+
   // Gallery filters
   var filters = document.querySelector('.filters');
   if (filters) filters.addEventListener('click', function (e) {

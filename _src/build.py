@@ -352,6 +352,19 @@ def sec_cta(href, label, ext=False, cls="btn-primary"):
     return f'<div class="sec-cta reveal"><a class="btn {cls}" href="{href}"{tgt}>{label} {ICON["arrow"]}</a></div>'
 
 
+def area_btn(a, home=False, light=False):
+    cls = "area-btn" + (" home active" if home else "")
+    return f'<button type="button" class="{cls}" data-area="{E(a)}" aria-pressed="{"true" if home else "false"}">{E(a)}</button>'
+
+
+def area_map(tall=False):
+    return f"""<div class="map area-map{' tall' if tall else ''} reveal">
+    <iframe title="Map of ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+     src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=12&output=embed"></iframe>
+    <div class="map-label" aria-live="polite"><span class="ml-dot"></span><span class="ml-text"><b>Greensborough</b> · ALZ Carpentry home base</span></div>
+  </div>"""
+
+
 def write(path, content):
     if path.endswith(".html"):
         content = headings_title_case(content)
@@ -372,8 +385,8 @@ def page_home():
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
     work = gallery_items(p, [3, 24, 2, 17, 6, 11, 29, 15, 33], label=True)
-    areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
-    sec_areas = ", ".join(AREAS_SECONDARY)
+    areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
+    sec_areas = "".join(area_btn(a) for a in AREAS_SECONDARY)
     body = f"""
 <section class="hero hero-home">
   <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/services/home-extensions.jpg')}" alt="" fetchpriority="high"></div>
@@ -430,12 +443,13 @@ def page_home():
     <span class="idx mono">Service areas</span>
     <h2>Local to Melbourne's north &amp; north-east</h2>
     <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
-    <div class="area-chips">{areas}</div>
-    <p class="muted">Also servicing {sec_areas} and surrounds.</p>
+    <p class="area-hint mono">Tap a suburb to see it on the map</p>
+    <div class="area-chips" data-map-group>{areas}</div>
+    <p class="muted area-also">Also servicing:</p>
+    <div class="area-chips light" data-map-group>{sec_areas}</div>
     <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
   </div>
-  <div class="map reveal"><iframe title="ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-     src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
+  {area_map()}
 </div></section>
 
 <section class="sec"><div class="wrap faq-grid">
@@ -640,18 +654,18 @@ def page_faqs():
 
 def page_areas():
     p = Page("service-areas/index.html", 1)
-    prim = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
-    sec = "".join(f"<span>{a}</span>" for a in AREAS_SECONDARY)
-    also = "".join(f"<span>{a}</span>" for a in AREAS_ALSO)
+    prim = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
+    sec = "".join(area_btn(a) for a in AREAS_SECONDARY)
+    also = "".join(area_btn(a) for a in AREAS_ALSO)
     body = page_hero(p, "Service areas", "Melbourne's north &amp; north-east", f"Based in {S['suburb']}. Most of our projects are a short drive from home, which means faster quotes, quicker call-backs and a crew that's on site on time.") + f"""
 <section class="sec sec-first"><div class="wrap areas-grid">
   <div class="reveal">
-    <span class="idx mono">Core area</span><h2>North &amp; north-east</h2><div class="area-chips">{prim}</div>
-    <span class="idx mono" style="margin-top:36px">02 — Also servicing</span><div class="area-chips light">{sec}{also}</div>
+    <span class="idx mono">Core area</span><h2>North &amp; north-east</h2>
+    <p class="area-hint mono">Tap a suburb to see it on the map</p><div class="area-chips">{prim}</div>
+    <span class="idx mono" style="margin-top:36px">Also servicing</span><div class="area-chips light">{sec}{also}</div>
     <p class="muted">Outside these areas? Projects further afield are considered case by case, so give Ali a call.</p>
   </div>
-  <div class="map tall reveal"><iframe title="ALZ Carpentry service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-     src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
+  {area_map(tall=True)}
 </div></section>
 {cta_band(p)}"""
     write(p.path, head(p, "Service Areas | Carpenters Greensborough, Eltham, Doncaster | ALZ Carpentry",
