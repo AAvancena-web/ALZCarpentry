@@ -1243,3 +1243,14 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 620px) { .blog-grid { grid-template-columns: 1fr; } }
 @media (min-width: 961px) and (max-width: 1280px) { .nav > a, .nav .dd > button { padding: 10px 8px; font-size: .95rem; } }
 .gr .gr-text { font-weight: 400; font-size: 1rem; color: var(--ink-2); }
+/* Suburb card on black */
+.area-card, .home-areas .area-card { background: var(--brand-ink); border: 0; box-shadow: 0 30px 50px -30px rgba(18,20,19,.6); }
+.area-card .area-card-head .mono { color: var(--brand); }
+.area-card .area-card-head.sub { border-top-color: rgba(255,255,255,.12); }
+.area-card .area-tap { color: #a9a49b; }
+.area-card .area-tap svg { color: var(--brand); }
+.area-card .area-btn, .home-areas .area-card .area-btn { background: #2a2f2c; color: #f1eee8; border: 1px solid rgba(255,255,255,.08); box-shadow: none; }
+.area-card .area-chips.light .area-btn, .home-areas .area-card .area-chips.light .area-btn { background: transparent; color: #d9d4cb; border-color: rgba(255,255,255,.22); }
+.area-card .area-btn:hover { border-color: var(--brand); color: #fff; transform: translateY(-2px); }
+.area-card .area-btn.home { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.area-card .area-btn.active, .home-areas .area-card .area-btn.active, .area-card .area-chips.light .area-btn.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
