@@ -1436,3 +1436,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* Keep the back-to-top button clear of the footer's bottom line */
 .ft-bottom { padding-right: 84px; }
 @media (max-width: 960px) { .ft-bottom { padding-right: 0; padding-bottom: 84px; } }
+.final .final-copy .idx::before { display: none; }
