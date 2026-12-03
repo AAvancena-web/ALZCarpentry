@@ -1733,3 +1733,32 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .val-item:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -32px rgba(18,20,19,.45); }
 .val-item:hover::before { transform: scaleX(1); }
 .val-item h3 { margin: 0 0 6px; }
+
+/* Who we help: expanding photo panels (after inchargeservices.com.au) */
+.aud-sec { background: var(--brand-ink); color: #c9c4bb; }
+.aud-sec .sec-head h2 { color: #fff; }
+.aud-sec .sec-head .idx { color: var(--brand); }
+.aud-sec .sec-head p { color: #bdb8af; }
+.aud-panels { display: flex; gap: 6px; height: clamp(480px, 70vh, 640px); margin-top: 8px; }
+.aud-panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 12px; background: #1d201e; color: #fff; text-decoration: none; transition: flex .7s cubic-bezier(.2,.7,.2,1); }
+.aud-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.aud-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,20,19,.95) 0%, rgba(18,20,19,.35) 55%, rgba(18,20,19,.1) 100%); }
+.aud-panel-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 28px 22px; }
+.aud-panel-num { font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--brand); margin-bottom: 6px; }
+.aud-panel h3 { margin: 0; color: #fff; font-size: clamp(1.05rem, .85rem + .45vw, 1.4rem); line-height: 1.15; }
+.aud-panel-desc, .aud-panel-go { display: block; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s cubic-bezier(.2,.7,.2,1), opacity .5s, margin .6s; }
+.aud-panel-desc { max-width: 380px; font-size: .95rem; line-height: 1.6; color: rgba(255,255,255,.82); }
+.aud-panel-go { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.aud-panel-go svg { width: 14px; height: 14px; }
+.aud-panels:hover .aud-panel, .aud-panels:focus-within .aud-panel { flex: .8 1 0; }
+.aud-panels .aud-panel:hover, .aud-panels .aud-panel:focus-visible { flex: 2.4 1 0; }
+.aud-panel:hover img, .aud-panel:focus-visible img { transform: scale(1.06); }
+.aud-panel:hover .aud-panel-desc, .aud-panel:focus-visible .aud-panel-desc { max-height: 140px; opacity: 1; margin-top: 12px; }
+.aud-panel:hover .aud-panel-go, .aud-panel:focus-visible .aud-panel-go { max-height: 30px; opacity: 1; margin-top: 14px; }
+@media (max-width: 1000px) {
+  .aud-panels { height: auto; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+  .aud-panels::-webkit-scrollbar { display: none; }
+  .aud-panel, .aud-panels:hover .aud-panel, .aud-panels .aud-panel:hover { flex: 0 0 72%; height: 440px; scroll-snap-align: start; }
+  .aud-panel-desc, .aud-panel-go { max-height: 200px; opacity: 1; margin-top: 10px; }
+}
+.aud-sec .sec-cta .btn-primary { }

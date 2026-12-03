@@ -727,8 +727,11 @@ def page_about():
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vicons = ["hammer", "clock", "shield", "award"]
     vals_html = "".join(f'<div class="val-item"><span class="val-ico">{ICON[vicons[i]]}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(vals))
-    aud = "".join(f'''<div class="aud-card reveal"><span class="aud-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><p>{E(t)}</p>
-<div class="aud-tags">{"".join(f'<a href="{svc_url(p, SVC[k])}">{E(nm(SVC[k]))}</a>' for k in ks if k in SVC)}</div></div>''' for i, (w, t, ks) in enumerate(AUDIENCES))
+    aud_imgs = ["services/house-renovations.jpg", "services/home-extensions.jpg", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
+    aud_svc = [SVC[next(k for k in ks if k in SVC)] for _, _, ks in AUDIENCES]
+    aud = "".join(f'''<a class="aud-panel" href="{svc_url(p, aud_svc[i])}"><img src="{p.u('assets/img/' + aud_imgs[i])}" alt="" loading="lazy">
+<span class="aud-panel-in"><span class="aud-panel-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><span class="aud-panel-desc">{E(t)}</span>
+<span class="aud-panel-go">Explore {E(nm(aud_svc[i]))} {ICON['arrow']}</span></span></a>''' for i, (w, t, ks) in enumerate(AUDIENCES))
     stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
     body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="services/house-renovations.jpg") + f"""
@@ -755,7 +758,7 @@ def page_about():
 </div></section>
 <section class="sec aud-sec"><div class="wrap">
   {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
-  <div class="aud-grid2">{aud}</div>
+  <div class="aud-panels reveal">{aud}</div>
   {sec_cta(p.u("services/"), "Explore our services")}
 </div></section>
 {why_section(p, cls="sec ab-why2")}"""
