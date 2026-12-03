@@ -895,3 +895,37 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 620px) {
   .area-facts { grid-template-columns: 1fr; }
 }
+
+/* Trust strip: individual tiles (icon in yellow circle + title/sub) */
+.trust-tiles .tt-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.tt { display: flex; align-items: center; gap: 14px; background: var(--white); border-radius: 18px; padding: 18px 20px; box-shadow: 0 22px 44px -30px rgba(18,20,19,.55); transition: transform .35s var(--ease), box-shadow .35s; }
+.tt:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -28px rgba(18,20,19,.6); }
+.tt-ico { width: 46px; height: 46px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: grid; place-content: center; flex: none; transition: transform .4s var(--ease); }
+.tt-ico svg { width: 22px; height: 22px; }
+.tt:hover .tt-ico { transform: rotate(-8deg) scale(1.06); }
+.tt-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.tt-txt b { font-family: var(--display); font-weight: 700; font-size: 1.08rem; color: var(--ink); white-space: nowrap; }
+.tt-txt small { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+.tt-txt .stars { color: var(--gold); letter-spacing: 2px; font-size: .95rem; }
+@media (max-width: 1280px) { .trust-tiles .tt-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .trust-tiles .tt-row { grid-template-columns: repeat(2, 1fr); } .tt { padding: 14px; gap: 10px; } .tt-ico { width: 40px; height: 40px; } .tt-txt b { font-size: .98rem; white-space: normal; } }
+@media (max-width: 400px) { .trust-tiles .tt-row { grid-template-columns: 1fr; } }
+.trust-tiles .tt-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tt { flex: 1 1 0; min-width: 0; padding: 16px 16px; gap: 12px; }
+.tt-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1280px) { .tt { flex: 0 1 calc(33.333% - 8px); } }
+@media (max-width: 760px) { .tt { flex: 0 1 calc(50% - 6px); } .tt-txt small { white-space: normal; } }
+@media (max-width: 400px) { .tt { flex: 1 1 100%; } }
+
+/* How it works: high-contrast cards */
+.how-card { background: var(--white); border: 0; box-shadow: 0 24px 44px -30px rgba(0,0,0,.9); padding: 30px 26px 28px; }
+.how-card .mono { color: var(--timber); font-weight: 500; }
+.how-card h3 { color: var(--ink); font-size: 1.6rem; }
+.how-card p { color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
+.how-step.done .how-card .mono { color: var(--timber); }
+.how-step.active .how-card { background: var(--brand); border: 0; transform: translateY(-8px); box-shadow: 0 30px 50px -26px rgba(255,198,26,.45); }
+.how-step.active .how-card .mono, .how-step.active .how-card h3, .how-step.active .how-card p { color: var(--brand-ink); }
+.how-step:hover .how-card { border: 0; }
+.how-ico { background: #2a2f2c; color: #d9d4cb; border-color: rgba(255,255,255,.2); }
+.how-badge { background: #3a403c; color: #fff; }
+.how .lead { color: #c9c4bb; }

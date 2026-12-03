@@ -197,15 +197,16 @@ TB_ICONS = {
 
 
 def trust_bar(next_cls=""):
+    star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
     items = [
-        ("years", f'{S["years"]} Years', "Building Melbourne homes"),
-        ("reviews", '<span class="stars">★★★★★</span>', f'{S["review_count"]} Google reviews'),
-        ("licensed", "Licensed", "Qualified carpenters"),
-        ("insured", "Fully Insured", "Covered on every job"),
-        ("warranty", "Warranty", "On all workmanship"),
+        (TB_ICONS["years"], f'{S["years"]} Years', "Local experience"),
+        (star, f'{S["review_count"]} Google Reviews', '<span class="stars">★★★★★</span>'),
+        (TB_ICONS["licensed"], "Licensed", "Qualified carpenters"),
+        (TB_ICONS["insured"], "Fully Insured", "Covered on every job"),
+        (TB_ICONS["warranty"], "Warranty", "On all workmanship"),
     ]
-    cells = "".join(f'<div class="tb-item reveal"><span class="tb-ico tb-{k}">{TB_ICONS[k]}</span><b>{a}</b><span class="tb-sub">{b}</span></div>' for k, a, b in items)
-    return f'<section class="trustbar {next_cls}"><div class="wrap"><div class="tb-grid">{cells}</div></div></section>'
+    cells = "".join(f'<li class="tt reveal"><span class="tt-ico">{ic}</span><span class="tt-txt"><b>{a}</b><small>{b}</small></span></li>' for ic, a, b in items)
+    return f'<section class="trustbar trust-tiles {next_cls}"><div class="wrap"><ul class="tt-row">{cells}</ul></div></section>'
 
 
 GCOLORS = ["#1a73e8", "#e8710a", "#188038", "#d93025", "#9334e6", "#12b5cb", "#c5221f", "#b06000", "#5f6368"]
@@ -443,11 +444,6 @@ def page_home():
     <span class="idx mono">Service areas</span>
     <h2>Local to Melbourne's north &amp; north-east</h2>
     <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
-    <ul class="area-facts">
-      <li>{ICON['pin']}<span><b>Greensborough</b>Home base</span></li>
-      <li>{ICON['clock']}<span><b>Fast quotes</b>Quick call-backs</span></li>
-      <li>{ICON['check']}<span><b>{len(AREAS_PRIMARY) + len(AREAS_SECONDARY)} suburbs</b>North &amp; north-east</span></li>
-    </ul>
     <div class="area-card">
       <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
       <div class="area-chips">{areas}</div>
