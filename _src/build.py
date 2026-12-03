@@ -299,23 +299,24 @@ def page_home():
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
     body = f"""
-<section class="hero">
+<section class="hero hero-home">
+  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/services/home-extensions.jpg')}" alt="" fetchpriority="high"></div>
   <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="chip"><i></i>Greensborough · {S['years']} years' experience</span>
-      <h1>Building <em>better</em> homes.</h1>
-      <p class="hero-sub">Quality carpentry, home extensions and renovations across Melbourne's north and north-east.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="#get-quote">Get a free quote {ICON['arrow']}</a>
-        <a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a>
+      <div class="hero-badges">
+        <span class="hb hb-years"><b>{S['years']}</b><span>Years of<br>Experience</span></span>
+        <span class="hb">{ICON['award']}<span>Quality Workmanship <i>|</i> Quality Service</span></span>
       </div>
+      <h1>Transform Your Home with Our <em>Home Extension Services</em> in Melbourne</h1>
+      <p class="hero-sub">Alz Carpentry offers a full range of specialised home improvement services, each delivered with craftsmanship and precision.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
+        <a class="btn btn-outline btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
+      </div>
+      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['rating_label']}</b> · {S['review_count']} Google reviews</span></a>
     </div>
-    <figure class="hero-media">
-      <div class="hero-slides">{slides}</div>
-      <div class="float-card">{ICON['g']}<span><b>{S['rating_label']} on Google</b><span class="stars">★★★★★</span> <small>{S['review_count']} reviews</small></span></div>
-      <figcaption class="mono"><span class="hm-cap">{E(nm(MAIN[0]))}</span><span>Melbourne north-east</span></figcaption>
-    </figure>
+    <div class="hero-form">{quote_form(p, title="Get a free quote", tag="h2")}</div>
   </div>
 </section>
 
@@ -368,9 +369,21 @@ def page_home():
   <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
 </div></section>
 
-{final_quote(p, "08")}
+<section class="final final-cta" id="get-quote"><div class="wrap final-grid">
+  <div class="final-copy reveal">
+    <span class="idx mono">08 — Free quote</span>
+    <h2>Get your free, fixed quote</h2>
+    <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
+    <div class="btn-row"><a class="btn btn-brand btn-lg" href="#quote">Request a free quote {ICON['arrow']}</a></div>
+  </div>
+  <div class="reveal">
+    <a class="big-phone" href="tel:{S['phone_tel']}"><small>Prefer to talk? Call Ali</small>{S['phone']}</a>
+    <ul class="ticks">{"".join(f"<li>{ICON['check']} {x}</li>" for x in ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"])}</ul>
+    <p class="final-meta">{S['street']}, {S['suburb']} {S['state']} {S['postcode']} · Mon–Fri 7am–5pm · Sat 9am–5pm</p>
+  </div>
+</div></section>
 """
-    write("index.html", head(p, "ALZ Carpentry | Building Better Homes | Carpentry, Extensions & Renovations Melbourne",
+    write("index.html", head(p, "Home Extension Services Melbourne | Alz Carpentry",
                              "Quality carpentry, home extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
                              "", [faq_ld(HOME_FAQS[:6])]) + header(p) + body + footer(p))
 
