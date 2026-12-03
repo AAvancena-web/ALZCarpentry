@@ -731,16 +731,19 @@ def page_about():
     <p>Today we build extensions, bathrooms, flooring and complete home makeovers. What hasn't changed is how we work: Ali visits every site, gives you a clear quote and timeline before anything starts, and stays your point of contact until the job is done and you're happy with it.</p>
     <div class="ab-stats">{stats_html}</div>
     <p class="sig">Ali <small class="mono">Owner, ALZ Carpentry</small></p>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>
   </div>
 </div></section>
 {how_section(p)}
 <section class="sec values-sec"><div class="wrap">
   {sec_head("", "Values", "What we stand for", "Four simple rules we hold ourselves to on every job.", center=True)}
   <div class="val-grid">{vals_html}</div>
+  {sec_cta(p.u("projects/"), "See our work")}
 </div></section>
 <section class="sec aud-sec"><div class="wrap">
   {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
   <div class="aud-grid2">{aud}</div>
+  {sec_cta(p.u("services/"), "Explore our services")}
 </div></section>
 <div class="ab-why">{why_section(p)}</div>"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",

@@ -1682,3 +1682,17 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .area-more svg { width: 16px; height: 16px; transition: transform .25s; }
 .area-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 .area-more:hover { color: #fff; }
+
+/* About: CTAs + who-we-help in one row of five */
+.ab-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 28px; }
+.ab-call { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; }
+.ab-call svg { width: 18px; height: 18px; color: var(--brand-ink); }
+.ab-call b { color: var(--ink); border-bottom: 1.5px solid var(--brand); }
+.aud-grid2 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.aud-card, .aud-card:nth-child(4) { grid-column: auto; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; }
+.aud-card h3 { font-size: 1.2rem; }
+.aud-card p { font-size: .95rem; flex: 1; }
+@media (max-width: 1200px) { .aud-grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .aud-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .aud-grid2 { grid-template-columns: 1fr; } }
+.aud-card h3 { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
