@@ -750,3 +750,20 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .g-group { font-size: clamp(1.4rem, 2vw, 1.9rem); margin: 56px 0 20px; }
 .filters + .g-group { margin-top: 8px; }
 .g-group.hide { display: none; }
+/* Why ALZ: equal-height columns */
+.why-grid { align-items: stretch; }
+.why-intro { position: static; display: flex; flex-direction: column; }
+.why-intro .why-photo { flex: 1; display: flex; flex-direction: column; min-height: 320px; }
+.why-intro .why-photo img { flex: 1; height: 100%; min-height: 0; aspect-ratio: auto; }
+.why-list { display: flex; flex-direction: column; }
+.why-list .why { flex: 1; align-content: center; }
+@media (max-width: 960px) { .why-intro .why-photo img { aspect-ratio: 4/3; flex: none; } }
+.why-intro .why-photo { position: relative; flex: 1; min-height: 280px; display: block; }
+.why-intro .why-photo img { position: absolute; inset: 0 0 34px 0; width: 100%; height: calc(100% - 34px); object-fit: cover; }
+.why-intro .why-photo figcaption { position: absolute; left: 0; bottom: 0; margin: 0; }
+@media (max-width: 960px) {
+  .why-intro .why-photo { min-height: 0; }
+  .why-intro .why-photo img { position: static; height: auto; aspect-ratio: 4/3; }
+  .why-intro .why-photo figcaption { position: static; margin-top: 12px; }
+}
+.why-intro .why-photo img { object-position: center 20%; }
