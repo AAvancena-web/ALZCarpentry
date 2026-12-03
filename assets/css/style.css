@@ -929,3 +929,27 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .how-ico { background: #2a2f2c; color: #d9d4cb; border-color: rgba(255,255,255,.2); }
 .how-badge { background: #3a403c; color: #fff; }
 .how .lead { color: #c9c4bb; }
+
+/* Trust strip: one box, tile-style items inside */
+.trust-tiles .tt-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--white); border-radius: 20px; box-shadow: 0 28px 56px -32px rgba(18,20,19,.55); overflow: hidden; }
+.trust-tiles .tt { background: transparent; border-radius: 0; box-shadow: none; padding: 24px 22px; border-left: 1px solid var(--line); transform: none; }
+.trust-tiles .tt:first-child { border-left: 0; }
+.trust-tiles .tt:hover { transform: none; box-shadow: none; background: #fffaf0; }
+@media (max-width: 1280px) {
+  .trust-tiles .tt-row { grid-template-columns: repeat(3, 1fr); }
+  .trust-tiles .tt:nth-child(4) { border-left: 0; }
+  .trust-tiles .tt:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .trust-tiles .tt-row { grid-template-columns: repeat(2, 1fr); }
+  .trust-tiles .tt, .trust-tiles .tt:nth-child(4) { border-left: 1px solid var(--line); border-top: 0; padding: 16px 14px; }
+  .trust-tiles .tt:nth-child(odd) { border-left: 0; }
+  .trust-tiles .tt:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .trust-tiles .tt:last-child { grid-column: span 2; }
+}
+@media (max-width: 400px) {
+  .trust-tiles .tt-row { grid-template-columns: 1fr; }
+  .trust-tiles .tt, .trust-tiles .tt:nth-child(4) { border-left: 0; border-top: 1px solid var(--line); }
+  .trust-tiles .tt:first-child { border-top: 0; }
+  .trust-tiles .tt:last-child { grid-column: auto; }
+}
