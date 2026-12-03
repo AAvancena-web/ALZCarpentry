@@ -153,13 +153,13 @@ def footer(p, quote="Get your free, fixed quote"):
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
     return f"""</main>
-<section class="map-full site-map">
+<footer class="site-footer">
+{final_quote(p, "", quote, form_id="quote-footer", tag="div") if quote else ""}
+<div class="map-full site-map">
   <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=14&output=embed"></iframe>
   <div class="wrap map-card-wrap"><a class="ft-map-label" href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener">{ICON['pin']}<span><b>ALZ Carpentry</b>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span><em>Get directions →</em></a></div>
-</section>
-<footer class="site-footer">
-{final_quote(p, "", quote, form_id="quote-footer", tag="div") if quote else ""}
+</div>
   <div class="wrap ft-top">
     <div class="ft-brand">
       <img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="150" height="56" loading="lazy">

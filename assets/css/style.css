@@ -1530,3 +1530,5 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .btn-lg:has(> .i-arrow) { padding-left: 30px; padding-right: 30px; }
 .btn-block:has(> .i-arrow) { justify-content: center; }
 .btn:not(.nav-quote) { min-height: 56px; }
+.site-footer { padding-top: 0; }
+.site-footer .site-map + .ft-top { padding-top: 80px; }
