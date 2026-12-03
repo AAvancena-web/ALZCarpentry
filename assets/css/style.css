@@ -1141,3 +1141,6 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .site-footer { position: relative; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--brand-ink) 14px 28px); }
 .site-footer { padding-top: 98px; }
+/* Review cards: white with a fine border */
+.gr, .sec:not(.sec-white) .gr { background: var(--white); border: 1px solid var(--line-2); }
+.gr:hover { border-color: #fbbc04; }
