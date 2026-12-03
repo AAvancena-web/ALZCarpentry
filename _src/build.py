@@ -186,16 +186,25 @@ def sec_head(num, label, title, lead="", center=False, extra=""):
     return f"""<div class="sec-head{c} reveal"><div><span class="idx mono">{label}</span><h2>{title}</h2>{lead_html}</div>{extra}</div>"""
 
 
-def trust_bar():
+TB_ICONS = {
+    "years": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg>',
+    "reviews": ICON["g"],
+    "licensed": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5.5 3.4 9.4 8 11 4.6-1.6 8-5.5 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+    "insured": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3v0"/></svg>',
+    "warranty": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14.5-1.5 7.5L12 19.5l4.5 2.5L15 14.5"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg>',
+}
+
+
+def trust_bar(next_cls=""):
     items = [
-        (f'<b>{S["years"]} years</b>', "Building Melbourne homes"),
-        ('<b class="stars">★★★★★</b>', f'{S["review_count"]} Google reviews'),
-        ("<b>Licensed</b>", "Qualified carpenters"),
-        ("<b>Insured</b>", "Fully insured on every job"),
-        ("<b>Warranty</b>", "On all workmanship"),
+        ("years", f'{S["years"]} Years', "Building Melbourne homes"),
+        ("reviews", '<span class="stars">★★★★★</span>', f'{S["review_count"]} Google reviews'),
+        ("licensed", "Licensed", "Qualified carpenters"),
+        ("insured", "Fully Insured", "Covered on every job"),
+        ("warranty", "Warranty", "On all workmanship"),
     ]
-    cells = "".join(f'<div class="tb-item">{a}<span>{b}</span></div>' for a, b in items)
-    return f'<section class="trustbar"><div class="wrap tb-grid">{cells}</div></section>'
+    cells = "".join(f'<div class="tb-item reveal"><span class="tb-ico tb-{k}">{TB_ICONS[k]}</span><b>{a}</b><span class="tb-sub">{b}</span></div>' for k, a, b in items)
+    return f'<section class="trustbar {next_cls}"><div class="wrap"><div class="tb-grid">{cells}</div></div></section>'
 
 
 GCOLORS = ["#1a73e8", "#e8710a", "#188038", "#d93025", "#9334e6", "#12b5cb", "#c5221f", "#b06000", "#5f6368"]
@@ -334,7 +343,7 @@ def page_home():
   </div>
 </section>
 
-{trust_bar()}
+{trust_bar('to-white')}
 
 {reviews_section(p, "", REVIEWS[:8])}
 

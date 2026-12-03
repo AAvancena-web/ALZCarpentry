@@ -619,3 +619,36 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 620px) { .gr-grid { grid-template-columns: 1fr; } }
 .gr-grid { align-items: stretch; }
 .gr { min-width: 0; }
+
+/* Trust strip v2: centred card straddling the banner edge */
+.trustbar { background: linear-gradient(180deg, var(--brand-ink) 0 50%, var(--bg) 50% 100%); border: 0; padding: 0; position: relative; z-index: 2; }
+.trustbar.to-white { background: linear-gradient(180deg, var(--brand-ink) 0 50%, var(--white) 50% 100%); }
+.trustbar .tb-grid { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--white); border-radius: 18px; box-shadow: 0 28px 60px -30px rgba(18,20,19,.45), 0 0 0 1px rgba(29,33,31,.06); overflow: hidden; position: relative; }
+.trustbar .tb-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--brand); }
+.trustbar .tb-item, .trustbar .tb-item:first-child, .trustbar .tb-item:nth-child(4) { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 34px 18px 30px; border: 0; border-left: 1px solid var(--line); border-top: 0; transition: background .3s; }
+.trustbar .tb-item:first-child { border-left: 0; }
+.trustbar .tb-item:hover { background: #fffbf0; }
+.tb-ico { width: 54px; height: 54px; border-radius: 50%; display: grid; place-content: center; background: rgba(255,198,26,.16); color: var(--brand-ink); margin-bottom: 10px; transition: transform .4s var(--ease), background .3s; }
+.tb-ico svg { width: 26px; height: 26px; }
+.tb-reviews { background: #f1f3f4; }
+.tb-reviews svg { width: 26px; height: 26px; }
+.trustbar .tb-item:hover .tb-ico { transform: translateY(-3px); background: var(--brand); }
+.trustbar .tb-item:hover .tb-reviews { background: #e8eaed; }
+.trustbar .tb-item b { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); padding: 0; }
+.trustbar .tb-item b .stars { color: #fbbc04; font-size: 1.2rem; letter-spacing: 2px; margin: 0; }
+.trustbar .tb-sub { color: var(--muted); font-size: .9rem; }
+@media (max-width: 1100px) {
+  .trustbar .tb-grid { grid-template-columns: repeat(3, 1fr); }
+  .trustbar .tb-item:nth-child(4) { border-left: 0; }
+  .trustbar .tb-item:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 620px) {
+  .trustbar .tb-grid { grid-template-columns: 1fr 1fr; border-radius: 14px; }
+  .trustbar .tb-item, .trustbar .tb-item:first-child, .trustbar .tb-item:nth-child(4) { padding: 22px 10px; border-left: 1px solid var(--line); border-top: 0; }
+  .trustbar .tb-item:nth-child(odd) { border-left: 0; }
+  .trustbar .tb-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .trustbar .tb-item:last-child { grid-column: span 2; }
+  .tb-ico { width: 44px; height: 44px; }
+  .tb-ico svg { width: 22px; height: 22px; }
+  .trustbar .tb-item b { font-size: 1.1rem; }
+}
