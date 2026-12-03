@@ -243,7 +243,14 @@
         toc.classList.toggle('on-dark', !!dark);
         toc.classList.toggle('show', window.scrollY > 300);
       }
-      window.addEventListener('scroll', function () { requestAnimationFrame(updateToc); }, { passive: true });
+      var idleT = null;
+      window.addEventListener('scroll', function () {
+        requestAnimationFrame(updateToc);
+        toc.classList.add('expanded');
+        clearTimeout(idleT); idleT = setTimeout(function () { if (!toc.matches(':hover')) toc.classList.remove('expanded'); }, 1800);
+      }, { passive: true });
+      toc.addEventListener('mouseenter', function () { toc.classList.add('expanded'); });
+      toc.addEventListener('mouseleave', function () { clearTimeout(idleT); idleT = setTimeout(function () { toc.classList.remove('expanded'); }, 600); });
       updateToc();
     }
   }

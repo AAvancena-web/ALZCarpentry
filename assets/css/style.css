@@ -1401,3 +1401,23 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* Dot labels only on hover, so they never cover content */
 .toc a.active .toc-label { opacity: 0; transform: translateX(8px); }
 .toc a:hover .toc-label, .toc:hover a .toc-label { opacity: 1; transform: none; }
+
+/* Table of contents: always-visible labels in a floating panel */
+.toc { right: 16px; gap: 2px; padding: 12px 14px 12px 12px; border-radius: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); box-shadow: 0 18px 40px -24px rgba(18,20,19,.45); border: 1px solid rgba(18,20,19,.06); transition: opacity .4s, transform .5s var(--ease), background .3s, border-color .3s; }
+.toc.on-dark { background: rgba(28,31,29,.86); border-color: rgba(255,255,255,.08); }
+.toc::before { left: 18px; right: auto; top: 20px; bottom: 20px; }
+.toc a { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; height: 26px; }
+.toc .toc-label, .toc a.active .toc-label, .toc a:not(:hover):not(.active) .toc-label, .toc:hover a .toc-label { opacity: 1; transform: none; background: none; padding: 0; border-radius: 0; color: var(--muted); font-size: .8rem; font-weight: 500; pointer-events: auto; transition: color .2s; }
+.toc a:hover .toc-label { color: var(--ink); }
+.toc a.past .toc-label { color: var(--ink-2); }
+.toc a.active .toc-label { color: var(--ink); font-weight: 700; background: none; }
+.toc.on-dark .toc-label, .toc.on-dark a:not(:hover):not(.active) .toc-label { color: #a9a49b; }
+.toc.on-dark a.past .toc-label { color: #d9d4cb; }
+.toc.on-dark a.active .toc-label, .toc.on-dark a:hover .toc-label { color: #fff; }
+.toc i { width: 12px; height: 12px; }
+@media (max-width: 1399px) { .toc { display: none; } }
+/* TOC: titles show while scrolling or hovering, then tuck away to dots */
+@media (min-width: 1100px) { .toc { display: flex; } }
+.toc:not(.expanded) { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; }
+.toc .toc-label { max-width: 160px; overflow: hidden; transition: color .2s, max-width .45s var(--ease), opacity .3s; }
+.toc:not(.expanded) .toc-label, .toc:not(.expanded) a .toc-label, .toc:not(.expanded) a.active .toc-label, .toc:not(.expanded) a:not(:hover):not(.active) .toc-label { max-width: 0; opacity: 0; }
