@@ -1314,3 +1314,6 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .final-form { background: var(--white); border-left: 1px solid var(--line); }
 .final-form .quote-card { background: #f1f1ef; border: 1px solid rgba(18,20,19,.06); box-shadow: 0 30px 60px -40px rgba(18,20,19,.4); }
 .final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--white); border-color: rgba(18,20,19,.08); }
+/* Hazard stripe above the map too */
+.site-map::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 2; background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--brand-ink) 14px 28px); }
+.site-map iframe { margin-top: 10px; }
