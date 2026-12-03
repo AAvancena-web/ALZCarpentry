@@ -1155,3 +1155,13 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .gr header { order: 4; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .gr header svg { width: 20px; height: 20px; }
 .gr header { margin-top: auto; } .gr .gr-text, .gr .gr-more { margin-bottom: 20px; } .gr .gr-more + header, .gr .gr-text + .gr-more { margin-top: 0; } .gr .gr-text:has(+ .gr-more:not([hidden])) { margin-bottom: 0; }
+/* Free quote: white form panel */
+.final-form { background: var(--white); }
+.final-form .qc-sub { color: var(--muted); }
+.final-form .field label { color: var(--ink-2); font-weight: 500; }
+.final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--bg); }
+.final .final-form .field input:focus, .final .final-form .field select:focus, .final .final-form .field textarea:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255,198,26,.35); }
+.final .final-form .btn.btn-primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.final .final-form .btn.btn-primary:hover { background: #ffd23f; color: var(--brand-ink); border-color: #ffd23f; box-shadow: 0 16px 30px -14px rgba(255,198,26,.7); }
+.final .final-form .btn.btn-primary .i-arrow { background: var(--brand-ink); color: var(--brand); }
+.site-footer::before { top: 0; }
