@@ -173,6 +173,11 @@ def footer(p):
       <li>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</li>
       {hours}</ul></div>
   </div>
+  <div class="wrap ft-map">
+    <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=13&output=embed"></iframe>
+    <a class="ft-map-label" href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener">{ICON['pin']}<span><b>ALZ Carpentry</b>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span><em>Get directions →</em></a>
+  </div>
   <div class="wrap ft-bottom mono">
     <span>© <span id="year">2026</span> ALZ Carpentry · ABN {S['abn']}</span>
     <span>Licensed · Fully insured · Workmanship warranty</span>
@@ -759,9 +764,7 @@ def page_contact():
     <p class="muted" style="margin-top:20px">ABN {S['abn']} · Licensed &amp; fully insured</p>
   </div>
   <div class="reveal">{quote_form(p, title="Request a free quote", tag="h2")}</div>
-</div></section>
-<section class="map-full"><iframe title="Map of 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-   src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=14&output=embed"></iframe></section>"""
+</div></section>"""
     write(p.path, head(p, "Contact ALZ Carpentry | Free Quotes | Greensborough VIC",
                        "Call Ali on 0403 302 608 or request a free quote online. ALZ Carpentry, 14 St Helena Rd, Greensborough VIC 3088.",
                        "contact/") + header(p, "contact") + body + footer(p))
