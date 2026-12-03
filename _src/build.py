@@ -341,7 +341,7 @@ def how_section(p):
 def why_items():
     lic = CREDENTIALS.get("licence_no")
     items = [
-        (f"{S['years']} years' experience", f"Ali has spent {S['years']} years building and renovating homes across Melbourne's north and north-east. He visits every site himself."),
+        (f"{S['years']} years' experience", f"Ali has spent {S['years']} years as a carpenter, working on homes across Melbourne's north and north-east. He visits every site himself."),
         ("Workmanship you can see", "Square cuts, clean joins and finishes you'll notice every day. Quality materials, done properly the first time."),
         ("Clear communication", "One point of contact from first visit to handover. Fixed written quotes, honest timelines and calls that get returned."),
         ("Licensed, insured & guaranteed", ("Licence " + E(lic) + ". " if lic else "Licensed carpenters, ") + "fully insured on every job, and every project is backed by our workmanship warranty."),
@@ -455,7 +455,7 @@ def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cl
   {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", ICON['award'], "Workmanship<br>warranty on every job", cls="ab-photo-right" if photo_right else "")}
   <div class="reveal">
     <span class="idx mono">Why ALZ</span><h2>{title}</h2>
-    <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
+    <p class="lead">Hiring a tradie shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
     <div class="ab-why-list">{why_html}</div>
     <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>
   </div>
@@ -570,8 +570,8 @@ def page_home():
     # keep each photo once, in order
     tabs = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
     body = f"""
-<section class="hero hero-home">
-  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="" fetchpriority="high"></div>
+<section class="hero hero-home hero-photo">
+  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/home/hero.jpg')}" alt="" fetchpriority="high"></div>
   <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -579,8 +579,8 @@ def page_home():
         <span class="hb hb-years"><b>{S['years']}</b><span>Years of Experience</span></span>
         <span class="hb">{ICON['award']}<span>Quality Workmanship <i>|</i> Quality Service</span></span>
       </div>
-      <h1>Transform Your Home with Our <em>Home Extension Services</em> in Melbourne</h1>
-      <p class="hero-sub">Alz Carpentry offers a full range of specialised home improvement services, each delivered with craftsmanship and precision.</p>
+      <h1>Expert <em>Carpentry</em> for Your Melbourne Home</h1>
+      <p class="hero-sub">Ali is a qualified local carpenter with {S['years']} years on the tools. From decks and pergolas to framing, extensions and fine finishing, every job is built with craftsmanship and precision.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
@@ -596,7 +596,7 @@ def page_home():
 {reviews_section(p, "", TOP)}
 
 <section class="sec sec-white home-services"><div class="wrap">
-  {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
+  {sec_head("01", "Services", "Carpentry services", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
   <div class="svc-grid12">{home_cards}</div>
   {sec_cta(p.u("services/"), "View all services")}
 </div></section>
@@ -624,8 +624,8 @@ def page_home():
 {faq_section(p, HOME_FAQS[:6])}
 
 """
-    write("index.html", head(p, "Home Extension Services Melbourne | Alz Carpentry",
-                             "Quality carpentry, home extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
+    write("index.html", head(p, "Carpenter Melbourne | Qualified Local Carpentry | Alz Carpentry",
+                             "Qualified local carpenter for decks, pergolas, framing, extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
                              "", [faq_ld(HOME_FAQS[:6])]) + header(p) + body + footer(p))
 
 
@@ -772,9 +772,9 @@ def page_about():
     aud = "".join(f'''<a class="aud-panel" href="{svc_url(p, aud_svc[i])}"><img src="{p.u('assets/img/' + aud_imgs[i])}" alt="" loading="lazy">
 <span class="aud-panel-in"><span class="aud-panel-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><span class="aud-panel-desc">{E(t)}</span>
 <span class="aud-panel-go">Explore {E(nm(aud_svc[i]))} {ICON['arrow']}</span></span></a>''' for i, (w, t, ks) in enumerate(AUDIENCES))
-    stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
+    stats = [(f"{S['years']}+", "Years as a carpenter"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="services/building-restructuring.jpg") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience as a carpenter across Melbourne's north and north-east.", img="services/building-restructuring.jpg") + f"""
 <section class="sec ab-story"><div class="wrap split">
   {framed_photo(p.u('assets/img/home/kitchen.jpg'), "Kitchen renovation with timber joinery", S['years'], "Years of<br>experience")}
   <div class="reveal">
