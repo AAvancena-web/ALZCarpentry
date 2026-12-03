@@ -558,9 +558,6 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .site-header.scrolled { border-bottom-color: rgba(255,255,255,.08); }
 .hero::before, .page-hero::before { background: radial-gradient(700px 500px at 100% 100%, rgba(255,255,255,.035), transparent 60%); }
 .hero-bgimg::after { background: linear-gradient(180deg, var(--brand-ink) 0%, rgba(18,20,19,0) 18%), linear-gradient(90deg, rgba(18,20,19,.97) 0%, rgba(18,20,19,.88) 45%, rgba(18,20,19,.6) 100%), linear-gradient(0deg, rgba(18,20,19,.9), transparent 40%); }
-.hero-kicker { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 18px; }
-.hero-kicker::before { content: ""; width: 34px; height: 2px; background: var(--brand); }
-.hero-kicker span { color: #8f8a82; }
 /* Badges on a single line */
 .hero-badges { flex-wrap: nowrap; gap: 10px; }
 .hb { white-space: nowrap; padding: 8px 18px 8px 8px; flex: none; }
