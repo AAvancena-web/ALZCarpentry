@@ -348,8 +348,9 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default="", for
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
     {contact_rows()}
+    <a class="fq-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
   </div>
-  <div class="final-form">{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
+  <div class="final-form"><div class="fq-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
 </div></div></section>"""
 
 
@@ -507,7 +508,7 @@ def page_home():
   {sec_cta(p.u('blog/'), "View all articles")}
 </div></section>
 
-<section class="sec"><div class="wrap faq-grid">
+<section class="sec home-faq"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
     <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>

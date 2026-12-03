@@ -1254,3 +1254,41 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .area-card .area-btn:hover { border-color: var(--brand); color: #fff; transform: translateY(-2px); }
 .area-card .area-btn.home { box-shadow: inset 0 0 0 1.5px var(--brand); }
 .area-card .area-btn.active, .home-areas .area-card .area-btn.active, .area-card .area-chips.light .area-btn.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+
+/* =====================================================================
+   Free quote v3: white info column + grey panel with floating form card
+   ===================================================================== */
+.final-copy { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px); }
+.final .final-copy h2 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); letter-spacing: -.03em; }
+.final .final-copy h2::after { content: ""; display: block; width: 64px; height: 5px; border-radius: 3px; background: var(--brand); margin-top: 18px; }
+.final .final-copy .ticks { gap: 12px; }
+.final .final-copy .ticks li { font-size: 1.02rem; }
+.final .cinfo li { background: var(--white); border: 1px solid rgba(18,20,19,.1); box-shadow: 0 12px 26px -22px rgba(18,20,19,.5); }
+.final .cinfo li:hover { border-color: var(--brand); transform: translateY(-3px); }
+.final .ci-txt small { color: var(--timber); }
+.fq-rating { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; text-decoration: none; color: var(--ink); }
+.fq-rating > svg { width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: var(--white); border: 1px solid rgba(18,20,19,.1); flex: none; }
+.fq-rating > span { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; line-height: 1.3; }
+.fq-rating .stars { color: #fbbc04; letter-spacing: 1px; }
+.fq-rating b { font-family: var(--display); font-size: 1rem; }
+.fq-rating small { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
+.fq-rating:hover b { color: var(--timber); }
+
+.final-form { position: relative; overflow: hidden; background: #f1f1ef; padding: clamp(48px, 6vw, 96px) max(32px, calc((100vw - var(--wrap)) / 2)) clamp(48px, 6vw, 96px) clamp(32px, 5vw, 80px); }
+.final-form::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 400px at 100% 0%, rgba(255,198,26,.18), transparent 65%); pointer-events: none; }
+.fq-lines { position: absolute; right: -30px; top: 42px; display: grid; gap: 8px; transform: skewX(-24deg); pointer-events: none; }
+.fq-lines i { display: block; height: 7px; border-radius: 2px; background: var(--brand); }
+.fq-lines i:nth-child(1) { width: 140px; margin-left: 60px; }
+.fq-lines i:nth-child(2) { width: 180px; margin-left: 30px; opacity: .7; }
+.fq-lines i:nth-child(3) { width: 220px; opacity: .45; }
+.fq-lines i:nth-child(4) { width: 170px; margin-left: 50px; opacity: .25; }
+.final-form .quote-card { position: relative; z-index: 1; background: var(--white); border-radius: 22px; padding: clamp(28px, 3vw, 44px); box-shadow: 0 40px 80px -40px rgba(18,20,19,.45); border: 1px solid rgba(18,20,19,.06); }
+.final-form .quote-card::before { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--brand); }
+.final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--bg); border-color: transparent; }
+@media (max-width: 960px) {
+  .final-form { padding: 40px 18px 56px; }
+  .fq-lines { display: none; }
+}
+/* Blog (grey) vs FAQs (white) clearly separate */
+.home-blog { background: #ecebe7; border-top: 1px solid rgba(18,20,19,.06); border-bottom: 1px solid rgba(18,20,19,.08); }
+.home-faq { background: var(--white); }
