@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, AREAS_PRIMARY,
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
-                     AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL)
+                     AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL, SERVICE_GROUPS)
 from icons import ICON
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -20,8 +20,30 @@ E = html.escape
 S = SITE
 FAQ = {k: (q, a) for _, items in FAQ_GROUPS for k, q, a in items}
 SVC = {s["slug"]: s for s in SERVICES}
-MAIN = [s for s in SERVICES if s.get("main")]
-OTHER = [s for s in SERVICES if not s.get("main")]
+CHILD_OF = {c: g["slug"] for g in SERVICE_GROUPS for c in g["children"]}
+
+
+def _group_page(g):
+    body = []
+    for c in g["children"]:
+        ch = SVC[c]
+        blocks = [("img", ch["img"]), ("p", ch["intro"])]
+        for h, bl in ch["body"]:
+            blocks.append(("h3", h))
+            blocks.extend(bl)
+        body.append((ch["name"], blocks, c))
+    return dict(g, body=body, group=True)
+
+
+GROUPS = [_group_page(g) for g in SERVICE_GROUPS]
+for _g in GROUPS:
+    SVC[_g["slug"]] = _g
+# Service pages that exist, in menu order
+NAV_SLUGS = ["home-extensions", "house-renovations", "decks-pergolas", "bathroom-laundry-renovations",
+             "carpentry-framing", "timber-flooring", "exterior-carpentry", "interior-improvements"]
+PAGES = [SVC[s] for s in NAV_SLUGS]
+MAIN = [s for s in PAGES if s.get("main")]
+OTHER = [s for s in PAGES if not s.get("main")]
 
 
 class Page:
@@ -37,7 +59,13 @@ def nm(s):
 
 
 def svc_url(p, s):
-    return p.u("services/" + s["slug"] + "/")
+    slug = s["slug"] if isinstance(s, dict) else s
+    if slug in CHILD_OF:
+        return p.u("services/" + CHILD_OF[slug] + "/") + "#" + slug
+    if "#" in slug:
+        base, anchor = slug.split("#", 1)
+        return p.u("services/" + base + "/") + "#" + anchor
+    return p.u("services/" + slug + "/")
 
 
 # ---------------------------------------------------------------- layout
@@ -82,8 +110,7 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/services/d
 
 
 def header(p, active=""):
-    mlinks = "".join(f'<a class="dd-main" href="{svc_url(p, s)}"><img src="{p.u("assets/img/" + s["img"])}" alt="" loading="lazy"><span>{E(nm(s))}</span></a>' for s in MAIN)
-    olinks = "".join(f'<a href="{svc_url(p, s)}">{E(nm(s))}</a>' for s in OTHER)
+    links = "".join(f'<a href="{svc_url(p, s)}">{E(nm(s))}</a>' for s in PAGES)
 
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
@@ -93,21 +120,23 @@ def header(p, active=""):
     return f"""<header class="site-header"><div class="wrap hdr">
   <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="160" height="60"></a>
   <nav class="nav" aria-label="Main">
+    {nav('', 'Home', 'home')}
+    {nav('about-us/', 'About', 'about')}
     <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{svc_cur}>Services {ICON['chev']}</button>
-      <div class="dd-panel">
-        <div class="dd-mains">{mlinks}</div>
-        <div class="dd-others"><span class="mono">More services</span>{olinks}<a class="dd-all" href="{p.u('services/')}">All services →</a></div>
+      <div class="dd-panel dd-list">
+        <span class="mono">Our services</span>
+        <div class="dd-links">{links}</div>
+        <a class="dd-all" href="{p.u('services/')}">View all services →</a>
       </div>
     </div>
-    {nav('gallery/', 'Projects', 'gallery')}
-    {nav('about/', 'About', 'about')}
-    {nav('reviews/', 'Reviews', 'reviews')}
+    {nav('projects/', 'Projects', 'projects')}
     {nav('service-areas/', 'Areas', 'areas')}
-    {nav('contact/', 'Contact', 'contact')}
+    {nav('faqs/', 'FAQs', 'faqs')}
+    <a class="nav-quote" href="{p.u('contact/')}">Get a Quote</a>
   </nav>
   <div class="hdr-cta">
     <a class="hdr-phone" href="tel:{S['phone_tel']}">{ICON['phone']}<span>{S['phone']}</span></a>
-    <a class="btn btn-primary btn-sm" href="{p.u('contact/')}#quote">Free quote</a>
+    <a class="btn btn-primary btn-sm" href="{p.u('contact/')}"{' aria-current="page"' if active == "contact" else ""}>Get a Quote</a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">{ICON['menu']}</button>
   </div>
 </div></header>
@@ -116,7 +145,7 @@ def header(p, active=""):
 
 
 def footer(p):
-    svc = "".join(f'<li><a href="{svc_url(p, s)}">{E(nm(s))}</a></li>' for s in SERVICES[:7])
+    svc = "".join(f'<li><a href="{svc_url(p, s)}">{E(nm(s))}</a></li>' for s in PAGES)
     hours = "".join(f"<li>{d}: {h}</li>" for d, h in S["hours"])
     return f"""</main>
 <footer class="site-footer">
@@ -132,9 +161,9 @@ def footer(p):
     </div>
     <div><h4>Services</h4><ul>{svc}<li><a href="{p.u('services/')}">All services</a></li></ul></div>
     <div><h4>Company</h4><ul>
-      <li><a href="{p.u('about/')}">About Ali</a></li><li><a href="{p.u('gallery/')}">Projects</a></li>
+      <li><a href="{p.u('about-us/')}">About Us</a></li><li><a href="{p.u('projects/')}">Our Projects</a></li>
       <li><a href="{p.u('reviews/')}">Reviews</a></li><li><a href="{p.u('faqs/')}">FAQs</a></li>
-      <li><a href="{p.u('service-areas/')}">Service areas</a></li><li><a href="{p.u('contact/')}">Contact</a></li></ul></div>
+      <li><a href="{p.u('service-areas/')}">Service areas</a></li><li><a href="{p.u('contact/')}">Contact / Request a Quote</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li><a class="ft-phone" href="tel:{S['phone_tel']}">{S['phone']}</a></li>
       <li><a href="mailto:{S['email']}">{S['email']}</a></li>
@@ -148,7 +177,7 @@ def footer(p):
 </footer>
 <div class="mobile-bar">
   <a class="call" href="tel:{S['phone_tel']}">{ICON['phone']} Call Ali</a>
-  <a class="quote" href="{p.u('contact/')}#quote">Free quote</a>
+  <a class="quote" href="{p.u('contact/')}">Get a Quote</a>
 </div>
 <script src="{p.u('assets/js/main.js')}" defer></script>
 </body>
@@ -158,7 +187,8 @@ def footer(p):
 
 # ---------------------------------------------------------------- components
 def quote_form(p, title="Request a free quote", default="", form_id="quote", tag="h2"):
-    opts = "".join(f'<option value="{E(s["name"])}">{E(s["name"])}</option>' for s in SERVICES)
+    names = [s["name"] for s in PAGES[:6]] + [SVC[c]["name"] for g in SERVICE_GROUPS for c in g["children"]]
+    opts = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in names)
     return f"""<div class="quote-card" id="{form_id}">
   <{tag} class="qc-title">{title}</{tag}>
   <p class="qc-sub">Ali replies within one business day. Free, with no obligation.</p>
@@ -428,7 +458,7 @@ def page_home():
 <section class="sec sec-showcase"><div class="wrap">
   {sec_head("02", "Our work", "Real projects, real homes", "Completed jobs and before-and-afters from homes across Melbourne's north and north-east.")}
   <div class="showcase">{work}</div>
-  {sec_cta(p.u("gallery/"), "View all projects", cls="btn-brand")}
+  {sec_cta(p.u("projects/"), "View all projects", cls="btn-brand")}
 </div></section>
 
 <section class="sec"><div class="wrap why-grid">
@@ -482,6 +512,10 @@ def page_home():
 def block_html(kind, data):
     if kind == "p":
         return f"<p>{E(data)}</p>"
+    if kind == "h3":
+        return f"<h3>{E(data)}</h3>"
+    if kind == "img":
+        return f'<figure class="prose-img"><img src="{{IMG}}{data}" alt="" loading="lazy"></figure>'
     if kind == "ul":
         return '<ul class="ticks">' + "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in data) + "</ul>"
     if kind == "defs":
@@ -494,18 +528,27 @@ def block_html(kind, data):
 def page_service(s):
     p = Page(f"services/{s['slug']}/index.html", 2)
     pts = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in s["points"])
+    jump = ""
+    if s.get("group"):
+        jump = '<div class="jump">' + "".join(f'<a href="#{c}">{E(SVC[c]["name"])}</a>' for c in s["children"]) + "</div>"
     prose = ""
-    for i, (h2, blocks) in enumerate(s["body"]):
-        prose += f'<h2>{E(h2)}</h2>' + "".join(block_html(k, d) for k, d in blocks)
+    for i, sec in enumerate(s["body"]):
+        h2, blocks = sec[0], sec[1]
+        sid = f' id="{sec[2]}"' if len(sec) > 2 else ""
+        inner = "".join(block_html(k, d) for k, d in blocks).replace("{IMG}", p.u("assets/img/"))
+        if len(sec) > 2:
+            prose += f'<section class="prose-group"{sid}><h2>{E(h2)}</h2>{inner}</section>'
+        else:
+            prose += f'<h2>{E(h2)}</h2>' + inner
         if i == 1 and s.get("img2"):
             prose += f'<figure class="prose-img"><img src="{p.u("assets/img/" + s["img2"])}" alt="Pergola by ALZ Carpentry" loading="lazy"></figure>'
-    others = "".join(f'<a href="{svc_url(p, x)}">{E(nm(x))}</a>' for x in SERVICES if x is not s)
+    others = "".join(f'<a href="{svc_url(p, x)}">{E(nm(x))}</a>' for x in PAGES if x is not s)
     gal = ""
     if s["gallery"]:
         gal = f"""<section class="sec sec-showcase"><div class="wrap">
   {sec_head("", "Recent work", E(nm(s)) + " projects", "")}
   <div class="showcase sc3">{gallery_items(p, s['gallery'][:6], label=False)}</div>
-  {sec_cta(p.u("gallery/"), "View all projects", cls="btn-brand")}</div></section>"""
+  {sec_cta(p.u("projects/"), "View all projects", cls="btn-brand")}</div></section>"""
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u("")}">Home</a> / <a href="{p.u("services/")}">Services</a> / <span>{E(nm(s))}</span></nav>'
     service_ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": s["name"],
                   "provider": {"@type": "HomeAndConstructionBusiness", "name": S["name"], "telephone": S["phone_tel"]},
@@ -519,6 +562,7 @@ def page_service(s):
       <h1>{E(s['h1'])}</h1>
       <p class="hero-sub">{E(s['intro'])}</p>
       <ul class="ticks">{pts}</ul>
+      {jump}
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="#quote">Get a free quote {ICON['arrow']}</a>
         <a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a>
@@ -531,7 +575,7 @@ def page_service(s):
 {trust_bar()}
 <section class="sec"><div class="wrap content-grid">
   <article class="prose reveal">{prose}</article>
-  <aside class="sidebar">{quote_form(p, title="Free " + E(nm(s)).lower() + " quote", default=s['name'], tag="h2")}</aside>
+  <aside class="sidebar">{quote_form(p, title="Free " + E(nm(s)).lower() + " quote", default="" if s.get("group") else s['name'], tag="h2")}</aside>
 </div></section>
 {gal}
 <section class="sec"><div class="wrap why-grid">
@@ -565,22 +609,23 @@ def page_hero(p, crumb, title, lead, buttons=True):
 
 def page_services():
     p = Page("services/index.html", 1)
-    main = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}"><div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="" loading="lazy"></div>
-<div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
-    rows = "".join(f"""<a class="svc-row reveal" href="{svc_url(p, s)}"><span class="mono">{i + 5:02d}</span><b>{E(nm(s))}</b><span>{E(s['short'])}</span><i>{ICON['arrow']}</i></a>""" for i, s in enumerate(OTHER))
-    body = page_hero(p, "Services", "Our services", "Thirteen services, one team. From framing and fix-out to full extensions and renovations, we handle the whole job so you're not juggling trades.") + f"""
-<section class="sec"><div class="wrap">{sec_head("01", "Specialities", "Main services")}<div class="svc-grid">{main}</div></div></section>
-<section class="sec sec-beige"><div class="wrap">{sec_head("02", "Also", "More services")}<div class="svc-grid-sm">{small_cards(p, OTHER)}</div></div></section>
+
+    def cards(items, start=0):
+        return "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}"><div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="" loading="lazy"></div>
+<div class="svc-body"><span class="mono">{start + i + 1:02d}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(items))
+    body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.") + f"""
+<section class="sec"><div class="wrap">{sec_head("", "Specialities", "Main services")}<div class="svc-grid">{cards(MAIN)}</div></div></section>
+<section class="sec sec-beige"><div class="wrap">{sec_head("", "Also", "More services")}<div class="svc-grid">{cards(OTHER, 4)}</div></div></section>
 {cta_band(p)}"""
-    write(p.path, head(p, "Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
-                       "Extensions, renovations, decks, bathrooms, carpentry, flooring, weatherboards, plastering, painting and more across Melbourne's north and north-east.",
+    write(p.path, head(p, "Our Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
+                       "Home extensions, house renovations, decks and pergolas, bathrooms, carpentry and framing, timber flooring, exterior carpentry and interior improvements across Melbourne's north and north-east.",
                        "services/") + header(p, "services") + body + footer(p))
 
 
 def page_gallery():
-    p = Page("gallery/index.html", 1)
+    p = Page("projects/index.html", 1)
     btns = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
-    body = page_hero(p, "Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", False) + f"""
+    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", False) + f"""
 <section class="sec sec-first"><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{btns}</div>
   <h2 class="g-group">Before &amp; after: side by side</h2>
@@ -594,18 +639,18 @@ def page_gallery():
 {cta_band(p, "Like what you see?")}"""
     write(p.path, head(p, "Projects | ALZ Carpentry Melbourne",
                        "Photos of decks, pergolas, extensions, carports, weatherboards and renovations completed by ALZ Carpentry across Melbourne's north and north-east.",
-                       "gallery/") + header(p, "gallery") + body + footer(p))
+                       "projects/") + header(p, "projects") + body + footer(p))
 
 
 def page_about():
-    p = Page("about/index.html", 1)
+    p = Page("about-us/index.html", 1)
     vals = [("Craftsmanship", "Accurate measurements, square cuts and clean finishes, because the details are what you notice every day."),
             ("Reliability", "We show up on time, return calls and stick to the plan."),
             ("Honesty", "Upfront pricing and straight advice, even if that means telling you what you don't need."),
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vals_html = "".join(f'<div class="why reveal"><span class="mono">0{i + 1}</span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
     aud = "".join(f'<div class="aud reveal"><h3>{E(w)}</h3><p>{E(t)}</p></div>' for w, t, _ in AUDIENCES)
-    body = page_hero(p, "About", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.") + f"""
 <section class="sec sec-first"><div class="wrap split">
   <figure class="split-img reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
   <div class="reveal">
@@ -632,7 +677,7 @@ def page_about():
 {final_quote(p, "06", "Talk to Ali about your project")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
-                       "about/") + header(p, "about") + body + footer(p))
+                       "about-us/") + header(p, "about") + body + footer(p))
 
 
 def page_reviews():
@@ -689,7 +734,7 @@ def page_areas():
 def page_contact():
     p = Page("contact/index.html", 1)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
-    body = page_hero(p, "Contact", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", False) + f"""
+    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", False) + f"""
 <section class="sec sec-first"><div class="wrap final-grid">
   <div class="reveal">
     <span class="idx mono">Get in touch</span>
@@ -719,13 +764,33 @@ def page_404():
     body = page_hero(p, "Not found", "Page not found", "That page has moved or doesn't exist. Try our services, or just give Ali a call.")
     out = head(p, "Page Not Found | ALZ Carpentry", "Page not found.", "404.html") + header(p) + body + footer(p)
     out = out.replace('href="./', 'href="/').replace('src="./', 'src="/').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
-    for prefix in ("services/", "gallery/", "about/", "reviews/", "faqs/", "service-areas/", "contact/"):
+    for prefix in ("services/", "projects/", "about-us/", "reviews/", "faqs/", "service-areas/", "contact/"):
         out = out.replace(f'href="{prefix}', f'href="/{prefix}')
     write("404.html", out)
 
 
+def redirect(path, target_rel, depth):
+    url = ("../" * depth) + target_rel
+    html_doc = f"""<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Moved | ALZ Carpentry</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{S['domain']}/{target_rel}">
+<meta http-equiv="refresh" content="0; url={url}"><script>location.replace({json.dumps(url)} + location.hash.replace(/^#$/, ''));</script></head>
+<body><p>This page has moved: <a href="{url}">continue</a>.</p></body></html>"""
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(html_doc)
+
+
+def redirects():
+    redirect("about/index.html", "about-us/", 1)
+    redirect("gallery/index.html", "projects/", 1)
+    redirect("services/carpentry/index.html", "services/carpentry-framing/", 2)
+    for c, g in CHILD_OF.items():
+        redirect(f"services/{c}/index.html", f"services/{g}/#{c}", 2)
+
+
 def sitemap():
-    urls = ["", "services/"] + [f"services/{s['slug']}/" for s in SERVICES] + ["gallery/", "about/", "reviews/", "faqs/", "service-areas/", "contact/"]
+    urls = ["", "about-us/", "services/"] + [f"services/{s['slug']}/" for s in PAGES] + ["projects/", "service-areas/", "faqs/", "reviews/", "contact/"]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
         "".join(f"  <url><loc>{S['domain']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", xml)
@@ -735,8 +800,9 @@ def sitemap():
 if __name__ == "__main__":
     page_home()
     page_services()
-    for s in SERVICES:
+    for s in PAGES:
         page_service(s)
+    redirects()
     page_gallery()
     page_about()
     page_reviews()

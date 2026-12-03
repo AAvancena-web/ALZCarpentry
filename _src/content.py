@@ -133,7 +133,7 @@ SERVICES = [
         "faqs": ["deck-materials", "deck-custom", "deck-maint", "warranty"],
     },
     {
-        "slug": "bathroom-laundry-renovations", "name": "Bathroom & Laundry Renovations", "nav": "Bathrooms & Laundries", "main": True,
+        "slug": "bathroom-laundry-renovations", "name": "Bathroom & Laundry Renovations", "main": True,
         "short": "Waterproofed, practical spaces you'll enjoy using.",
         "img": "services/bathroom-laundry.jpg",
         "meta_title": "Bathroom & Laundry Renovations Melbourne | ALZ Carpentry",
@@ -159,7 +159,7 @@ SERVICES = [
         "faqs": ["waterproof", "bath-process", "cabinetry", "budget"],
     },
     {
-        "slug": "carpentry", "name": "Carpentry", "nav": "Carpentry & Framing",
+        "slug": "carpentry-framing", "name": "Carpentry & Framing",
         "short": "Framing, lock-up, fixing and carports by licensed carpenters.",
         "img": "gallery/project-39.jpg",
         "meta_title": "Carpenters Melbourne | Framing, Lock-Up, Fixing & Carports | ALZ Carpentry",
@@ -562,18 +562,56 @@ CREDENTIALS = {
 HOME_CARDS = [
     ("Decks & Pergolas", "Transform your outdoors with style", "decks-pergolas", "services/decks-pergolas.jpg"),
     ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "services/home-extensions.jpg"),
-    ("Plastering Services", "Perfect finishes, every time", "plastering", "services/plastering.jpg"),
+    ("Plastering Services", "Perfect finishes, every time", "interior-improvements#plastering", "services/plastering.jpg"),
     ("Bathroom & Laundry Renovations", "Spaces with style and function", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
-    ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "timber-restoration", "services/timber-restoration.jpg"),
-    ("Weatherboards & Fascia Replacements", "Protecting and perfecting your exterior", "weatherboards-fascia", "services/weatherboards-fascia.jpg"),
-    ("Local Painters", "Best Melbourne painters", "painting", "services/painting.jpg"),
+    ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "exterior-carpentry#timber-restoration", "services/timber-restoration.jpg"),
+    ("Weatherboards & Fascia Replacements", "Protecting and perfecting your exterior", "exterior-carpentry#weatherboards-fascia", "services/weatherboards-fascia.jpg"),
+    ("Local Painters", "Best Melbourne painters", "interior-improvements#painting", "services/painting.jpg"),
     ("Timber Flooring", "Natural elegance", "timber-flooring", "services/timber-flooring.jpg"),
     ("House Renovations", "Transforming homes, enhancing lives", "house-renovations", "services/house-renovations.jpg"),
-    ("Building Construction Walls", "Redefining spaces", "building-restructuring", "services/building-restructuring.jpg"),
-    ("Quality Verandahs", "Outdoor elegance", "verandahs", "services/verandahs.jpg"),
+    ("Building Construction Walls", "Redefining spaces", "interior-improvements#building-restructuring", "services/building-restructuring.jpg"),
+    ("Quality Verandahs", "Outdoor elegance", "exterior-carpentry#verandahs", "services/verandahs.jpg"),
     ("Quality Pergolas", "Enhancing your outdoor experience", "decks-pergolas", "services/pergolas.jpg"),
 ]
 
 # Before/after photos grouped by layout (used to order the photo grids)
 BA_HORIZONTAL = [1, 2, 3, 5, 14, 24]    # before and after side by side
 BA_VERTICAL = [6, 10, 11, 16, 17, 22]   # before and after stacked top/bottom
+
+
+# ---------------------------------------------------------------- Grouped service pages
+# Exterior Carpentry and Interior Improvements combine several smaller services on one page each.
+# The child services' copy (in SERVICES above) becomes a section on the group page, and their old
+# URLs forward to the matching section.
+SERVICE_GROUPS = [
+    {
+        "slug": "exterior-carpentry", "name": "Exterior Carpentry",
+        "children": ["weatherboards-fascia", "timber-restoration", "verandahs", "doors-windows"],
+        "short": "Weatherboards, fascias, timber restoration, verandahs, doors and windows.",
+        "img": "services/weatherboards-fascia.jpg",
+        "meta_title": "Exterior Carpentry Melbourne | Weatherboards, Verandahs, Doors & Windows | ALZ Carpentry",
+        "meta_desc": "Weatherboard and fascia replacement, timber restoration, verandahs, and door and window replacement across Melbourne's north and north-east. Free quotes.",
+        "tagline": "Protect and lift the outside of your home",
+        "h1": "Exterior Carpentry in Melbourne",
+        "intro": "Your home's exterior takes the brunt of Melbourne's weather. We replace, repair and build the timber outside your home properly, so it keeps the weather out and looks good from the street.",
+        "points": ["Weatherboard and fascia replacement", "Timber restoration and rot repairs", "Verandahs, doors and windows"],
+        "cta": "Get a free exterior carpentry quote",
+        "gallery": [2, 3, 11, 5, 18, 22],
+        "faqs": ["heritage", "insured", "warranty", "quote"],
+    },
+    {
+        "slug": "interior-improvements", "name": "Interior Improvements",
+        "children": ["plastering", "painting", "building-restructuring"],
+        "short": "Plastering, painting, wall removal and layout changes.",
+        "img": "services/plastering.jpg",
+        "meta_title": "Interior Improvements Melbourne | Plastering, Painting & Wall Removal | ALZ Carpentry",
+        "meta_desc": "Plastering, interior and exterior painting, wall removal and layout changes across Melbourne's north and north-east. One team, tidy work, free quotes.",
+        "tagline": "Better rooms, without the runaround",
+        "h1": "Interior Improvements in Melbourne",
+        "intro": "From patching and painting to opening up a closed-in floor plan, we handle the inside work that makes a home feel new, with one team and no chasing separate trades.",
+        "points": ["Plaster repairs and new plasterboard", "Interior and exterior painting", "Wall removal and layout changes"],
+        "cta": "Get a free interior improvements quote",
+        "gallery": [32, 26, 24, 23, 25, 40],
+        "faqs": ["plaster", "cabinetry", "cleanup", "quote"],
+    },
+]
