@@ -1572,3 +1572,52 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .site-footer .site-map { padding-bottom: 10px; }
 .site-footer .site-map::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; z-index: 2; background: repeating-linear-gradient(-45deg, var(--brand) 0 14px, var(--brand-ink) 14px 28px); }
 .site-footer::before { display: none; }
+
+/* ===== Inner pages: home-style banner with form ===== */
+.hero-inner h1 { font-size: clamp(2.3rem, 3.8vw, 3.9rem); }
+.hero-inner .crumbs { display: block; margin-bottom: 22px; }
+.hero-inner .ticks { margin: 0 0 30px; display: grid; gap: 10px; }
+.hero-inner .ticks li { color: #e8e4dc; }
+.hero-inner .ticks svg { color: var(--brand); }
+.hero-inner .jump { margin: -8px 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-inner .jump a { color: #fff; border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; text-decoration: none; font-size: .88rem; }
+.hero-inner .jump a:hover { border-color: var(--brand); color: var(--brand); }
+.hero-inner .post-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; color: #c9c4bb; }
+.hero-inner .cinfo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.hero-inner .cinfo li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; }
+.hero-inner .cinfo small { color: var(--brand); }
+.hero-inner .cinfo span, .hero-inner .cinfo a { color: #fff; }
+@media (max-width: 620px) { .hero-inner .cinfo { grid-template-columns: 1fr; } }
+
+/* service page sidebar */
+.side-card { border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+.side-svcs { background: #f1f1ef; }
+.side-svcs h3 { font-size: 1.25rem; margin: 0 0 14px; }
+.side-svcs ul { list-style: none; margin: 0; padding: 0; }
+.side-svcs li + li { border-top: 1px solid rgba(18,20,19,.08); }
+.side-svcs a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; color: var(--ink); text-decoration: none; font-weight: 500; }
+.side-svcs a svg { width: 16px; height: 16px; color: var(--brand-ink); opacity: .35; transition: transform .25s, opacity .25s; }
+.side-svcs a:hover svg, .side-svcs a[aria-current] svg { opacity: 1; transform: translateX(3px); }
+.side-svcs a[aria-current] { font-weight: 700; }
+.side-svcs a[aria-current]::before { content: ""; width: 4px; height: 18px; background: var(--brand); border-radius: 2px; margin-right: -4px; order: -1; }
+.side-call { background: var(--brand-ink); color: #c9c4bb; }
+.side-call .mono { color: var(--brand); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.side-call b { display: block; color: #fff; font-size: 1.3rem; margin: 8px 0 6px; }
+.side-call p { margin: 0 0 18px; }
+.side-call .btn { justify-content: center !important; }
+
+/* FAQ page: groups in two columns */
+.faq-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(40px, 5vw, 96px); }
+@media (max-width: 900px) { .faq-page { grid-template-columns: 1fr; } }
+
+/* Reviews: full-width cards, arrows sit together above the 4th card (top right) */
+.gr-carousel, .reviews-sec .gr-carousel { position: relative; padding: 68px 0 0 !important; }
+.gr-nav, .gr-prev, .gr-next { position: absolute; top: 0 !important; bottom: auto; margin: 0; transform: none; width: 48px; height: 48px; }
+.gr-prev { left: auto !important; right: 60px !important; }
+.gr-next { right: 0 !important; left: auto !important; }
+.gr-nav:hover { transform: scale(1.06); }
+.gr-nav[disabled], .gr-nav.is-disabled { opacity: .35; }
+@media (max-width: 620px) { .gr-carousel, .reviews-sec .gr-carousel { padding-top: 60px !important; } .gr-nav { width: 42px; height: 42px; } .gr-prev { right: 52px !important; } }
+.gr-nav:disabled { opacity: .35 !important; visibility: visible !important; display: grid !important; pointer-events: none; }
+.reviews-sec .gr-carousel { margin-top: -28px; }
+@media (max-width: 620px) { .btn { font-size: .8rem; letter-spacing: .04em; } .reviews-sec .gr-carousel { margin-top: -8px; } }

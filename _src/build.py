@@ -429,6 +429,94 @@ def write(path, content):
         f.write(content)
 
 
+
+def why_section(p, title="Why choose ALZ Carpentry?"):
+    return f"""<section class="sec home-why"><div class="wrap why-grid">
+  <div class="why-intro reveal">
+    <span class="idx mono">Why ALZ</span>
+    <h2>{title}</h2>
+    <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
+    <figure class="why-photo"><img src="{p.u('assets/img/gallery/project-35.jpg')}" alt="ALZ Carpentry on site" loading="lazy"><figcaption class="mono">On site · Melbourne north-east</figcaption></figure>
+    <div class="why-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a></div>
+  </div>
+  <div class="why-list">{why_items()}</div>
+</div></section>"""
+
+
+def areas_section(p):
+    areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
+    sec_areas = "".join(area_btn(a) for a in AREAS_SECONDARY + AREAS_ALSO)
+    return f"""<section class="sec home-areas"><div class="wrap areas-grid">
+  <div class="reveal">
+    <span class="idx mono">Service areas</span>
+    <h2>Local to Melbourne's north &amp; north-east</h2>
+    <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
+    <div class="area-card">
+      <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
+      <div class="area-chips">{areas}</div>
+      <div class="area-card-head sub"><span class="mono">Also servicing</span></div>
+      <div class="area-chips light">{sec_areas}</div>
+    </div>
+    <div class="area-cta">
+      <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
+      <a class="area-call" href="tel:{S['phone_tel']}">Suburb not listed? <b>Call Ali {S['phone']}</b></a>
+    </div>
+  </div>
+  {area_map()}
+</div></section>"""
+
+
+def faq_section(p, keys, cls="sec home-faq"):
+    return f"""<section class="{cls}"><div class="wrap faq-grid">
+  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
+    <p class="lead">Straight answers to what homeowners ask us most.</p>
+    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
+    <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
+  <div class="faq-list reveal">{faq_details(keys)}</div>
+</div></section>"""
+
+
+def home_service_cards(p):
+    return "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
+  <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
+  <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
+
+
+def side_services(p, cur=None):
+    links = "".join(f'<li><a href="{svc_url(p, x)}"{' aria-current="page"' if x is cur else ""}>{E(nm(x))}{ICON['arrow']}</a></li>' for x in PAGES)
+    return f"""<div class="side-card side-svcs"><h3>Our services</h3><ul>{links}</ul></div>
+<div class="side-card side-call"><span class="mono">Talk to Ali</span><b>Not sure where to start?</b><p>Call for honest advice and a free on-site quote.</p>
+<a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>"""
+
+
+def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a free quote", btns=None):
+    if btns is None:
+        btns = f"""<div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
+        <a class="btn btn-secondary btn-lg" href="{p.u('projects/')}">Our projects {ICON['arrow']}</a>
+      </div>"""
+    return f"""<section class="hero hero-home hero-inner">
+  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/' + img)}" alt="" fetchpriority="high"></div>
+  <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {crumbs}
+      <h1>{h1}</h1>
+      <p class="hero-sub">{lead}</p>
+      {extra}
+      {btns}
+      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['review_count']} Google reviews</b></span></a>
+    </div>
+    <div class="hero-form">{quote_form(p, title=form_title, default=default, tag="h2")}</div>
+  </div>
+</section>"""
+
+
+def intro_strip(p):
+    """Trust strip + Google reviews carousel, straight after every banner."""
+    return trust_bar("to-white") + "\n" + reviews_section(p, "", TOP)
+
+
 # ---------------------------------------------------------------- home
 def page_home():
     p = Page("index.html", 0)
@@ -436,9 +524,7 @@ def page_home():
     services = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}">
   <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
   <div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
-    home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
-  <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
-  <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
+    home_cards = home_service_cards(p)
     featured = [3, 24, 2, 17, 6, 11, 29, 15, 33]
     order = []
     for n in featured + BA_HORIZONTAL + BA_VERTICAL + sorted(GALLERY):
@@ -447,8 +533,6 @@ def page_home():
     work = gallery_items(p, order, label=True)
     # keep each photo once, in order
     tabs = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
-    areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
-    sec_areas = "".join(area_btn(a) for a in AREAS_SECONDARY)
     body = f"""
 <section class="hero hero-home">
   <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/services/home-extensions.jpg')}" alt="" fetchpriority="high"></div>
@@ -488,38 +572,12 @@ def page_home():
   {sec_cta(p.u("projects/"), "View all projects")}
 </div></section>
 
-<section class="sec home-why"><div class="wrap why-grid">
-  <div class="why-intro reveal">
-    <span class="idx mono">Why ALZ</span>
-    <h2>Why choose ALZ Carpentry?</h2>
-    <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
-    <figure class="why-photo"><img src="{p.u('assets/img/gallery/project-35.jpg')}" alt="ALZ Carpentry on site" loading="lazy"><figcaption class="mono">On site · Melbourne north-east</figcaption></figure>
-    <div class="why-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a></div>
-  </div>
-  <div class="why-list">{why_items()}</div>
-</div></section>
+{why_section(p)}
 
 
 {how_section(p)}
 
-<section class="sec home-areas"><div class="wrap areas-grid">
-  <div class="reveal">
-    <span class="idx mono">Service areas</span>
-    <h2>Local to Melbourne's north &amp; north-east</h2>
-    <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
-    <div class="area-card">
-      <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
-      <div class="area-chips">{areas}</div>
-      <div class="area-card-head sub"><span class="mono">Also servicing</span></div>
-      <div class="area-chips light">{sec_areas}</div>
-    </div>
-    <div class="area-cta">
-      <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
-      <a class="area-call" href="tel:{S['phone_tel']}">Suburb not listed? <b>Call Ali {S['phone']}</b></a>
-    </div>
-  </div>
-  {area_map()}
-</div></section>
+{areas_section(p)}
 
 <section class="sec sec-grey home-blog"><div class="wrap">
   {sec_head("", "Blog", "Ideas &amp; advice", "Practical tips to help you plan your next project.")}
@@ -527,13 +585,7 @@ def page_home():
   {sec_cta(p.u('blog/'), "View all articles")}
 </div></section>
 
-<section class="sec home-faq"><div class="wrap faq-grid">
-  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
-    <p class="lead">Straight answers to what homeowners ask us most.</p>
-    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
-    <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
-  <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
-</div></section>
+{faq_section(p, HOME_FAQS[:6])}
 
 """
     write("index.html", head(p, "Home Extension Services Melbourne | Alz Carpentry",
@@ -587,55 +639,30 @@ def page_service(s):
                   "provider": {"@type": "HomeAndConstructionBusiness", "name": S["name"], "telephone": S["phone_tel"]},
                   "areaServed": AREAS_PRIMARY, "description": s["intro"]}
     body = f"""
-<section class="hero hero-svc">
-  <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      {crumbs}
-      <h1>{E(s['h1'])}</h1>
-      <p class="hero-sub">{E(s['intro'])}</p>
-      <ul class="ticks">{pts}</ul>
-      {jump}
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="#quote">Get a free quote {ICON['arrow']}</a>
-        <a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a>
-      </div>
-    </div>
-    <figure class="hero-media"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])} by ALZ Carpentry" fetchpriority="high">
-      <figcaption class="mono"><span>{E(s['tagline'])}</span></figcaption></figure>
-  </div>
-</section>
-{trust_bar()}
-<section class="sec"><div class="wrap content-grid">
+{form_hero(p, crumbs, E(s['h1']), E(s['intro']), s['img'], extra=f'<ul class="ticks">{pts}</ul>{jump}', default="" if s.get("group") else s['name'], form_title="Free " + E(nm(s)).lower() + " quote")}
+{intro_strip(p)}
+<section class="sec sec-white"><div class="wrap content-grid">
   <article class="prose reveal">{prose}</article>
-  <aside class="sidebar">{quote_form(p, title="Free " + E(nm(s)).lower() + " quote", default="" if s.get("group") else s['name'], tag="h2")}</aside>
+  <aside class="sidebar">{side_services(p, s)}</aside>
 </div></section>
 {gal}
-<section class="sec"><div class="wrap why-grid">
-  <div class="why-intro reveal"><span class="idx mono">Why ALZ</span><h2>Why choose ALZ for {E(nm(s)).lower()}?</h2>
-    <p class="lead">Experienced, local and easy to deal with. Here's what you can expect.</p></div>
-  <div class="why-list">{why_items()}</div>
-</div></section>
-{reviews_section(p, "", TOP)}
-<section class="sec"><div class="wrap faq-grid">
-  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
-    <p class="lead">Straight answers to what homeowners ask us most.</p>
-    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
-    <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
-  <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
-</div></section>
-<section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
+{why_section(p, "Why choose ALZ for " + E(nm(s)).lower() + "?")}
+{how_section(p)}
+{faq_section(p, s['faqs'])}
 """
     write(p.path, head(p, s["meta_title"], s["meta_desc"], f"services/{s['slug']}/", [service_ld, faq_ld(s["faqs"])], og_img="assets/img/" + s["img"])
           + header(p, "services") + body + footer(p, s['cta']))
 
 
 # ---------------------------------------------------------------- other pages
-def page_hero(p, crumb, title, lead, buttons=True):
-    btns = f"""<div class="btn-row"><a class="btn btn-primary btn-lg" href="{p.u('contact/')}#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>""" if buttons else ""
+def page_hero(p, crumb, title, lead, buttons=True, img="services/home-extensions.jpg", form=True, reviews=True, extra="", btns=None):
+    crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <span>{crumb}</span></nav>'
+    if form:
+        return form_hero(p, crumbs, title, lead, img, extra=extra, btns=btns) + ("\n" + intro_strip(p) if reviews else "")
+    btn_html = f"""<div class="btn-row"><a class="btn btn-primary btn-lg" href="{p.u('contact/')}#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>""" if buttons else ""
     return f"""<section class="page-hero"><div class="wrap">
-<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <span>{crumb}</span></nav>
-<h1>{title}</h1><p class="hero-sub">{lead}</p>{btns}
+{crumbs}
+<h1>{title}</h1><p class="hero-sub">{lead}</p>{btn_html}
 </div></section>"""
 
 
@@ -645,9 +672,13 @@ def page_services():
     def cards(items, start=0):
         return "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}"><div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="" loading="lazy"></div>
 <div class="svc-body"><span class="mono">{start + i + 1:02d}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(items))
-    body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.") + f"""
-<section class="sec"><div class="wrap">{sec_head("", "Specialities", "Main services")}<div class="svc-grid">{cards(MAIN)}</div></div></section>
-<section class="sec sec-beige"><div class="wrap">{sec_head("", "Also", "More services")}<div class="svc-grid">{cards(OTHER, 4)}</div></div></section>
+    body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="services/house-renovations.jpg") + f"""
+<section class="sec sec-white home-services"><div class="wrap">
+  {sec_head("", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.")}
+  <div class="svc-grid12">{home_service_cards(p)}</div>
+</div></section>
+{why_section(p)}
+{how_section(p)}
 """
     write(p.path, head(p, "Our Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
                        "Home extensions, house renovations, decks and pergolas, bathrooms, carpentry and framing, timber flooring, exterior carpentry and interior improvements across Melbourne's north and north-east.",
@@ -657,7 +688,7 @@ def page_services():
 def page_gallery():
     p = Page("projects/index.html", 1)
     btns = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
-    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", False) + f"""
+    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg") + f"""
 <section class="sec sec-first"><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{btns}</div>
   <h2 class="g-group">Before &amp; after: side by side</h2>
@@ -682,7 +713,7 @@ def page_about():
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vals_html = "".join(f'<div class="why reveal"><span class="mono">0{i + 1}</span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
     aud = "".join(f'<div class="aud reveal"><h3>{E(w)}</h3><p>{E(t)}</p></div>' for w, t, _ in AUDIENCES)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/kitchen.jpg") + f"""
 <section class="sec sec-first"><div class="wrap split">
   <figure class="split-img reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
   <div class="reveal">
@@ -700,12 +731,8 @@ def page_about():
   {sec_head("03", "Who we help", "A renovation partner for every stage of home life")}
   <div class="aud-grid">{aud}</div>
 </div></section>
-<section class="sec sec-beige"><div class="wrap why-grid">
-  <div class="why-intro reveal"><span class="idx mono">Protection</span><h2>Licensed, insured &amp; guaranteed</h2>
-  <p class="lead">You're trusting us with your biggest investment.</p><p class="muted">ABN {S['abn']}. Certificates of currency and references available on request.</p></div>
-  <div class="why-list">{why_items()}</div>
-</div></section>
-{reviews_section(p, "", TOP, cls="sec")}"""
+{why_section(p)}
+{how_section(p)}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
@@ -713,7 +740,7 @@ def page_about():
 
 def page_reviews():
     p = Page("reviews/index.html", 1)
-    body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
+    body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.", reviews=False) + "\n" + trust_bar("to-white") + f"""
 <section class="sec sec-first"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
 <div class="sec-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
@@ -732,10 +759,7 @@ def page_faqs():
     keys = [k for _, items in FAQ_GROUPS for k, _, _ in items]
     groups = "".join(f'<div class="faq-group reveal"><h3 class="mono">{E(g)}</h3>{faq_details([k for k, _, _ in items])}</div>' for g, items in FAQ_GROUPS)
     body = page_hero(p, "FAQs", "Frequently asked questions", "Straight answers about decks, extensions, renovations, flooring, permits, insurance and quotes. Can't see yours? Call Ali.") + f"""
-<section class="sec sec-first"><div class="wrap content-grid">
-  <div>{groups}</div>
-  <aside class="sidebar">{quote_form(p, title="Ask us anything", tag="h2")}</aside>
-</div></section>"""
+<section class="sec sec-white"><div class="wrap faq-page">{groups}</div></section>"""
     write(p.path, head(p, "FAQs | ALZ Carpentry Melbourne",
                        "Answers to common questions about decks, extensions, renovations, timber flooring, permits, insurance, warranties and quotes from ALZ Carpentry.",
                        "faqs/", [faq_ld(keys)]) + header(p) + body + footer(p))
@@ -765,17 +789,7 @@ def page_areas():
 def page_contact():
     p = Page("contact/index.html", 1)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
-    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", False) + f"""
-<section class="sec sec-first"><div class="wrap final-grid">
-  <div class="reveal">
-    <span class="idx mono">Get in touch</span>
-    <h2>Talk to Ali</h2>
-    <p class="lead">Free on-site quotes across Melbourne's north and north-east.</p>
-    {contact_rows()}
-    <p class="muted" style="margin-top:20px">ABN {S['abn']} · Licensed &amp; fully insured</p>
-  </div>
-  <div class="reveal">{quote_form(p, title="Request a free quote", tag="h2")}</div>
-</div></section>"""
+    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", btns=contact_rows())
     write(p.path, head(p, "Contact ALZ Carpentry | Free Quotes | Greensborough VIC",
                        "Call Ali on 0403 302 608 or request a free quote online. ALZ Carpentry, 14 St Helena Rd, Greensborough VIC 3088.",
                        "contact/") + header(p, "contact") + body + footer(p, None))
@@ -783,14 +797,14 @@ def page_contact():
 
 def page_thanks():
     p = Page("thank-you/index.html", 1)
-    body = page_hero(p, "Thank you", "Thanks, we've got your request", "Ali will be in touch within one business day to talk about your project. If it's urgent, give him a call now.")
+    body = page_hero(p, "Thank you", "Thanks, we've got your request", "Ali will be in touch within one business day to talk about your project. If it's urgent, give him a call now.", form=False)
     write(p.path, head(p, "Thank You | ALZ Carpentry", "Thanks for your enquiry.", "thank-you/").replace(
         '<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"') + header(p) + body + footer(p, None))
 
 
 def page_404():
     p = Page("404.html", 0)
-    body = page_hero(p, "Not found", "Page not found", "That page has moved or doesn't exist. Try our services, or just give Ali a call.")
+    body = page_hero(p, "Not found", "Page not found", "That page has moved or doesn't exist. Try our services, or just give Ali a call.", form=False)
     out = head(p, "Page Not Found | ALZ Carpentry", "Page not found.", "404.html") + header(p) + body + footer(p, None)
     out = out.replace('href="./', 'href="/').replace('src="./', 'src="/').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     for prefix in ("services/", "projects/", "about-us/", "reviews/", "faqs/", "service-areas/", "contact/", "blog/"):
@@ -837,7 +851,7 @@ def blog_block(kind, data):
 
 def page_blog():
     p = Page("blog/index.html", 1)
-    body = page_hero(p, "Blog", "Ideas, tips &amp; advice", "Practical advice from Ali and the ALZ team on extensions, renovations, flooring, bathrooms and carpentry, to help you plan your next project with confidence.", False) + f"""
+    body = page_hero(p, "Blog", "Ideas, tips &amp; advice", "Practical advice from Ali and the ALZ team on extensions, renovations, flooring, bathrooms and carpentry, to help you plan your next project with confidence.", img=POSTS[0]['img']) + f"""
 <section class="sec sec-first"><div class="wrap"><div class="blog-grid">{blog_cards(p, POSTS)}</div></div></section>
 """
     write(p.path, head(p, "Blog | Renovation & Carpentry Advice | ALZ Carpentry Melbourne",
@@ -853,11 +867,8 @@ def page_post(b):
     art_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["excerpt"],
               "image": f"{S['domain']}/assets/img/{b['img']}", "author": {"@type": "Organization", "name": S["name"]},
               "publisher": {"@type": "Organization", "name": S["name"]}, "mainEntityOfPage": f"{S['domain']}/blog/{b['slug']}/"}
-    body = f"""<section class="page-hero post-hero"><div class="wrap">
-<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <a href="{p.u('blog/')}">Blog</a> / <span>{E(b['category'])}</span></nav>
-<span class="post-meta"><span class="blog-cat">{E(b['category'])}</span><span class="mono">{read_mins(b)} min read · By ALZ Carpentry</span></span>
-<h1>{E(b['title'])}</h1><p class="hero-sub">{E(b['excerpt'])}</p>
-</div></section>
+    crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <a href="{p.u('blog/')}">Blog</a> / <span>{E(b['category'])}</span></nav><span class="post-meta"><span class="blog-cat">{E(b['category'])}</span><span class="mono">{read_mins(b)} min read · By ALZ Carpentry</span></span>'
+    body = form_hero(p, crumbs, E(b['title']), E(b['excerpt']), b['img'], default=svc['name'] if not svc.get('group') else '') + "\n" + intro_strip(p) + f"""
 <section class="sec sec-first"><div class="wrap content-grid">
   <article class="prose post reveal">
     <figure class="post-img"><img src="{p.u('assets/img/' + b['img'])}" alt="{E(b['title'])}" fetchpriority="high"></figure>
@@ -865,8 +876,8 @@ def page_post(b):
     <div class="post-cta"><div><b>Planning a project?</b><span>Get a free, fixed quote from Ali.</span></div><a class="btn btn-primary" href="{p.u('contact/')}">Get a quote {ICON['arrow']}</a></div>
   </article>
   <aside class="sidebar">
-    {quote_form(p, title="Get a free quote", default=svc['name'] if not svc.get('group') else '', tag="h2")}
     <a class="side-svc" href="{svc_url(p, svc)}"><img src="{p.u('assets/img/' + svc['img'])}" alt="" loading="lazy"><span><small class="mono">Related service</small><b>{E(nm(svc))}</b></span></a>
+    {side_services(p).split('</div>', 1)[1]}
   </aside>
 </div></section>
 <section class="sec sec-grey"><div class="wrap">
