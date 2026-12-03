@@ -148,7 +148,7 @@ def header(p, active=""):
 """
 
 
-def footer(p):
+def footer(p, quote="Get your free, fixed quote"):
     chev = '<svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
@@ -159,6 +159,7 @@ def footer(p):
   <div class="wrap map-card-wrap"><a class="ft-map-label" href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener">{ICON['pin']}<span><b>ALZ Carpentry</b>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span><em>Get directions →</em></a></div>
 </section>
 <footer class="site-footer">
+{final_quote(p, "", quote, form_id="quote-footer", tag="div") if quote else ""}
   <div class="wrap ft-top">
     <div class="ft-brand">
       <img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="150" height="56" loading="lazy">
@@ -352,10 +353,10 @@ def contact_rows():
     return '<ul class="cinfo">' + "".join(f'<li><span class="ci-ico">{ICON[i]}</span><span class="ci-txt"><small>{l}</small><span>{v}</span></span></li>' for i, l, v in rows) + "</ul>"
 
 
-def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote"):
+def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote", tag="section"):
     pts = ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"]
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
-    return f"""<section class="final" id="get-quote"><div class="wrap"><div class="final-card reveal">
+    return f"""<{tag} class="final ft-quote" id="get-quote"><div class="wrap"><div class="final-card reveal">
   <div class="final-copy" style="--fq-img:url('{p.u('assets/img/home/section.jpg')}')">
     <span class="idx mono">Free quote</span>
     <h2>{E(title)}</h2>
@@ -365,7 +366,7 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default="", for
     <a class="fq-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
   </div>
   <div class="final-form"><div class="fq-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
-</div></div></section>"""
+</div></div></{tag}>"""
 
 
 def small_cards(p, items):
@@ -534,7 +535,6 @@ def page_home():
   <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
 </div></section>
 
-{final_quote(p, "", form_id="quote2")}
 """
     write("index.html", head(p, "Home Extension Services Melbourne | Alz Carpentry",
                              "Quality carpentry, home extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
@@ -625,10 +625,9 @@ def page_service(s):
   <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
 </div></section>
 <section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
-{cta_band(p, s['cta'])}
 """
     write(p.path, head(p, s["meta_title"], s["meta_desc"], f"services/{s['slug']}/", [service_ld, faq_ld(s["faqs"])], og_img="assets/img/" + s["img"])
-          + header(p, "services") + body + footer(p))
+          + header(p, "services") + body + footer(p, s['cta']))
 
 
 # ---------------------------------------------------------------- other pages
@@ -649,7 +648,7 @@ def page_services():
     body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.") + f"""
 <section class="sec"><div class="wrap">{sec_head("", "Specialities", "Main services")}<div class="svc-grid">{cards(MAIN)}</div></div></section>
 <section class="sec sec-beige"><div class="wrap">{sec_head("", "Also", "More services")}<div class="svc-grid">{cards(OTHER, 4)}</div></div></section>
-{cta_band(p)}"""
+"""
     write(p.path, head(p, "Our Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
                        "Home extensions, house renovations, decks and pergolas, bathrooms, carpentry and framing, timber flooring, exterior carpentry and interior improvements across Melbourne's north and north-east.",
                        "services/") + header(p, "services") + body + footer(p))
@@ -669,10 +668,10 @@ def page_gallery():
   <div class="gallery">{gallery_items(p, [n for n in sorted(GALLERY) if n not in BA_HORIZONTAL + BA_VERTICAL])}</div>
   <p class="muted" style="margin-top:28px">Follow new projects on <a href="{S['instagram']}" target="_blank" rel="noopener">Instagram @alz_carpentry</a>.</p>
 </div></section>
-{cta_band(p, "Like what you see?")}"""
+"""
     write(p.path, head(p, "Projects | ALZ Carpentry Melbourne",
                        "Photos of decks, pergolas, extensions, carports, weatherboards and renovations completed by ALZ Carpentry across Melbourne's north and north-east.",
-                       "projects/") + header(p, "projects") + body + footer(p))
+                       "projects/") + header(p, "projects") + body + footer(p, "Like what you see?"))
 
 
 def page_about():
@@ -706,11 +705,10 @@ def page_about():
   <p class="lead">You're trusting us with your biggest investment.</p><p class="muted">ABN {S['abn']}. Certificates of currency and references available on request.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
-{reviews_section(p, "", TOP, cls="sec")}
-{final_quote(p, "06", "Talk to Ali about your project")}"""
+{reviews_section(p, "", TOP, cls="sec")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
-                       "about-us/") + header(p, "about") + body + footer(p))
+                       "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
 
 
 def page_reviews():
@@ -723,10 +721,10 @@ def page_reviews():
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>
   <figure class="split-img reveal"><img src="{p.u('assets/img/gallery/project-11.jpg')}" alt="Weatherboard facade before and after" loading="lazy"></figure>
 </div></section>
-{cta_band(p, "Become our next happy client")}"""
+"""
     write(p.path, head(p, "Reviews | ALZ Carpentry Melbourne",
                        "Read Google reviews from ALZ Carpentry clients across Melbourne: extensions, renovations, carports, decks and more.",
-                       "reviews/") + header(p, "reviews") + body + footer(p))
+                       "reviews/") + header(p, "reviews") + body + footer(p, "Become our next happy client"))
 
 
 def page_faqs():
@@ -758,7 +756,7 @@ def page_areas():
   </div>
   {area_map(tall=True)}
 </div></section>
-{cta_band(p)}"""
+"""
     write(p.path, head(p, "Service Areas | Carpenters Greensborough, Eltham, Doncaster | ALZ Carpentry",
                        "ALZ Carpentry services Greensborough, Eltham, Diamond Creek, Watsonia, Bundoora, Montmorency, Rosanna, Macleod, Reservoir, Preston, Doncaster, Templestowe and Lower Plenty.",
                        "service-areas/") + header(p, "areas") + body + footer(p))
@@ -780,20 +778,20 @@ def page_contact():
 </div></section>"""
     write(p.path, head(p, "Contact ALZ Carpentry | Free Quotes | Greensborough VIC",
                        "Call Ali on 0403 302 608 or request a free quote online. ALZ Carpentry, 14 St Helena Rd, Greensborough VIC 3088.",
-                       "contact/") + header(p, "contact") + body + footer(p))
+                       "contact/") + header(p, "contact") + body + footer(p, None))
 
 
 def page_thanks():
     p = Page("thank-you/index.html", 1)
     body = page_hero(p, "Thank you", "Thanks, we've got your request", "Ali will be in touch within one business day to talk about your project. If it's urgent, give him a call now.")
     write(p.path, head(p, "Thank You | ALZ Carpentry", "Thanks for your enquiry.", "thank-you/").replace(
-        '<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"') + header(p) + body + footer(p))
+        '<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"') + header(p) + body + footer(p, None))
 
 
 def page_404():
     p = Page("404.html", 0)
     body = page_hero(p, "Not found", "Page not found", "That page has moved or doesn't exist. Try our services, or just give Ali a call.")
-    out = head(p, "Page Not Found | ALZ Carpentry", "Page not found.", "404.html") + header(p) + body + footer(p)
+    out = head(p, "Page Not Found | ALZ Carpentry", "Page not found.", "404.html") + header(p) + body + footer(p, None)
     out = out.replace('href="./', 'href="/').replace('src="./', 'src="/').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     for prefix in ("services/", "projects/", "about-us/", "reviews/", "faqs/", "service-areas/", "contact/", "blog/"):
         out = out.replace(f'href="{prefix}', f'href="/{prefix}')
@@ -841,10 +839,10 @@ def page_blog():
     p = Page("blog/index.html", 1)
     body = page_hero(p, "Blog", "Ideas, tips &amp; advice", "Practical advice from Ali and the ALZ team on extensions, renovations, flooring, bathrooms and carpentry, to help you plan your next project with confidence.", False) + f"""
 <section class="sec sec-first"><div class="wrap"><div class="blog-grid">{blog_cards(p, POSTS)}</div></div></section>
-{cta_band(p, "Got a project in mind?")}"""
+"""
     write(p.path, head(p, "Blog | Renovation & Carpentry Advice | ALZ Carpentry Melbourne",
                        "Practical advice on home extensions, renovations, timber flooring, bathrooms and carpentry from ALZ Carpentry, Greensborough.",
-                       "blog/") + header(p, "blog") + body + footer(p))
+                       "blog/") + header(p, "blog") + body + footer(p, "Got a project in mind?"))
 
 
 def page_post(b):

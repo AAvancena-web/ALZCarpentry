@@ -1479,3 +1479,39 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .filters button, .area-btn, .jump a, .svc-more a, .area-chips span { border-radius: 999px; }
 /* form fields: 6px */
 .field input, .field select, .field textarea { border-radius: 6px; }
+
+/* =====================================================================
+   CTA arrows: solid yellow square, no border, no motion.
+   No transparent / see-through CTAs anywhere.
+   ===================================================================== */
+.btn > .i-arrow,
+.btn:hover > .i-arrow,
+.btn.btn-secondary .i-arrow, .btn.btn-secondary:hover .i-arrow,
+.hero .btn.btn-secondary .i-arrow, .page-hero .btn.btn-secondary .i-arrow, .how .btn.btn-secondary .i-arrow, .cta-band .btn.btn-secondary .i-arrow, .sec-showcase .btn.btn-secondary .i-arrow,
+.hero .btn.btn-secondary:hover .i-arrow, .page-hero .btn.btn-secondary:hover .i-arrow {
+  transform: none !important; transition: none; border: 0; padding: 9px;
+  background: var(--brand); color: var(--brand-ink);
+}
+.btn-lg > .i-arrow { padding: 10px; }
+/* primary (yellow) buttons keep a black arrow tile so it stays visible */
+.btn.btn-primary > .i-arrow, .btn.btn-primary:hover > .i-arrow, .btn.btn-brand > .i-arrow, .btn.btn-brand:hover > .i-arrow,
+.final .btn.btn-primary:not(.btn-block) > .i-arrow,
+.final .final-form .btn.btn-primary .i-arrow { background: var(--brand-ink); color: var(--brand); }
+.btn:hover { transform: none; }
+
+/* Secondary CTAs on dark sections: solid white, never a see-through black */
+.hero .btn.btn-secondary, .page-hero .btn.btn-secondary, .how .btn.btn-secondary, .cta-band .btn.btn-secondary, .sec-showcase .btn.btn-secondary,
+.hero .btn.btn-outline, .page-hero .btn.btn-outline, .cta-band .btn.btn-ghost-light, .btn.btn-ghost-light {
+  background: #fff; color: var(--brand-ink); border-color: #fff;
+}
+.hero .btn.btn-secondary:hover, .page-hero .btn.btn-secondary:hover, .how .btn.btn-secondary:hover, .cta-band .btn.btn-secondary:hover, .sec-showcase .btn.btn-secondary:hover,
+.hero .btn.btn-outline:hover, .page-hero .btn.btn-outline:hover, .cta-band .btn.btn-ghost-light:hover, .btn.btn-ghost-light:hover {
+  background: #ecebe7; color: var(--brand-ink); border-color: #ecebe7;
+}
+.hero .btn.btn-outline > svg, .page-hero .btn.btn-outline > svg, .cta-band .btn.btn-ghost-light > svg, .btn.btn-ghost-light > svg:not(.i-arrow) { color: var(--brand-ink); }
+
+/* Free quote now lives at the top of the footer: one continuous dark block */
+.site-footer:has(.ft-quote) { padding-top: 0; }
+.site-footer .ft-quote, .site-footer .final-card, .site-footer .final-form, .site-footer .final-copy::after { background: #151816; }
+.site-footer .ft-quote { padding: 0; }
+.site-footer .ft-quote + .ft-top { border-top: 1px solid rgba(255,255,255,.12); padding-top: 72px; }
