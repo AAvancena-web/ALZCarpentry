@@ -471,11 +471,9 @@ def page_home():
     <h2>Why choose ALZ Carpentry?</h2>
     <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
     <figure class="why-photo"><img src="{p.u('assets/img/gallery/project-35.jpg')}" alt="ALZ Carpentry on site" loading="lazy"><figcaption class="mono">On site · Melbourne north-east</figcaption></figure>
+    <div class="why-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a></div>
   </div>
-  <div class="why-right">
-    <div class="why-list">{why_items()}</div>
-    <div class="btn-row why-cta reveal"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-outline" href="{p.u('about-us/')}">Meet Ali {ICON['arrow']}</a></div>
-  </div>
+  <div class="why-list">{why_items()}</div>
 </div></section>
 
 
