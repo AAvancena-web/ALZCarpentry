@@ -758,9 +758,10 @@ def page_about():
 </div></section>
 <section class="sec aud-sec"><div class="wrap">
   {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
+</div>
   <div class="aud-panels reveal">{aud}</div>
-  {sec_cta(p.u("services/"), "Explore our services")}
-</div></section>
+  <div class="wrap">{sec_cta(p.u("services/"), "Explore our services")}</div>
+</section>
 {why_section(p, cls="sec ab-why2", photo_right=False)}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",

@@ -1762,3 +1762,10 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .aud-panel-desc, .aud-panel-go { max-height: 200px; opacity: 1; margin-top: 10px; }
 }
 .aud-sec .sec-cta .btn-primary { }
+.aud-sec .aud-panels { padding: 0 6px; margin-top: 8px; }
+.aud-sec .aud-panel { border-radius: 8px; }
+@media (max-width: 1000px) { .aud-sec .aud-panels { padding: 0 18px 8px; } }
+.aud-sec .aud-panels { padding-left: 0; padding-right: 0; }
+.aud-sec .aud-panel:first-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.aud-sec .aud-panel:last-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+@media (max-width: 1000px) { .aud-sec .aud-panels { padding: 0 0 8px; } .aud-sec .aud-panel { border-radius: 0; } }
