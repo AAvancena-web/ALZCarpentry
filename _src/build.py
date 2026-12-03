@@ -338,16 +338,16 @@ def contact_rows():
 def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote"):
     pts = ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"]
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
-    return f"""<section class="final" id="get-quote"><div class="wrap final-grid">
-  <div class="final-copy reveal">
+    return f"""<section class="final" id="get-quote"><div class="wrap"><div class="final-card reveal">
+  <div class="final-copy" style="--fq-img:url('{p.u('assets/img/home/section.jpg')}')">
     <span class="idx mono">Free quote</span>
     <h2>{E(title)}</h2>
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
     {contact_rows()}
   </div>
-  <div class="reveal">{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
-</div></section>"""
+  <div class="final-form">{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
+</div></div></section>"""
 
 
 def small_cards(p, items):
