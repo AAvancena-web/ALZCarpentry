@@ -198,24 +198,33 @@ def trust_bar():
     return f'<section class="trustbar"><div class="wrap tb-grid">{cells}</div></section>'
 
 
+GCOLORS = ["#1a73e8", "#e8710a", "#188038", "#d93025", "#9334e6", "#12b5cb", "#c5221f", "#b06000", "#5f6368"]
+GWORD = '<span class="gword" aria-label="Google"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>'
+
+
 def review_cards(items):
     out = []
-    for name, text in items:
-        initials = "".join(w[0] for w in name.split()[:2]).upper()
-        out.append(f"""<figure class="review reveal"><div class="stars" aria-label="5 star Google review">★★★★★</div>
-<blockquote>“{E(text)}”</blockquote><figcaption><span class="av" aria-hidden="true">{initials}</span><span><b>{E(name)}</b><small>Google review</small></span></figcaption></figure>""")
+    for i, (name, text) in enumerate(items):
+        out.append(f"""<article class="gr reveal">
+  <header><span class="gr-av" style="background:{GCOLORS[i % len(GCOLORS)]}" aria-hidden="true">{E(name[0].upper())}</span>
+    <span class="gr-who"><b>{E(name)}</b><small>Google review</small></span>{ICON['g']}</header>
+  <div class="gr-stars" aria-label="Rated 5 out of 5"><span>★★★★★</span><i title="Verified Google review">✓</i></div>
+  <p class="gr-text">{E(text)}</p>
+  <button class="gr-more" type="button" hidden>Read more</button>
+</article>""")
     return "".join(out)
 
 
-def reviews_section(p, num="06", items=None, cls="sec-dark", title="What our clients say"):
-    items = items or REVIEWS[:3]
-    g = f"""<a class="g-badge" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><small>{S['review_count']} Google reviews</small></span></a>"""
-    return f"""<section class="{cls}" id="reviews"><div class="wrap">
-  {sec_head(num, "Testimonials", title, "", extra=g)}
+def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our clients say"):
+    items = items or REVIEWS[:4]
+    summary = f"""<a class="gr-summary" href="{S['google']}" target="_blank" rel="noopener">
+    <b>EXCELLENT</b><span class="gr-sum-stars">★★★★★</span><small>Based on <u>{S['review_count']} reviews</u></small>{GWORD}</a>"""
+    return f"""<section class="{cls} reviews-sec" id="reviews"><div class="wrap">
+  {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
   <div class="ti-widget-slot"></div>
-  <div class="reviews{' r3' if len(items) == 3 else ''}">{review_cards(items)}</div>
-  <div class="sec-foot"><a class="link-arrow" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div>
+  <div class="gr-grid">{review_cards(items)}</div>
+  <div class="sec-foot gr-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all {S['review_count']} reviews on Google {ICON['arrow']}</a></div>
 </div></section>"""
 
 
@@ -280,6 +289,12 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default=""):
 </div></section>"""
 
 
+def small_cards(p, items):
+    return "".join(f"""<a class="svc-card svc-sm reveal" href="{svc_url(p, s)}">
+  <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
+  <div class="svc-body"><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for s in items)
+
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -294,7 +309,6 @@ def page_home():
     services = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}">
   <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
   <div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
-    others = "".join(f'<a href="{svc_url(p, s)}">{E(nm(s))}</a>' for s in OTHER)
     work = gallery_items(p, [17, 29, 3, 24, 22], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
@@ -322,12 +336,12 @@ def page_home():
 
 {trust_bar()}
 
-{reviews_section(p, "", REVIEWS[:4])}
+{reviews_section(p, "", REVIEWS[:8])}
 
 <section class="sec"><div class="wrap">
-  {sec_head("01", "Services", "What we build", "Four specialities, one team. We handle the whole job, from first measure to final clean-up.", extra=f'<a class="link-arrow" href="{p.u("services/")}">All 13 services {ICON["arrow"]}</a>')}
+  {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
   <div class="svc-grid">{services}</div>
-  <div class="svc-more reveal"><span class="mono">Also</span>{others}</div>
+  <div class="svc-grid-sm">{small_cards(p, OTHER)}</div>
 </div></section>
 
 <section class="sec sec-beige"><div class="wrap">
@@ -449,7 +463,7 @@ def page_service(s):
     <p class="lead">Experienced, local and easy to deal with. Here's what you can expect.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
-{reviews_section(p, "—", REVIEWS[:3])}
+{reviews_section(p, "", REVIEWS[:4])}
 <section class="sec"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2><a class="link-arrow" href="{p.u('faqs/')}">All FAQs {ICON['arrow']}</a></div>
   <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
@@ -477,7 +491,7 @@ def page_services():
     rows = "".join(f"""<a class="svc-row reveal" href="{svc_url(p, s)}"><span class="mono">{i + 5:02d}</span><b>{E(nm(s))}</b><span>{E(s['short'])}</span><i>{ICON['arrow']}</i></a>""" for i, s in enumerate(OTHER))
     body = page_hero(p, "Services", "Our services", "Thirteen services, one team. From framing and fix-out to full extensions and renovations, we handle the whole job so you're not juggling trades.") + f"""
 <section class="sec"><div class="wrap">{sec_head("01", "Specialities", "Main services")}<div class="svc-grid">{main}</div></div></section>
-<section class="sec sec-beige"><div class="wrap">{sec_head("02", "Also", "More services")}<div class="svc-rows">{rows}</div></div></section>
+<section class="sec sec-beige"><div class="wrap">{sec_head("02", "Also", "More services")}<div class="svc-grid-sm">{small_cards(p, OTHER)}</div></div></section>
 {cta_band(p)}"""
     write(p.path, head(p, "Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
                        "Extensions, renovations, decks, bathrooms, carpentry, flooring, weatherboards, plastering, painting and more across Melbourne's north and north-east.",
@@ -530,7 +544,7 @@ def page_about():
   <p class="lead">You're trusting us with your biggest investment.</p><p class="muted">ABN {S['abn']}. Certificates of currency and references available on request.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
-{reviews_section(p, "05", REVIEWS[:3])}
+{reviews_section(p, "", REVIEWS[:4], cls="sec")}
 {final_quote(p, "06", "Talk to Ali about your project")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
@@ -540,7 +554,7 @@ def page_about():
 def page_reviews():
     p = Page("reviews/index.html", 1)
     body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
-<section class="sec sec-first"><div class="wrap"><div class="reviews r-all">{review_cards(REVIEWS)}</div>
+<section class="sec sec-first"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
 <div class="sec-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>

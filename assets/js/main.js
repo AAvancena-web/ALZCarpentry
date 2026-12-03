@@ -49,6 +49,15 @@
     }, 6000);
   }
 
+  // Review cards: show "Read more" only when the text is clamped
+  document.querySelectorAll('.gr').forEach(function (card) {
+    var txt = card.querySelector('.gr-text'), btn = card.querySelector('.gr-more');
+    if (txt && btn && txt.scrollHeight > txt.clientHeight + 2) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () { var o = card.classList.toggle('open'); btn.textContent = o ? 'Show less' : 'Read more'; });
+    }
+  });
+
   // Gallery filters
   var filters = document.querySelector('.filters');
   if (filters) filters.addEventListener('click', function (e) {
@@ -82,7 +91,7 @@
   }
 
   // Quiet reveal on scroll, lightly staggered within a group
-  document.querySelectorAll('.svc-grid, .why-list, .reviews, .steps-row, .aud-grid').forEach(function (g) {
+  document.querySelectorAll('.svc-grid, .svc-grid-sm, .why-list, .gr-grid, .steps-row, .aud-grid').forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (c, i) { c.style.transitionDelay = Math.min(i * 90, 450) + 'ms'; });
   });
   var targets = document.querySelectorAll('.reveal');
