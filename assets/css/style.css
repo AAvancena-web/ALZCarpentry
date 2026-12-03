@@ -1075,3 +1075,7 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .home-work .showcase a { animation: fadeUp .5s var(--ease) both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
 .home-work .g-tag { display: none !important; }
+/* Why ALZ: CTA under the reasons */
+.why-right { display: flex; flex-direction: column; }
+.why-right .why-list { flex: 1; }
+.why-cta { margin-top: 32px; }
