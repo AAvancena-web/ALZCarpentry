@@ -282,7 +282,7 @@ def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our 
     <div class="gr-grid gr-track" tabindex="0" aria-label="Customer reviews">{review_cards(items + [r for r in REVIEWS if r not in items])}</div>
     <button class="gr-nav gr-next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="sec-foot gr-foot"><a class="btn btn-secondary" href="{S['google']}" target="_blank" rel="noopener">Read all {S['review_count']} reviews on Google {ICON['arrow']}</a></div>
+  <div class="sec-foot gr-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all {S['review_count']} reviews on Google {ICON['arrow']}</a></div>
 </div></section>"""
 
 
@@ -402,7 +402,7 @@ def headings_title_case(html_doc):
     return re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", fix, html_doc, flags=re.S)
 
 
-def sec_cta(href, label, ext=False, cls="btn-secondary"):
+def sec_cta(href, label, ext=False, cls="btn-primary"):
     tgt = ' target="_blank" rel="noopener"' if ext else ""
     return f'<div class="sec-cta reveal"><a class="btn {cls}" href="{href}"{tgt}>{label} {ICON["arrow"]}</a></div>'
 
@@ -514,7 +514,7 @@ def page_home():
       <div class="area-chips light">{sec_areas}</div>
     </div>
     <div class="area-cta">
-      <a class="btn btn-secondary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
+      <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
       <a class="area-call" href="tel:{S['phone_tel']}">Suburb not listed? <b>Call Ali {S['phone']}</b></a>
     </div>
   </div>
@@ -531,7 +531,7 @@ def page_home():
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
     <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
-    <a class="btn btn-secondary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
+    <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
   <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
 </div></section>
 
@@ -621,7 +621,7 @@ def page_service(s):
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
     <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
-    <a class="btn btn-secondary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
+    <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
   <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
 </div></section>
 <section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
