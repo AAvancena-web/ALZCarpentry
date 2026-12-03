@@ -1124,3 +1124,16 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .final-form .quote-card { padding: 44px 24px 56px; }
 }
 .why-intro .why-cta { margin-top: 28px; }
+/* Free quote: black info panel + brand-yellow form panel */
+.final-copy::before { display: none; }
+.final-copy::after { background: var(--brand-ink); }
+.final-form { background: var(--brand); }
+.final-form .quote-card { background: transparent; }
+.final-form .qc-title { color: var(--brand-ink); }
+.final-form .qc-sub { color: #4a4228; }
+.final-form .field label { color: var(--brand-ink); font-weight: 600; }
+.final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--white); border-color: transparent; }
+.final .final-form .field input:focus, .final .final-form .field select:focus, .final .final-form .field textarea:focus { border-color: var(--brand-ink); box-shadow: 0 0 0 4px rgba(18,20,19,.12); }
+.final .final-form .btn.btn-primary { background: var(--brand-ink); color: #fff; border-color: var(--brand-ink); }
+.final .final-form .btn.btn-primary:hover { background: #000; color: #fff; border-color: #000; box-shadow: 0 16px 30px -14px rgba(0,0,0,.45); }
+.final .final-form .btn.btn-primary .i-arrow { background: var(--brand); color: var(--brand-ink); }
