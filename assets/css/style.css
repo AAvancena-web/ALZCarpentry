@@ -1144,3 +1144,14 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* Review cards: white with a fine border */
 .gr, .sec:not(.sec-white) .gr { background: var(--white); border: 1px solid var(--line-2); }
 .gr:hover { border-color: #fbbc04; }
+
+/* Review cards: put the review itself front and centre */
+.gr { position: relative; padding: 28px 26px 22px; }
+.gr::before { content: "“"; position: absolute; right: 22px; top: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 5.5rem; line-height: 1; color: var(--brand); opacity: .9; pointer-events: none; }
+.gr .gr-stars { order: 1; margin-bottom: 16px; }
+.gr .gr-stars span { font-size: 1.25rem; }
+.gr .gr-text { order: 2; font-size: 1.08rem; line-height: 1.7; color: var(--ink); font-weight: 450; -webkit-line-clamp: 7; }
+.gr .gr-more { order: 3; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.gr header { order: 4; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.gr header svg { width: 20px; height: 20px; }
+.gr header { margin-top: auto; } .gr .gr-text, .gr .gr-more { margin-bottom: 20px; } .gr .gr-more + header, .gr .gr-text + .gr-more { margin-top: 0; } .gr .gr-text:has(+ .gr-more:not([hidden])) { margin-bottom: 0; }
