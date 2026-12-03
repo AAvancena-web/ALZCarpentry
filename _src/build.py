@@ -430,7 +430,7 @@ def write(path, content):
 
 
 
-def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cls="sec home-why"):
+def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cls="sec home-why", photo_right=True):
     items = [
         (f"{S['years']} years' experience", f"Ali has built and renovated homes across Melbourne's north and north-east for {S['years']} years, and visits every site himself."),
         ("Workmanship you can see", "Square cuts, clean joins and finishes you'll notice every day, done properly the first time."),
@@ -438,8 +438,8 @@ def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cl
         ("Licensed, insured &amp; guaranteed", "Fully insured on every job and backed by our workmanship warranty."),
     ]
     why_html = "".join(f'<div class="ab-why-item"><span class="aud-num mono">{i + 1:02d}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(items))
-    return f"""<section class="{cls} why-split"><div class="wrap split ab-split ab-split-rev">
-  {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", ICON['award'], "Workmanship<br>warranty on every job", cls="ab-photo-right")}
+    return f"""<section class="{cls} why-split"><div class="wrap split ab-split{' ab-split-rev' if photo_right else ''}">
+  {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", ICON['award'], "Workmanship<br>warranty on every job", cls="ab-photo-right" if photo_right else "")}
   <div class="reveal">
     <span class="idx mono">Why ALZ</span><h2>{title}</h2>
     <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
@@ -761,7 +761,7 @@ def page_about():
   <div class="aud-panels reveal">{aud}</div>
   {sec_cta(p.u("services/"), "Explore our services")}
 </div></section>
-{why_section(p, cls="sec ab-why2")}"""
+{why_section(p, cls="sec ab-why2", photo_right=False)}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
