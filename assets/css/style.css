@@ -959,3 +959,18 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .faq-photo { position: relative; flex: 1; width: 100%; min-height: 240px; margin: 32px 0 0; }
 .faq-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 50px -32px rgba(18,20,19,.5); }
 @media (max-width: 960px) { .faq-photo { min-height: 0; } .faq-photo img { position: static; aspect-ratio: 16/10; height: auto; } }
+
+/* Contact info rows (consistent sizing) */
+.cinfo { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 10px; }
+.cinfo li { display: flex; align-items: center; gap: 16px; background: var(--white); border-radius: 14px; padding: 14px 18px; box-shadow: 0 16px 30px -24px rgba(18,20,19,.5); transition: transform .3s var(--ease); }
+.cinfo li:hover { transform: translateX(4px); }
+.ci-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); display: grid; place-content: center; flex: none; }
+.ci-ico svg { width: 18px; height: 18px; }
+.ci-txt { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.ci-txt small { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ci-txt span { font-weight: 600; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.ci-txt a { text-decoration: none; color: var(--ink); }
+.ci-txt a:hover { color: var(--timber); }
+.final .ticks { margin: 26px 0 0; }
+.sec-first .cinfo li { background: var(--white); }
+.sec-first .ci-ico { background: var(--brand); color: var(--brand-ink); }

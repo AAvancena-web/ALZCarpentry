@@ -295,6 +295,16 @@ def cta_band(p, title="Ready to start your project?", text="Tell us what you're 
 </div></section>"""
 
 
+def contact_rows():
+    rows = [
+        ("phone", "Call Ali", f'<a href="tel:{S["phone_tel"]}">{S["phone"]}</a>'),
+        ("mail", "Email", f'<a href="mailto:{S["email"]}">{S["email"]}</a>'),
+        ("pin", "Address", f'{S["street"]}, {S["suburb"]} {S["state"]} {S["postcode"]}'),
+        ("clock", "Hours", "Mon–Fri 7am–5pm · Sat 9am–5pm · Sun by appointment"),
+    ]
+    return '<ul class="cinfo">' + "".join(f'<li><span class="ci-ico">{ICON[i]}</span><span class="ci-txt"><small>{l}</small><span>{v}</span></span></li>' for i, l, v in rows) + "</ul>"
+
+
 def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote"):
     pts = ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"]
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
@@ -304,12 +314,7 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default="", for
     <h2>{E(title)}</h2>
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
-    <a class="big-phone" href="tel:{S['phone_tel']}"><small>Prefer to talk? Call Ali</small>{S['phone']}</a>
-    <dl class="final-info">
-      <div>{ICON['mail']}<dd><a href="mailto:{S['email']}">{S['email']}</a></dd></div>
-      <div>{ICON['pin']}<dd>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</dd></div>
-      <div>{ICON['clock']}<dd>Mon–Fri 7am–5pm · Sat 9am–5pm · Sun by appointment</dd></div>
-    </dl>
+    {contact_rows()}
   </div>
   <div class="reveal">{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
 </div></section>"""
@@ -687,13 +692,11 @@ def page_contact():
     body = page_hero(p, "Contact", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", False) + f"""
 <section class="sec sec-first"><div class="wrap final-grid">
   <div class="reveal">
-    <dl class="contact-list">
-      <div><dt class="mono">Phone</dt><dd><a class="big-phone" href="tel:{S['phone_tel']}">{S['phone']}</a></dd></div>
-      <div><dt class="mono">Email</dt><dd><a href="mailto:{S['email']}">{S['email']}</a></dd></div>
-      <div><dt class="mono">Address</dt><dd>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</dd></div>
-      <div><dt class="mono">Hours</dt><dd>{hours}</dd></div>
-      <div><dt class="mono">ABN</dt><dd>{S['abn']} · Licensed &amp; fully insured</dd></div>
-    </dl>
+    <span class="idx mono">Get in touch</span>
+    <h2>Talk to Ali</h2>
+    <p class="lead">Free on-site quotes across Melbourne's north and north-east.</p>
+    {contact_rows()}
+    <p class="muted" style="margin-top:20px">ABN {S['abn']} · Licensed &amp; fully insured</p>
   </div>
   <div class="reveal">{quote_form(p, title="Request a free quote", tag="h2")}</div>
 </div></section>
