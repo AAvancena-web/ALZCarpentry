@@ -819,7 +819,7 @@ def page_areas():
 def page_contact():
     p = Page("contact/index.html", 1)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
-    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", btns=contact_rows())
+    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", btns=contact_rows(), reviews=False)
     write(p.path, head(p, "Contact ALZ Carpentry | Free Quotes | Greensborough VIC",
                        "Call Ali on 0403 302 608 or request a free quote online. ALZ Carpentry, 14 St Helena Rd, Greensborough VIC 3088.",
                        "contact/") + header(p, "contact") + body + footer(p, None))
