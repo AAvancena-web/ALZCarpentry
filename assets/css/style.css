@@ -1310,3 +1310,7 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .map-card-wrap { position: absolute; left: 0; right: 0; bottom: 28px; pointer-events: none; }
 .map-card-wrap .ft-map-label { position: static; display: inline-flex; pointer-events: auto; }
 @media (max-width: 620px) { .site-map iframe { height: 340px; } .map-card-wrap { bottom: 16px; } }
+/* Free quote: white column, grey form card */
+.final-form { background: var(--white); border-left: 1px solid var(--line); }
+.final-form .quote-card { background: #f1f1ef; border: 1px solid rgba(18,20,19,.06); box-shadow: 0 30px 60px -40px rgba(18,20,19,.4); }
+.final .final-form .field input, .final .final-form .field select, .final .final-form .field textarea { background: var(--white); border-color: rgba(18,20,19,.08); }
