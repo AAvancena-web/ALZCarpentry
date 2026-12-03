@@ -1769,3 +1769,6 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .aud-sec .aud-panel:first-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .aud-sec .aud-panel:last-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 @media (max-width: 1000px) { .aud-sec .aud-panels { padding: 0 0 8px; } .aud-sec .aud-panel { border-radius: 0; } }
+.aud-sec { padding-top: clamp(56px, 5.5vw, 80px); padding-bottom: clamp(56px, 5.5vw, 80px); }
+.aud-sec .sec-head { margin-bottom: 40px; }
+.aud-sec .sec-cta { margin-top: 36px; }
