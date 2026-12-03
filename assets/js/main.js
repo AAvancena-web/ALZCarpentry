@@ -179,18 +179,59 @@
   // Header border on scroll + back to top
   var header = document.querySelector('.site-header');
   var top = document.createElement('button');
-  top.className = 'to-top'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.innerHTML = '↑';
+  top.className = 'to-top'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg class="tt-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="tt-prog" cx="26" cy="26" r="23"/></svg><span class="tt-arrow">↑</span>';
   top.onclick = function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
   document.body.appendChild(top);
-  var ticking = false;
+  var ticking = false, lastY = window.scrollY;
   function onScroll() {
     var y = window.scrollY;
     if (header) header.classList.toggle('scrolled', y > 20);
-    top.classList.toggle('show', y > 1000);
+    top.classList.toggle('show', y > 600);
+    var hh = document.documentElement.scrollHeight - window.innerHeight;
+    top.style.setProperty('--sp', hh > 0 ? Math.min(1, y / hh) : 0);
+    if (y > lastY + 2) top.classList.add('down'); else if (y < lastY - 2) top.classList.remove('down');
+    lastY = y;
     ticking = false;
   }
   window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
+
+  // Section progress nav: dots on the right, one per section, highlights as you scroll
+  if (window.matchMedia('(min-width: 1100px)').matches) {
+    var secs = Array.prototype.filter.call(document.querySelectorAll('main > section'), function (s) {
+      return s.querySelector('.idx') || s.classList.contains('hero') || s.classList.contains('page-hero');
+    });
+    if (secs.length > 3) {
+      var toc = document.createElement('nav');
+      toc.className = 'toc'; toc.setAttribute('aria-label', 'On this page');
+      var links = secs.map(function (s, i) {
+        if (!s.id) s.id = 'sec-' + i;
+        var lab = s.querySelector('.idx'); var h = s.querySelector('h1, h2');
+        var text = (s.classList.contains('hero') || s.classList.contains('page-hero')) ? 'Top' : (lab ? lab.textContent.trim() : (h ? h.textContent.trim() : 'Section'));
+        var a = document.createElement('a');
+        text = text.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace('Faqs', 'FAQs').replace('Alz', 'ALZ');
+        a.href = '#' + s.id; a.innerHTML = '<span class="toc-label">' + text + '</span><i></i>';
+        a.addEventListener('click', function (e) { e.preventDefault(); s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+        toc.appendChild(a); return a;
+      });
+      document.body.appendChild(toc);
+      var activeIdx = -1;
+      function updateToc() {
+        var mid = window.innerHeight * 0.45, idx = 0;
+        secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) idx = i; });
+        if (idx !== activeIdx) {
+          activeIdx = idx;
+          links.forEach(function (a, i) { a.classList.toggle('active', i === idx); a.classList.toggle('past', i < idx); });
+        }
+        var sec = secs[idx], dark = sec && (sec.classList.contains('hero') || sec.classList.contains('how') || sec.classList.contains('final') || sec.classList.contains('page-hero') || sec.classList.contains('sec-showcase') || sec.classList.contains('cta-band'));
+        toc.classList.toggle('on-dark', !!dark);
+        toc.classList.toggle('show', window.scrollY > 300);
+      }
+      window.addEventListener('scroll', function () { requestAnimationFrame(updateToc); }, { passive: true });
+      updateToc();
+    }
+  }
 
   var yEl = document.getElementById('year'); if (yEl) yEl.textContent = new Date().getFullYear();
 })();
