@@ -1201,3 +1201,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .home-work, .sec-white.home-work { background: #f1f1ef; }
 .home-work .filters button { background: var(--white); }
 .home-work .filters button.active, .home-work .filters button:hover { background: var(--brand-ink); color: #fff; }
+.home-why { background: var(--white); }

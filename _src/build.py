@@ -466,7 +466,7 @@ def page_home():
   {sec_cta(p.u("projects/"), "View all projects", cls="btn-brand")}
 </div></section>
 
-<section class="sec"><div class="wrap why-grid">
+<section class="sec home-why"><div class="wrap why-grid">
   <div class="why-intro reveal">
     <span class="idx mono">Why ALZ</span>
     <h2>Why choose ALZ Carpentry?</h2>
