@@ -146,11 +146,27 @@ def header(p, active=""):
 """
 
 
+def insta_section(p):
+    # Placeholder feed: recent project photos linking to Instagram. On the live site, replace .ig-grid with the Instagram feed plugin embed.
+    shots = [33, 36, 31, 24, 37, 17, 39, 29]
+    tiles = "".join(f'<a class="ig-tile" href="{S['instagram']}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="{p.u(f"assets/img/gallery/project-{n:02d}.jpg")}" alt="" loading="lazy"><span>{ICON['ig']}</span></a>' for n in shots)
+    return f"""<section class="ig-sec" aria-label="Instagram">
+  <div class="wrap ig-head">
+    <div><span class="idx mono">Instagram</span><h2>Follow our latest projects</h2>
+      <p class="lead">Behind-the-scenes builds, before-and-afters and finished jobs from around Melbourne's north and north-east.</p></div>
+    <a class="btn btn-primary" href="{S['instagram']}" target="_blank" rel="noopener">{ICON['ig']} Follow @alz_carpentry</a>
+  </div>
+  <!-- Instagram feed plugin: replace the grid below with the plugin embed on the live site -->
+  <div class="ig-grid">{tiles}</div>
+</section>"""
+
+
 def footer(p, quote="Get your free, fixed quote"):
     chev = '<svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
     return f"""</main>
+{insta_section(p) if quote else ""}
 <footer class="site-footer">
 {final_quote(p, "", quote, form_id="quote-footer", tag="div") if quote else ""}
 <div class="map-full site-map">
