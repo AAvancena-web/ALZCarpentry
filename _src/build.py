@@ -461,7 +461,8 @@ def page_home():
 <section class="sec"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
-    <a class="btn btn-primary" href="{p.u('faqs/')}">View all 24 FAQs {ICON['arrow']}</a></div>
+    <a class="btn btn-primary" href="{p.u('faqs/')}">View all 24 FAQs {ICON['arrow']}</a>
+    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure></div>
   <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
 </div></section>
 
@@ -537,7 +538,8 @@ def page_service(s):
 <section class="sec"><div class="wrap faq-grid">
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
-    <a class="btn btn-primary" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
+    <a class="btn btn-primary" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a>
+    <figure class="faq-photo"><img src="{p.u('assets/img/home/section.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure></div>
   <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
 </div></section>
 <section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
