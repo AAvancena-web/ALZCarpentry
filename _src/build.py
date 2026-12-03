@@ -149,8 +149,9 @@ def header(p, active=""):
 
 
 def footer(p):
-    svc = "".join(f'<li><a href="{svc_url(p, s)}">{E(nm(s))}</a></li>' for s in PAGES)
-    hours = "".join(f"<li>{d}: {h}</li>" for d, h in S["hours"])
+    chev = '<svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
+    hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
     return f"""</main>
 <section class="map-full site-map">
   <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -162,24 +163,27 @@ def footer(p):
     <div class="ft-brand">
       <img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="150" height="56" loading="lazy">
       <p class="ft-tag">Building better homes.</p>
-      <p>{E(POSITIONING)}.</p>
+      <p class="ft-desc">{E(POSITIONING)}.</p>
+      <ul class="ft-badges"><li>{ICON['shield']} Licensed &amp; fully insured</li><li>{ICON['award']} Workmanship warranty</li></ul>
       <div class="socials">
         <a href="{S['facebook']}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a>
         <a href="{S['instagram']}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a>
+        <a href="{S['google']}" target="_blank" rel="noopener" aria-label="Google reviews">{ICON['g']}</a>
       </div>
     </div>
-    <div><h4>Services</h4><ul>{svc}<li><a href="{p.u('services/')}">All services</a></li></ul></div>
-    <div><h4>Company</h4><ul>
-      <li><a href="{p.u('about-us/')}">About Us</a></li><li><a href="{p.u('projects/')}">Our Projects</a></li>
-      <li><a href="{p.u('reviews/')}">Reviews</a></li><li><a href="{p.u('faqs/')}">FAQs</a></li><li><a href="{p.u('blog/')}">Blog</a></li>
-      <li><a href="{p.u('service-areas/')}">Service areas</a></li><li><a href="{p.u('contact/')}">Contact / Request a Quote</a></li></ul></div>
-    <div><h4>Contact</h4><ul>
-      <li><a class="ft-phone" href="tel:{S['phone_tel']}">{S['phone']}</a></li>
-      <li><a href="mailto:{S['email']}">{S['email']}</a></li>
-      <li>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</li>
-      {hours}</ul></div>
+    <div><h4>Services</h4><ul class="ft-links">{svc}<li><a href="{p.u('services/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>All services</a></li></ul></div>
+    <div><h4>Company</h4><ul class="ft-links">
+      <li><a href="{p.u('about-us/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>About Us</a></li><li><a href="{p.u('projects/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Our Projects</a></li>
+      <li><a href="{p.u('reviews/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Reviews</a></li><li><a href="{p.u('faqs/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>FAQs</a></li><li><a href="{p.u('blog/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Blog</a></li>
+      <li><a href="{p.u('service-areas/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Service Areas</a></li><li><a href="{p.u('contact/')}"><svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Contact Us</a></li></ul></div>
+    <div><h4>Contact</h4><ul class="ft-contact">
+      <li><a href="tel:{S['phone_tel']}"><span class="fc-ico">{ICON['phone']}</span><span>{S['phone']}</span></a></li>
+      <li><a href="mailto:{S['email']}"><span class="fc-ico">{ICON['mail']}</span><span>{S['email']}</span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener"><span class="fc-ico">{ICON['pin']}</span><span>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span></a></li>
+      <li><div><span class="fc-ico">{ICON['clock']}</span><span>{hours}</span></div></li>
+    </ul></div>
   </div>
-  <div class="wrap ft-bottom mono">
+  <div class="wrap ft-bottom">
     <span>© <span id="year">2026</span> ALZ Carpentry · ABN {S['abn']}</span>
     <span>Licensed · Fully insured · Workmanship warranty</span>
   </div>

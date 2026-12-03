@@ -1390,3 +1390,34 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   max-width: none; opacity: 0; transform: translateX(8px); pointer-events: none;
   font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; background: var(--brand-ink); color: #fff;
 }
+
+/* =====================================================================
+   Footer v2: white text, icons, hovers, one consistent text size
+   ===================================================================== */
+.site-footer { color: #fff; font-size: .95rem; }
+.site-footer h4 { color: var(--brand); font-size: .78rem; letter-spacing: .12em; margin-bottom: 20px; }
+.ft-brand img { height: 56px; }
+.ft-tag { color: #fff; font-size: 1.5rem; }
+.ft-desc { color: #fff; opacity: .85; font-size: .95rem; line-height: 1.6; max-width: 26em; }
+.ft-badges { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.ft-badges li { display: flex; align-items: center; gap: 10px; color: #fff; font-size: .95rem; margin: 0; }
+.ft-badges svg { width: 18px; height: 18px; color: var(--brand); flex: none; }
+.site-footer .socials a { color: #fff; border-color: rgba(255,255,255,.25); transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease); }
+.site-footer .socials a:hover { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); transform: translateY(-3px); }
+.site-footer .socials a:last-child:hover { background: #fff; }
+.ft-links li { margin: 0; }
+.ft-links a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; color: #fff; font-size: .95rem; text-decoration: none; transition: color .2s, transform .3s var(--ease); }
+.ft-chev { width: 14px; height: 14px; color: var(--brand); flex: none; transition: transform .3s var(--ease); }
+.ft-links a:hover { color: var(--brand); transform: translateX(4px); }
+.ft-links a:hover .ft-chev { transform: translateX(2px); }
+.ft-contact { display: grid; gap: 10px; }
+.ft-contact li { margin: 0; }
+.ft-contact a, .ft-contact li > div { display: flex; align-items: flex-start; gap: 12px; color: #fff; font-size: .95rem; line-height: 1.55; text-decoration: none; transition: color .2s; }
+.fc-ico { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); display: grid; place-content: center; flex: none; transition: background .25s, border-color .25s, transform .3s var(--ease); }
+.fc-ico svg { width: 15px; height: 15px; color: var(--brand); transition: color .25s; }
+.ft-contact a > span:last-child, .ft-contact li > div > span:last-child { padding-top: 6px; }
+.ft-contact a:hover { color: var(--brand); }
+.ft-contact a:hover .fc-ico { background: var(--brand); border-color: var(--brand); transform: scale(1.06); }
+.ft-contact a:hover .fc-ico svg { color: var(--brand-ink); }
+.ft-bottom { color: #fff; opacity: .8; font-family: var(--sans); font-size: .85rem; letter-spacing: 0; text-transform: none; border-top-color: rgba(255,255,255,.15); }
+.ft-phone { font-size: .95rem; }
