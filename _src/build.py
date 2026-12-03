@@ -744,8 +744,8 @@ def page_about():
   </div>
 </div></section>
 {how_section(p)}
-<section class="sec values-sec"><div class="wrap split ab-split">
-  {framed_photo(p.u('assets/img/home/hero.jpg'), "Timber framing by ALZ Carpentry", "100%", "Licensed &amp;<br>fully insured")}
+<section class="sec values-sec"><div class="wrap split ab-split ab-split-rev">
+  {framed_photo(p.u('assets/img/home/hero.jpg'), "Timber framing by ALZ Carpentry", "100%", "Licensed &amp;<br>fully insured", cls="ab-photo-right")}
   <div class="reveal">
     <span class="idx mono">Values</span><h2>What we stand for</h2>
     <p class="lead">Four simple rules we hold ourselves to on every job.</p>
