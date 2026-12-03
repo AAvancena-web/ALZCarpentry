@@ -497,7 +497,7 @@ def side_services(p, cur=None):
 <a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>"""
 
 
-def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a free quote", btns=None):
+def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a free quote", btns=None, rating=True):
     if btns is None:
         btns = f"""<div class="btn-row">
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
@@ -513,7 +513,7 @@ def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a 
       <p class="hero-sub">{lead}</p>
       {extra}
       {btns}
-      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['review_count']} Google reviews</b></span></a>
+      {f'<a class="hero-rating" href="{S["google"]}" target="_blank" rel="noopener">{ICON["g"]}<span><span class="stars">★★★★★</span> <b>{S["review_count"]} Google reviews</b></span></a>' if rating else ''}
     </div>
     <div class="hero-form">{quote_form(p, title=form_title, default=default, tag="h2")}</div>
   </div>
@@ -663,10 +663,10 @@ def page_service(s):
 
 
 # ---------------------------------------------------------------- other pages
-def page_hero(p, crumb, title, lead, buttons=True, img="services/home-extensions.jpg", form=True, reviews=True, extra="", btns=None):
+def page_hero(p, crumb, title, lead, buttons=True, img="services/home-extensions.jpg", form=True, reviews=True, extra="", btns=None, rating=True):
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <span>{crumb}</span></nav>'
     if form:
-        return form_hero(p, crumbs, title, lead, img, extra=extra, btns=btns) + ("\n" + intro_strip(p) if reviews else "")
+        return form_hero(p, crumbs, title, lead, img, extra=extra, btns=btns, rating=rating) + ("\n" + intro_strip(p) if reviews else "")
     btn_html = f"""<div class="btn-row"><a class="btn btn-primary btn-lg" href="{p.u('contact/')}#quote">Get a free quote {ICON['arrow']}</a><a class="btn btn-outline btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>""" if buttons else ""
     return f"""<section class="page-hero"><div class="wrap">
 {crumbs}
@@ -680,13 +680,29 @@ def page_services():
     def cards(items, start=0):
         return "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}"><div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="" loading="lazy"></div>
 <div class="svc-body"><span class="mono">{start + i + 1:02d}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(items))
+    jump = "".join(f'<a href="#{x["slug"]}">{E(nm(x))}</a>' for x in PAGES)
+    rows = ""
+    for i, x in enumerate(PAGES):
+        ticks = "".join(f"<li>{ICON['check']} {E(t)}</li>" for t in x["points"])
+        subs = ""
+        if x.get("children"):
+            subs = '<div class="svx-subs">' + "".join(f'<a href="{svc_url(p, x)}#{c}">{E(SVC[c]["name"])}</a>' for c in x["children"]) + "</div>"
+        rows += f"""<section class="svx{' svx-alt' if i % 2 else ''}" id="{x['slug']}"><div class="wrap svx-grid{' rev' if i % 2 else ''}">
+  <a class="svx-img reveal" href="{svc_url(p, x)}"><img src="{p.u('assets/img/' + x['img'])}" alt="{E(nm(x))} by ALZ Carpentry" loading="lazy"><span class="svx-num mono">{i + 1:02d}</span></a>
+  <div class="svx-body reveal">
+    <span class="idx mono">{i + 1:02d} / {len(PAGES):02d}</span>
+    <h2>{E(nm(x))}</h2>
+    <p class="svx-tag">{E(x['tagline'])}</p>
+    <p class="lead">{E(x['intro'])}</p>
+    <ul class="ticks">{ticks}</ul>{subs}
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="{svc_url(p, x)}">Explore {E(nm(x)).lower()} {ICON['arrow']}</a><a class="ab-call" href="#quote">Get a free quote →</a></div>
+  </div>
+</div></section>"""
     body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="services/house-renovations.jpg") + f"""
-<section class="sec sec-white home-services"><div class="wrap">
-  {sec_head("", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.")}
-  <div class="svc-grid12">{home_service_cards(p)}</div>
-</div></section>
-{why_section(p, cls="sec ab-why2")}
+<nav class="svc-jump" aria-label="Jump to a service"><div class="wrap">{jump}</div></nav>
+{rows}
 {how_section(p)}
+{why_section(p, photo_right=len(PAGES) % 2 == 1)}
 """
     write(p.path, head(p, "Our Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
                        "Home extensions, house renovations, decks and pergolas, bathrooms, carpentry and framing, timber flooring, exterior carpentry and interior improvements across Melbourne's north and north-east.",
@@ -817,7 +833,7 @@ def page_areas():
 def page_contact():
     p = Page("contact/index.html", 1)
     hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
-    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", btns=contact_rows(), reviews=False)
+    body = page_hero(p, "Contact / Request a Quote", "Let's talk about your project", "Call Ali, send an email or fill in the form. We'll be in touch within one business day.", btns=contact_rows(), reviews=False, rating=False)
     write(p.path, head(p, "Contact ALZ Carpentry | Free Quotes | Greensborough VIC",
                        "Call Ali on 0403 302 608 or request a free quote online. ALZ Carpentry, 14 St Helena Rd, Greensborough VIC 3088.",
                        "contact/") + header(p, "contact") + body + footer(p, None))
