@@ -331,6 +331,11 @@ def headings_title_case(html_doc):
     return re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", fix, html_doc, flags=re.S)
 
 
+def sec_cta(href, label, ext=False, cls="btn-primary"):
+    tgt = ' target="_blank" rel="noopener"' if ext else ""
+    return f'<div class="sec-cta reveal"><a class="btn {cls}" href="{href}"{tgt}>{label} {ICON["arrow"]}</a></div>'
+
+
 def write(path, content):
     if path.endswith(".html"):
         content = headings_title_case(content)
@@ -350,7 +355,7 @@ def page_home():
     home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
-    work = gallery_items(p, [17, 29, 3, 24, 22], label=True)
+    work = gallery_items(p, [17, 29, 3, 24, 22, 6, 11, 15], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
     body = f"""
@@ -382,11 +387,13 @@ def page_home():
 <section class="sec"><div class="wrap">
   {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
   <div class="svc-grid12">{home_cards}</div>
+  {sec_cta(p.u("services/"), "View all services")}
 </div></section>
 
-<section class="sec sec-beige"><div class="wrap">
-  {sec_head("02", "Projects", "Real projects, real homes", "Completed jobs and before-and-afters from homes across Melbourne's north and north-east.", extra=f'<a class="link-arrow" href="{p.u("gallery/")}">View all projects {ICON["arrow"]}</a>')}
-  <div class="mosaic">{work}</div>
+<section class="sec sec-showcase"><div class="wrap">
+  {sec_head("02", "Our work", "Real projects, real homes", "Completed jobs and before-and-afters from homes across Melbourne's north and north-east.")}
+  <div class="showcase">{work}</div>
+  {sec_cta(p.u("gallery/"), "View all projects", cls="btn-brand")}
 </div></section>
 
 <section class="sec"><div class="wrap why-grid">
@@ -405,23 +412,21 @@ def page_home():
   <ol class="steps-row">{process_steps()}</ol>
 </div></section>
 
-<section class="sec sec-beige"><div class="wrap areas-grid">
-  <div class="reveal">
-    <span class="idx mono">Service areas</span>
-    <h2>Local to Melbourne's north &amp; north-east</h2>
-    <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
-    <div class="area-chips">{areas}</div>
-    <p class="muted">Also servicing {sec_areas} and surrounds.</p>
-    <a class="link-arrow" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
-  </div>
-  <div class="map reveal"><iframe title="ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+<section class="sec sec-beige"><div class="wrap">
+  {sec_head("", "Service areas", "Local to Melbourne's north &amp; north-east", f"Based in {S['suburb']}, so quotes are quick and we're on site on time.")}
+  <div class="areas-stack reveal">
+    <div class="area-chips center">{areas}</div>
+    <p class="muted center">Also servicing {sec_areas} and surrounds.</p>
+    <div class="map"><iframe title="ALZ Carpentry service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
      src="https://www.google.com/maps?q=Greensborough+VIC+3088&z=11&output=embed"></iframe></div>
+  </div>
+  {sec_cta(p.u("service-areas/"), "All service areas")}
 </div></section>
 
-<section class="sec"><div class="wrap faq-grid">
-  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
-    <p class="lead">Straight answers to what homeowners ask us most.</p><a class="link-arrow" href="{p.u('faqs/')}">All 24 FAQs {ICON['arrow']}</a></div>
-  <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
+<section class="sec"><div class="wrap">
+  {sec_head("", "FAQs", "Common questions", "Straight answers to what homeowners ask us most.")}
+  <div class="faq-list faq-center reveal">{faq_details(HOME_FAQS[:6])}</div>
+  {sec_cta(p.u("faqs/"), "View all 24 FAQs")}
 </div></section>
 
 <section class="final final-cta" id="get-quote"><div class="wrap final-grid">
@@ -467,9 +472,10 @@ def page_service(s):
     others = "".join(f'<a href="{svc_url(p, x)}">{E(nm(x))}</a>' for x in SERVICES if x is not s)
     gal = ""
     if s["gallery"]:
-        gal = f"""<section class="sec sec-beige"><div class="wrap">
-  {sec_head("—", "Recent work", E(nm(s)) + " projects", "", extra=f'<a class="link-arrow" href="{p.u("gallery/")}">All projects {ICON["arrow"]}</a>')}
-  <div class="gallery g3">{gallery_items(p, s['gallery'][:6], label=False)}</div></div></section>"""
+        gal = f"""<section class="sec sec-showcase"><div class="wrap">
+  {sec_head("", "Recent work", E(nm(s)) + " projects", "")}
+  <div class="showcase sc3">{gallery_items(p, s['gallery'][:6], label=False)}</div>
+  {sec_cta(p.u("gallery/"), "View all projects", cls="btn-brand")}</div></section>"""
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u("")}">Home</a> / <a href="{p.u("services/")}">Services</a> / <span>{E(nm(s))}</span></nav>'
     service_ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": s["name"],
                   "provider": {"@type": "HomeAndConstructionBusiness", "name": S["name"], "telephone": S["phone_tel"]},
@@ -504,9 +510,10 @@ def page_service(s):
   <div class="why-list">{why_items()}</div>
 </div></section>
 {reviews_section(p, "", REVIEWS[:4])}
-<section class="sec"><div class="wrap faq-grid">
-  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2><a class="link-arrow" href="{p.u('faqs/')}">All FAQs {ICON['arrow']}</a></div>
-  <div class="faq-list reveal">{faq_details(s['faqs'])}</div>
+<section class="sec"><div class="wrap">
+  {sec_head("", "FAQs", "Common questions", "")}
+  <div class="faq-list faq-center reveal">{faq_details(s['faqs'])}</div>
+  {sec_cta(p.u("faqs/"), "View all FAQs")}
 </div></section>
 <section class="sec sec-beige sec-tight"><div class="wrap"><div class="svc-more reveal"><span class="mono">Other services</span>{others}</div></div></section>
 {cta_band(p, s['cta'])}

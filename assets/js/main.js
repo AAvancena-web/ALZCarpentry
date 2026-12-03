@@ -68,7 +68,7 @@
   });
 
   // Lightbox for gallery + project mosaic
-  var links = Array.prototype.slice.call(document.querySelectorAll('.gallery a, .mosaic a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.gallery a, .mosaic a, .showcase a'));
   if (links.length) {
     var lb = document.createElement('div');
     lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
@@ -91,7 +91,7 @@
   }
 
   // Quiet reveal on scroll, lightly staggered within a group
-  document.querySelectorAll('.svc-grid, .svc-grid-sm, .svc-grid12, .why-list, .gr-grid, .steps-row, .aud-grid').forEach(function (g) {
+  document.querySelectorAll('.svc-grid, .svc-grid-sm, .svc-grid12, .showcase, .why-list, .gr-grid, .steps-row, .aud-grid').forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (c, i) { c.style.transitionDelay = Math.min(i * 90, 450) + 'ms'; });
   });
   var targets = document.querySelectorAll('.reveal');
