@@ -212,48 +212,5 @@
   window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
 
-  // Section progress nav: dots on the right, one per section, highlights as you scroll
-  if (window.matchMedia('(min-width: 1100px)').matches) {
-    var secs = Array.prototype.filter.call(document.querySelectorAll('main > section'), function (s) {
-      return s.querySelector('.idx') || s.classList.contains('hero') || s.classList.contains('page-hero');
-    });
-    if (secs.length > 3) {
-      var toc = document.createElement('nav');
-      toc.className = 'toc'; toc.setAttribute('aria-label', 'On this page');
-      var links = secs.map(function (s, i) {
-        if (!s.id) s.id = 'sec-' + i;
-        var lab = s.querySelector('.idx'); var h = s.querySelector('h1, h2');
-        var text = (s.classList.contains('hero') || s.classList.contains('page-hero')) ? 'Top' : (lab ? lab.textContent.trim() : (h ? h.textContent.trim() : 'Section'));
-        var a = document.createElement('a');
-        text = text.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace('Faqs', 'FAQs').replace('Alz', 'ALZ');
-        a.href = '#' + s.id; a.innerHTML = '<span class="toc-label">' + text + '</span><i></i>';
-        a.addEventListener('click', function (e) { e.preventDefault(); s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-        toc.appendChild(a); return a;
-      });
-      document.body.appendChild(toc);
-      var activeIdx = -1;
-      function updateToc() {
-        var mid = window.innerHeight * 0.45, idx = 0;
-        secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) idx = i; });
-        if (idx !== activeIdx) {
-          activeIdx = idx;
-          links.forEach(function (a, i) { a.classList.toggle('active', i === idx); a.classList.toggle('past', i < idx); });
-        }
-        var sec = secs[idx], dark = sec && (sec.classList.contains('hero') || sec.classList.contains('how') || sec.classList.contains('final') || sec.classList.contains('page-hero') || sec.classList.contains('sec-showcase') || sec.classList.contains('cta-band'));
-        toc.classList.toggle('on-dark', !!dark);
-        toc.classList.toggle('show', window.scrollY > 300);
-      }
-      var idleT = null;
-      window.addEventListener('scroll', function () {
-        requestAnimationFrame(updateToc);
-        toc.classList.add('expanded');
-        clearTimeout(idleT); idleT = setTimeout(function () { if (!toc.matches(':hover')) toc.classList.remove('expanded'); }, 1800);
-      }, { passive: true });
-      toc.addEventListener('mouseenter', function () { toc.classList.add('expanded'); });
-      toc.addEventListener('mouseleave', function () { clearTimeout(idleT); idleT = setTimeout(function () { toc.classList.remove('expanded'); }, 600); });
-      updateToc();
-    }
-  }
-
   var yEl = document.getElementById('year'); if (yEl) yEl.textContent = new Date().getFullYear();
 })();
