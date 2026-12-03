@@ -1242,3 +1242,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 1100px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .blog-grid { grid-template-columns: 1fr; } }
 @media (min-width: 961px) and (max-width: 1280px) { .nav > a, .nav .dd > button { padding: 10px 8px; font-size: .95rem; } }
+.gr .gr-text { font-weight: 400; font-size: 1rem; color: var(--ink-2); }
