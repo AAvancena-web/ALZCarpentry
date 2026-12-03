@@ -65,6 +65,11 @@
     filters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
     var cat = b.getAttribute('data-filter');
     document.querySelectorAll('.gallery a').forEach(function (a) { a.classList.toggle('hide', cat !== 'all' && a.getAttribute('data-cat') !== cat); });
+    // hide a group heading + grid when the filter leaves it empty
+    document.querySelectorAll('.g-group').forEach(function (h) {
+      var g = h.nextElementSibling, any = g && g.querySelector('a:not(.hide)');
+      h.classList.toggle('hide', !any); if (g) g.style.display = any ? '' : 'none';
+    });
   });
 
   // Lightbox for gallery + project mosaic

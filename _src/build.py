@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, AREAS_PRIMARY,
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
-                     AUDIENCES, CREDENTIALS, HOME_CARDS)
+                     AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL)
 from icons import ICON
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -355,7 +355,7 @@ def page_home():
     home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
-    work = gallery_items(p, [17, 29, 3, 24, 22, 6, 11, 15, 33], label=True)
+    work = gallery_items(p, [3, 24, 2, 17, 6, 11, 29, 15, 33], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
     body = f"""
@@ -551,7 +551,12 @@ def page_gallery():
     body = page_hero(p, "Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", False) + f"""
 <section class="sec sec-first"><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{btns}</div>
-  <div class="gallery">{gallery_items(p, sorted(GALLERY))}</div>
+  <h2 class="g-group">Before &amp; after: side by side</h2>
+  <div class="gallery">{gallery_items(p, BA_HORIZONTAL)}</div>
+  <h2 class="g-group">Before &amp; after: top and bottom</h2>
+  <div class="gallery">{gallery_items(p, BA_VERTICAL)}</div>
+  <h2 class="g-group">Completed projects</h2>
+  <div class="gallery">{gallery_items(p, [n for n in sorted(GALLERY) if n not in BA_HORIZONTAL + BA_VERTICAL])}</div>
   <p class="muted" style="margin-top:28px">Follow new projects on <a href="{S['instagram']}" target="_blank" rel="noopener">Instagram @alz_carpentry</a>.</p>
 </div></section>
 {cta_band(p, "Like what you see?")}"""

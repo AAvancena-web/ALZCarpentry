@@ -573,3 +573,7 @@ HOME_CARDS = [
     ("Quality Verandahs", "Outdoor elegance", "verandahs", "services/verandahs.jpg"),
     ("Quality Pergolas", "Enhancing your outdoor experience", "decks-pergolas", "services/pergolas.jpg"),
 ]
+
+# Before/after photos grouped by layout (used to order the photo grids)
+BA_HORIZONTAL = [1, 2, 3, 5, 14, 24]    # before and after side by side
+BA_VERTICAL = [6, 10, 11, 16, 17, 22]   # before and after stacked top/bottom
