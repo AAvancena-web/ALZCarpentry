@@ -661,3 +661,15 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 1100px) { .svc-grid12 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .svc-grid12 { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; } }
 @media (max-width: 480px) { .svc-grid12 { grid-template-columns: 1fr; } }
+
+/* Section titles + intro paragraphs: centred, single line on desktop */
+.sec-head, .sec-head.center { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; }
+.sec-head > div { display: flex; flex-direction: column; align-items: center; }
+.sec-head h2, .sec-head.center h2 { max-width: none; margin-inline: auto; }
+.sec-head .lead { max-width: none; margin-inline: auto; }
+@media (min-width: 1100px) {
+  .sec-head h2, .sec-head .lead { white-space: nowrap; }
+}
+@media (max-width: 1099px) {
+  .sec-head h2, .sec-head .lead { text-wrap: balance; }
+}
