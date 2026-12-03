@@ -164,6 +164,40 @@
     });
   }
 
+  // Banner slideshow: images, headline word and service tabs move together
+  var hero = document.querySelector('.hero');
+  var slides = hero ? hero.querySelectorAll('.hero-slides img') : [];
+  if (slides.length > 1) {
+    var words = hero.querySelectorAll('.rotator span'), tabs = hero.querySelectorAll('.htab');
+    var cur = 0, DUR = 6000, timer = null, motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.style.setProperty('--slide', DUR + 'ms');
+    function go(n) {
+      if (n === cur) return;
+      var prev = cur; cur = (n + slides.length) % slides.length;
+      slides[prev].classList.remove('active'); slides[cur].classList.add('active');
+      if (slides[cur].loading === 'lazy') slides[cur].loading = 'eager';
+      words[prev].classList.remove('active'); words[prev].classList.add('out');
+      setTimeout(function () { words[prev].classList.remove('out'); }, 800);
+      words[cur].classList.add('active');
+      tabs.forEach(function (t, i) {
+        t.classList.toggle('active', i === cur);
+        var bar = t.querySelector('.bar span'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+    }
+    function start() { stop(); if (motionOk) timer = setInterval(function () { go(cur + 1); }, DUR); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    // warm the other slides after first paint
+    window.addEventListener('load', function () { slides.forEach(function (s) { s.loading = 'eager'; }); });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('mouseenter', function () { go(i); stop(); hero.classList.add('paused'); });
+      t.addEventListener('focus', function () { go(i); stop(); });
+    });
+    var tabWrap = hero.querySelector('.hero-tabs');
+    if (tabWrap) tabWrap.addEventListener('mouseleave', function () { hero.classList.remove('paused'); start(); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  }
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

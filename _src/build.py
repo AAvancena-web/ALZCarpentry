@@ -29,6 +29,8 @@ ICON = {
     "hammer": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6M20.9 11.7l-1.3-1.3a2 2 0 0 1 0-2.8l.6-.6-3.4-3.4a5 5 0 0 0-7.1 0l4 4-1.4 1.4 2.8 2.8 1.4-1.4 1.3 1.3"/></svg>',
     "file": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>',
     "chev": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    "star": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
     "fb": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H7v4h3v11h4V12h3l.5-4z"/></svg>',
     "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
@@ -54,7 +56,7 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/home/hero.
     ld = {
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
         "name": S["name"], "url": S["domain"] + "/", "telephone": S["phone_tel"], "email": S["email"],
-        "image": S["domain"] + "/assets/img/logo.jpg", "priceRange": "$$",
+        "image": S["domain"] + "/assets/img/logo.png", "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["suburb"],
                     "addressRegion": S["state"], "postalCode": S["postcode"], "addressCountry": "AU"},
         "areaServed": AREAS_PRIMARY + AREAS_SECONDARY,
@@ -91,7 +93,8 @@ def head(p, title, desc, canonical, extra_ld=None, og_img="assets/img/home/hero.
 """
 
 
-def header(p, active=""):
+def header(p, active="", overlay=True):
+    overlay = " overlay" if overlay else ""
     main = [s for s in SERVICES if s.get("main")]
     other = [s for s in SERVICES if not s.get("main")]
     mlinks = "".join(f'<a href="{p.u("services/" + s["slug"] + "/")}">{E(s.get("nav", s["name"]))}</a>' for s in main)
@@ -102,11 +105,12 @@ def header(p, active=""):
         return f'<a href="{p.u(href)}"{cur}>{label}</a>'
 
     return f"""<div class="topbar"><div class="wrap">
-  <div><span>Licensed &amp; fully insured</span><span class="hide-sm">Workmanship warranty</span><span class="hide-sm">{S['years']} years' experience</span></div>
-  <div><span class="hide-sm"><a href="mailto:{S['email']}">{S['email']}</a></span><span><a href="tel:{S['phone_tel']}">Call Ali {S['phone']}</a></span></div>
+  <div class="tb-left"><span>{ICON['pin']} Based in {S['suburb']}, VIC</span><span class="hide-sm">{ICON['clock']} Mon–Fri 7am–5pm · Sat 9am–5pm</span><span class="hide-sm">{ICON['shield']} Licensed &amp; fully insured</span></div>
+  <div class="tb-right"><span class="hide-sm"><a href="mailto:{S['email']}">{ICON['mail']} {S['email']}</a></span>
+    <span class="tb-social"><a href="{S['facebook']}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a><a href="{S['instagram']}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a></span></div>
 </div></div>
-<header class="site-header"><div class="progress" aria-hidden="true"></div><div class="wrap">
-  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.jpg')}" alt="ALZ Carpentry" width="220" height="80"></a>
+<header class="site-header{overlay}"><div class="progress" aria-hidden="true"></div><div class="wrap">
+  <a class="brand" href="{p.u('')}" aria-label="ALZ Carpentry home"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="220" height="80"></a>
   <nav class="nav" aria-label="Main">
     {nav('', 'Home', 'home')}
     <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Services {ICON['chev']}</button>
@@ -123,8 +127,8 @@ def header(p, active=""):
     {nav('contact/', 'Contact', 'contact')}
   </nav>
   <div class="header-cta">
-    <a class="phone" href="tel:{S['phone_tel']}"><small>Call Ali</small>{S['phone']}</a>
-    <a class="btn btn-yellow" href="{p.u('contact/')}#quote">Free Quote</a>
+    <a class="phone" href="tel:{S['phone_tel']}"><span class="ph-ico">{ICON['phone']}</span><span><small>Call Ali today</small>{S['phone']}</span></a>
+    <a class="btn btn-yellow btn-sm" href="{p.u('contact/')}#quote">Free Quote {ICON['arrow']}</a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">{ICON['menu']}</button>
   </div>
 </div></header>
@@ -139,7 +143,7 @@ def footer(p):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="{p.u('')}"><img src="{p.u('assets/img/logo.jpg')}" alt="ALZ Carpentry" width="220" height="80" loading="lazy"></a>
+      <a class="logo" href="{p.u('')}"><img src="{p.u('assets/img/logo.png')}" alt="ALZ Carpentry" width="220" height="80" loading="lazy"></a>
       <p>Carpentry, extensions and renovations by Ali and the ALZ team. Based in Greensborough, building across Melbourne's north and north-east for {S['years']} years.</p>
       <p><b style="color:#fff">Licensed &amp; fully insured · Workmanship warranty</b></p>
       <div class="socials">
@@ -178,7 +182,7 @@ def quote_form(p, title="Get a Free Quote", default="", heading_tag="h2", form_i
     opts = "".join(f'<option value="{E(s["name"])}">{E(s["name"])}</option>' for s in SERVICES)
     return f"""<div class="quote-card" id="{form_id}">
   <{heading_tag}>{title}</{heading_tag}>
-  <p class="sub">Tell us about your project. Ali will get back to you within one business day.</p>
+  <div class="qc-who"><span class="qc-av">A</span><span><b>Ali, ALZ Carpentry</b><small><i class="dot"></i> Replies within 1 business day</small></span></div>
   <form action="{S['form_action']}" method="POST">
     <input type="hidden" name="_subject" value="New quote request: alzcarpentrymelb.com.au">
     <input type="hidden" name="_template" value="table">
@@ -315,35 +319,44 @@ def page_home():
     areas = "".join(f'<a class="primary{" home" if a == "Greensborough" else ""}" href="{p.u("service-areas/")}">{a}</a>' for a in AREAS_PRIMARY)
     areas += "".join(f'<span>{a}</span>' for a in AREAS_SECONDARY)
     gal = gallery_items(p, [15, 29, 6, 24, 18, 3, 33, 38])
+    slides = "".join(f'<img class="{"active" if i == 0 else ""}" src="{p.u("assets/img/" + s["img"])}" alt="" {"fetchpriority=high" if i == 0 else "loading=lazy"}>' for i, s in enumerate(main))
+    rot = "".join(f'<span class="{"active" if i == 0 else ""}">{E(s.get("nav", s["name"]))}</span>' for i, s in enumerate(main))
+    tabs = "".join(f'<a class="htab{" active" if i == 0 else ""}" href="{p.u("services/" + s["slug"] + "/")}" data-i="{i}"><em>0{i + 1}</em><b>{E(s.get("nav", s["name"]))}</b><span class="bar"><span></span></span></a>' for i, s in enumerate(main))
     body = f"""
 <section class="hero">
-  <div class="hero-bg kb"><img src="{p.u('assets/img/home/hero.jpg')}" alt="" fetchpriority="high"></div>
-  <div class="wrap">
-    <div>
+  <div class="hero-slides" aria-hidden="true">{slides}</div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <div class="badge-row">
         <div class="exp-badge" role="img" aria-label="{S['years']} years' experience"><b data-count="{S['years']}">{S['years']}</b><span>Years'<br>experience</span></div>
-        <a class="rating-chip" href="{S['google']}" target="_blank" rel="noopener"><span class="stars">★★★★★</span><b>{S['rating_label']} on Google</b><span>{S['review_count']} reviews from local clients</span></a>
+        <a class="rating-chip glass" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>{S['rating_label']} on Google</b><small>{S['review_count']} reviews from local clients</small></span></a>
       </div>
-      <div class="eyebrow">Greensborough · Melbourne's north &amp; north-east</div>
-      <h1>Carpentry, Extensions <span>&amp;</span> Renovations</h1>
-      <p class="hero-lead">From a new deck out the back to a full home extension, ALZ Carpentry builds it properly the first time. Ali and the team are local, licensed and insured, and they've been doing this for {S['years']} years.</p>
-      <ul class="hero-points">
-        <li>{ICON['check']} Licensed and fully insured</li>
-        <li>{ICON['check']} Workmanship warranty on every job</li>
-        <li>{ICON['check']} Free, no-obligation quotes</li>
-      </ul>
+      <h1><span class="sr-only">Carpentry, extensions and renovations in Melbourne: </span>
+        <span class="h1-top" aria-hidden="true">Melbourne's local team for</span>
+        <span class="rotator" aria-hidden="true">{rot}</span>
+        <span class="h1-bottom" aria-hidden="true">Built properly, first time.</span></h1>
+      <p class="hero-lead">Ali and the ALZ team are licensed, insured and based in Greensborough. For {S['years']} years they've been building extensions, renovations, decks and bathrooms across Melbourne's north and north-east.</p>
       <div class="btn-row">
-        <a class="btn btn-yellow" href="tel:{S['phone_tel']}">{ICON['phone']} Call Ali {S['phone']}</a>
-        <a class="btn btn-ghost" href="#quote">Get a Free Quote</a>
+        <a class="btn btn-yellow btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call Ali {S['phone']}</a>
+        <a class="btn btn-glass btn-lg" href="#quote">Get a Free Quote {ICON['arrow']}</a>
       </div>
+      <ul class="hero-points">
+        <li>{ICON['check']} Licensed &amp; insured</li>
+        <li>{ICON['check']} Workmanship warranty</li>
+        <li>{ICON['check']} Free, fixed quotes</li>
+      </ul>
     </div>
     {quote_form(p, title="Free Quote", heading_tag="h2")}
   </div>
+  <div class="wrap hero-tabs" role="tablist" aria-label="Main services">{tabs}</div>
+  <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
 </section>
 {trust_strip()}
 {marquee()}
 
-<section><div class="wrap">
+<section id="services"><div class="wrap">
   <div class="section-head reveal"><div class="eyebrow">What we do best</div><h2>Our Main Services</h2>
     <p class="lead">Whether you need more room for a growing family, a bathroom that finally works, or somewhere to entertain outside, we handle the job from first measure to final clean-up.</p></div>
   <div class="feature-grid">{feat}</div>
