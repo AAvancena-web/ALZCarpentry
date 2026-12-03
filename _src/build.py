@@ -183,13 +183,13 @@ def quote_form(p, title="Request a free quote", default="", form_id="quote", tag
 def sec_head(num, label, title, lead="", center=False, extra=""):
     c = " center" if center else ""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
-    return f"""<div class="sec-head{c} reveal"><div><span class="idx mono">{(num + " — ") if num not in ("", "—") else ""}{label}</span><h2>{title}</h2>{lead_html}</div>{extra}</div>"""
+    return f"""<div class="sec-head{c} reveal"><div><span class="idx mono">{label}</span><h2>{title}</h2>{lead_html}</div>{extra}</div>"""
 
 
 def trust_bar():
     items = [
         (f'<b>{S["years"]} years</b>', "Building Melbourne homes"),
-        ('<b class="stars">★★★★★</b>', f'{S["rating_label"]} · {S["review_count"]} Google reviews'),
+        (f'<b>{S["rating"]} <span class="stars">★★★★★</span></b>', f'{S["review_count"]} Google reviews'),
         ("<b>Licensed</b>", "Qualified carpenters"),
         ("<b>Insured</b>", "Fully insured on every job"),
         ("<b>Warranty</b>", "On all workmanship"),
@@ -209,7 +209,7 @@ def review_cards(items):
 
 def reviews_section(p, num="06", items=None, cls="sec-dark", title="What our clients say"):
     items = items or REVIEWS[:3]
-    g = f"""<a class="g-badge" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><b>{S['rating_label']}</b><span class="stars">★★★★★</span><small>{S['review_count']} Google reviews</small></span></a>"""
+    g = f"""<a class="g-badge" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><b>{S['rating']}</b><span class="stars">★★★★★</span><small>{S['review_count']} Google reviews</small></span></a>"""
     return f"""<section class="{cls}" id="reviews"><div class="wrap">
   {sec_head(num, "Testimonials", title, "", extra=g)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
@@ -269,7 +269,7 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default=""):
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
     return f"""<section class="final" id="get-quote"><div class="wrap final-grid">
   <div class="final-copy reveal">
-    <span class="idx mono">{num} — Free quote</span>
+    <span class="idx mono">Free quote</span>
     <h2>{E(title)}</h2>
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
@@ -314,13 +314,15 @@ def page_home():
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-outline btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
       </div>
-      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['rating_label']}</b> · {S['review_count']} Google reviews</span></a>
+      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['rating']}</b> · {S['review_count']} Google reviews</span></a>
     </div>
     <div class="hero-form">{quote_form(p, title="Get a free quote", tag="h2")}</div>
   </div>
 </section>
 
 {trust_bar()}
+
+{reviews_section(p, "", REVIEWS[:4])}
 
 <section class="sec"><div class="wrap">
   {sec_head("01", "Services", "What we build", "Four specialities, one team. We handle the whole job, from first measure to final clean-up.", extra=f'<a class="link-arrow" href="{p.u("services/")}">All 13 services {ICON["arrow"]}</a>')}
@@ -335,7 +337,7 @@ def page_home():
 
 <section class="sec"><div class="wrap why-grid">
   <div class="why-intro reveal">
-    <span class="idx mono">03 — Why ALZ</span>
+    <span class="idx mono">Why ALZ</span>
     <h2>Why choose ALZ Carpentry?</h2>
     <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
     <figure class="why-photo"><img src="{p.u('assets/img/gallery/project-35.jpg')}" alt="ALZ Carpentry on site" loading="lazy"><figcaption class="mono">On site · Melbourne north-east</figcaption></figure>
@@ -343,7 +345,6 @@ def page_home():
   <div class="why-list">{why_items()}</div>
 </div></section>
 
-{reviews_section(p, "04", REVIEWS[:4])}
 
 <section class="sec"><div class="wrap">
   {sec_head("05", "How it works", "Four simple steps", "", center=True)}
@@ -352,7 +353,7 @@ def page_home():
 
 <section class="sec sec-beige"><div class="wrap areas-grid">
   <div class="reveal">
-    <span class="idx mono">06 — Service areas</span>
+    <span class="idx mono">Service areas</span>
     <h2>Local to Melbourne's north &amp; north-east</h2>
     <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
     <div class="area-chips">{areas}</div>
@@ -364,14 +365,14 @@ def page_home():
 </div></section>
 
 <section class="sec"><div class="wrap faq-grid">
-  <div class="reveal"><span class="idx mono">07 — FAQs</span><h2>Common questions</h2>
+  <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p><a class="link-arrow" href="{p.u('faqs/')}">All 24 FAQs {ICON['arrow']}</a></div>
   <div class="faq-list reveal">{faq_details(HOME_FAQS[:6])}</div>
 </div></section>
 
 <section class="final final-cta" id="get-quote"><div class="wrap final-grid">
   <div class="final-copy reveal">
-    <span class="idx mono">08 — Free quote</span>
+    <span class="idx mono">Free quote</span>
     <h2>Get your free, fixed quote</h2>
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <div class="btn-row"><a class="btn btn-brand btn-lg" href="#quote">Request a free quote {ICON['arrow']}</a></div>
@@ -510,14 +511,14 @@ def page_about():
 <section class="sec sec-first"><div class="wrap split">
   <figure class="split-img reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
   <div class="reveal">
-    <span class="idx mono">01 — Our story</span><h2>From decks to full renovations</h2>
+    <span class="idx mono">Our story</span><h2>From decks to full renovations</h2>
     <p>Ali started ALZ with decks and general carpentry and has grown it into a full renovation team. Today we build extensions, bathrooms, flooring and complete home makeovers.</p>
     <p>What hasn't changed is how we work. Ali visits every site, gives you a clear quote and timeline before anything starts, and stays your point of contact until the job is done and you're happy with it.</p>
     <p class="sig">Ali <small class="mono">Owner, ALZ Carpentry</small></p>
   </div>
 </div></section>
 <section class="sec sec-beige"><div class="wrap why-grid">
-  <div class="why-intro reveal"><span class="idx mono">02 — Values</span><h2>What we stand for</h2><p class="lead">Four simple rules we hold ourselves to on every job.</p></div>
+  <div class="why-intro reveal"><span class="idx mono">Values</span><h2>What we stand for</h2><p class="lead">Four simple rules we hold ourselves to on every job.</p></div>
   <div class="why-list">{vals_html}</div>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -525,7 +526,7 @@ def page_about():
   <div class="aud-grid">{aud}</div>
 </div></section>
 <section class="sec sec-beige"><div class="wrap why-grid">
-  <div class="why-intro reveal"><span class="idx mono">04 — Protection</span><h2>Licensed, insured &amp; guaranteed</h2>
+  <div class="why-intro reveal"><span class="idx mono">Protection</span><h2>Licensed, insured &amp; guaranteed</h2>
   <p class="lead">You're trusting us with your biggest investment.</p><p class="muted">ABN {S['abn']}. Certificates of currency and references available on request.</p></div>
   <div class="why-list">{why_items()}</div>
 </div></section>
@@ -538,7 +539,7 @@ def page_about():
 
 def page_reviews():
     p = Page("reviews/index.html", 1)
-    body = page_hero(p, "Reviews", "What our clients say", f"Rated {S['rating_label'].lower()} on Google from {S['review_count']} reviews. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
+    body = page_hero(p, "Reviews", "What our clients say", f"Rated {S['rating']} out of 5 on Google from {S['review_count']} reviews. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.") + f"""
 <section class="sec sec-first"><div class="wrap"><div class="reviews r-all">{review_cards(REVIEWS)}</div>
 <div class="sec-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
@@ -574,7 +575,7 @@ def page_areas():
     body = page_hero(p, "Service areas", "Melbourne's north &amp; north-east", f"Based in {S['suburb']}. Most of our projects are a short drive from home, which means faster quotes, quicker call-backs and a crew that's on site on time.") + f"""
 <section class="sec sec-first"><div class="wrap areas-grid">
   <div class="reveal">
-    <span class="idx mono">01 — Core area</span><h2>North &amp; north-east</h2><div class="area-chips">{prim}</div>
+    <span class="idx mono">Core area</span><h2>North &amp; north-east</h2><div class="area-chips">{prim}</div>
     <span class="idx mono" style="margin-top:36px">02 — Also servicing</span><div class="area-chips light">{sec}{also}</div>
     <p class="muted">Outside these areas? Projects further afield are considered case by case, so give Ali a call.</p>
   </div>

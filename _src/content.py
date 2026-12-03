@@ -21,7 +21,8 @@ SITE = {
     "facebook": "https://www.facebook.com/p/ZAAS-Carpentry-100063519822829",
     "reviews_url": "https://www.trustindex.io/reviews/alzcarpentry.com.au",
     "rating_label": "Excellent",
-    "review_count": 11,
+    "review_count": 28,
+    "rating": "4.8",
     # Quote form handler. FormSubmit emails each enquiry to the address below
     # (the first submission sends a one-off activation email to that inbox).
     # Swap for Web3Forms / Formspree / your host's form handler if preferred.

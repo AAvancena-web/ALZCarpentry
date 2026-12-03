@@ -565,3 +565,17 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .hb-years span { font-size: .92rem; text-transform: none; letter-spacing: 0; }
 @media (max-width: 620px) { .hero-badges { flex-wrap: wrap; } .hb { font-size: .85rem; } }
 @media (max-width: 1100px) { .hero-badges { flex-wrap: wrap; } }
+
+/* CTAs: capitalised, solid fills only */
+.btn, .link-arrow, .mobile-bar a { text-transform: uppercase; letter-spacing: .06em; }
+.btn { font-size: .92rem; font-weight: 700; }
+.btn-lg { font-size: .98rem; }
+.btn-sm { font-size: .85rem; }
+.link-arrow { font-size: .85rem; font-weight: 700; }
+/* light sections: outline -> solid charcoal */
+.btn-outline { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-outline:hover { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+/* dark banners / bands: outline + ghost -> solid off-white */
+.hero .btn-outline, .page-hero .btn-outline, .btn-ghost-light { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+.hero .btn-outline:hover, .page-hero .btn-outline:hover, .btn-ghost-light:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.tb-item b .stars { color: var(--gold); font-size: .85rem; letter-spacing: 2px; margin-left: 4px; }
