@@ -355,7 +355,7 @@ def page_home():
     home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
-    work = gallery_items(p, [17, 29, 3, 24, 22, 6, 11, 15], label=True)
+    work = gallery_items(p, [17, 29, 3, 24, 22, 6, 11, 15, 33], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
     body = f"""
