@@ -1449,3 +1449,6 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .gr-prev { left: 0; } .gr-next { right: 0; }
   .gr-track { grid-auto-columns: 100%; }
 }
+/* CTAs: slightly rounded corners */
+.btn, .btn-sm, .btn-lg, .btn-block, .nav > a.nav-quote { border-radius: 8px; }
+.btn > .i-arrow { border-radius: 6px; }
