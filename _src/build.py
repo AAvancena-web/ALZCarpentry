@@ -5,6 +5,7 @@ No dependencies beyond the Python 3 standard library.
 Copy lives in _src/content.py, icons in _src/icons.py, styles in assets/css/style.css."""
 import html
 import json
+import re
 import os
 import sys
 
@@ -304,7 +305,36 @@ def small_cards(p, items):
   <div class="svc-body"><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for s in items)
 
 
+SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with", "vs"}
+
+
+def _tc_word(w, first):
+    if not w or not w[0].isalpha() or any(c.isupper() for c in w):
+        return w
+    if not first and w.lower() in SMALL:
+        return w
+    return "-".join(part[:1].upper() + part[1:] for part in w.split("-"))
+
+
+def headings_title_case(html_doc):
+    def fix(m):
+        state = {"first": True}
+
+        def node(n):
+            out = []
+            for tok in re.split(r"(\s+)", n.group(2)):
+                if tok.strip():
+                    out.append(_tc_word(tok, state["first"])); state["first"] = False
+                else:
+                    out.append(tok)
+            return n.group(1) + "".join(out)
+        return m.group(1) + re.sub(r"(>|^)([^<]+)", node, m.group(2)) + m.group(3)
+    return re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", fix, html_doc, flags=re.S)
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = headings_title_case(content)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -318,9 +348,9 @@ def page_home():
     services = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}">
   <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
   <div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
-    home_cards = "".join(f"""<a class="fcard reveal" href="{p.u('services/' + slug + '/')}">
-  <img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy">
-  <div class="fcard-body"><span class="fcard-num">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="fcard-go">View service <em>→</em></span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
+    home_cards = "".join(f"""<a class="svc-card reveal" href="{p.u('services/' + slug + '/')}">
+  <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
+  <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
     work = gallery_items(p, [17, 29, 3, 24, 22], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)

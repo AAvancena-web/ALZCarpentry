@@ -692,3 +692,8 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .fcard:hover .fcard-go em { transform: translateX(6px); }
 @media (min-width: 1920px) { .fcard { min-height: 520px; } }
 @media (max-width: 620px) { .fcard { min-height: 320px; } }
+/* 12 cards in the original 4-card style */
+.svc-grid12 { gap: 48px 24px; }
+.svc-grid12 .svc-img { aspect-ratio: 4/5; }
+.svc-grid12 .svc-body h3 { font-size: 1.4rem; }
+@media (max-width: 620px) { .svc-grid12 .svc-img { aspect-ratio: 4/3.4; } }
