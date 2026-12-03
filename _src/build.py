@@ -305,7 +305,7 @@ def page_home():
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-badges">
-        <span class="hb hb-years"><b>{S['years']}</b><span>Years of<br>Experience</span></span>
+        <span class="hb hb-years"><b>{S['years']}</b><span>Years of Experience</span></span>
         <span class="hb">{ICON['award']}<span>Quality Workmanship <i>|</i> Quality Service</span></span>
       </div>
       <p class="hero-kicker">Home Extension Services Melbourne <span>|</span> Alz Carpentry</p>
