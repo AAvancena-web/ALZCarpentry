@@ -579,3 +579,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .hero .btn-outline, .page-hero .btn-outline, .btn-ghost-light { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 .hero .btn-outline:hover, .page-hero .btn-outline:hover, .btn-ghost-light:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .tb-item b .stars { color: var(--gold); font-size: .85rem; letter-spacing: 2px; margin-left: 4px; }
+.tb-item b.stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; padding: 4px 0 2px; }
