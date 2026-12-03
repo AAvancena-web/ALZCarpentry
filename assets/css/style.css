@@ -975,3 +975,4 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .sec-first .cinfo li { background: var(--white); }
 .sec-first .ci-ico { background: var(--brand); color: var(--brand-ink); }
 .faq-btn { margin-top: 24px; } .faq-photo { margin-top: 28px; }
+.hero-home h1 { font-weight: 800; letter-spacing: -.035em; }
