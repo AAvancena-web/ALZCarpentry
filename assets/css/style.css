@@ -1421,3 +1421,12 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .ft-contact a:hover .fc-ico svg { color: var(--brand-ink); }
 .ft-bottom { color: #fff; opacity: .8; font-family: var(--sans); font-size: .85rem; letter-spacing: 0; text-transform: none; border-top-color: rgba(255,255,255,.15); }
 .ft-phone { font-size: .95rem; }
+/* Review arrows back on the sides: left arrow by the first card, right arrow by the last */
+.gr-carousel { display: block; position: relative; }
+.gr-nav, .gr-prev, .gr-next { position: absolute; top: 50%; margin-top: 0; transform: translateY(-50%); }
+.gr-prev { left: -24px; right: auto; }
+.gr-next { right: -24px; left: auto; }
+.gr-nav:hover { transform: translateY(-50%) scale(1.06); }
+.gr-nav[disabled] { opacity: 0; pointer-events: none; }
+@media (max-width: 1100px) { .gr-prev { left: -12px; } .gr-next { right: -12px; } }
+@media (max-width: 620px) { .gr-prev { left: -8px; } .gr-next { right: -8px; } }
