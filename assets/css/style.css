@@ -1724,3 +1724,12 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 960px) { .ab-split-rev > .ab-photo { order: 0; } .ab-photo-right figcaption { right: auto; left: 12px; } }
 @media (max-width: 960px) { .ab-split.ab-split-rev { grid-template-columns: 1fr; } }
 @media (min-width: 961px) { .ab-photo-right figcaption { right: -18px; } }
+
+/* Values: 2x2 white cards */
+.val-list { gap: 18px; }
+.val-item { flex-direction: column; gap: 14px; background: #fff; border-radius: 14px; padding: 26px 24px; border: 1px solid rgba(18,20,19,.06);
+  box-shadow: 0 22px 40px -32px rgba(18,20,19,.35); position: relative; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s; }
+.val-item::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.val-item:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -32px rgba(18,20,19,.45); }
+.val-item:hover::before { transform: scaleX(1); }
+.val-item h3 { margin: 0 0 6px; }
