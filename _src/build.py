@@ -439,7 +439,11 @@ def page_home():
   <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)} by ALZ Carpentry" loading="lazy"></div>
   <div class="svc-body"><span class="mono">{i + 1:02d}</span><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, (title, tag, slug, img) in enumerate(HOME_CARDS))
     featured = [3, 24, 2, 17, 6, 11, 29, 15, 33]
-    work = gallery_items(p, featured + [n for n in BA_HORIZONTAL + BA_VERTICAL + sorted(GALLERY) if n not in featured], label=True)
+    order = []
+    for n in featured + BA_HORIZONTAL + BA_VERTICAL + sorted(GALLERY):
+        if n not in order and n != 35:   # 35 is already used as the Why ALZ photo
+            order.append(n)
+    work = gallery_items(p, order, label=True)
     # keep each photo once, in order
     tabs = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
     areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
