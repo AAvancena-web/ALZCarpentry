@@ -153,11 +153,7 @@ def insta_section(p):
     shots = [33, 36, 31, 24, 37, 29]
     tiles = "".join(f'<a class="ig-tile" href="{S['instagram']}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="{p.u(f"assets/img/gallery/project-{n:02d}.jpg")}" alt="" loading="lazy"><span>{ICON['ig']}</span></a>' for n in shots)
     return f"""<section class="ig-sec" aria-label="Instagram"><div class="wrap">
-  <div class="ig-head reveal">
-    <a class="ig-handle mono" href="{S['instagram']}" target="_blank" rel="noopener">@alz_carpentry</a>
-    <h2>Follow <span>the work.</span></h2>
-    <p>Builds, before-and-afters and behind-the-scenes from the team, straight from Instagram.</p>
-  </div>
+  {sec_head("", "Instagram", "Follow our latest projects", "Builds, before-and-afters and behind-the-scenes from the team, straight from @alz_carpentry.", center=True)}
   <!-- Instagram feed plugin: replace .ig-row below with the plugin embed on the live site -->
   <div class="ig-row reveal">{tiles}</div>
   <div class="sec-cta reveal"><a class="btn btn-primary" href="{S['instagram']}" target="_blank" rel="noopener">Follow us on Instagram {ICON['arrow']}</a></div>
