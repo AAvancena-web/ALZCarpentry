@@ -480,7 +480,7 @@ def page_home():
 
 {how_section(p)}
 
-<section class="sec sec-beige"><div class="wrap areas-grid">
+<section class="sec home-areas"><div class="wrap areas-grid">
   <div class="reveal">
     <span class="idx mono">Service areas</span>
     <h2>Local to Melbourne's north &amp; north-east</h2>

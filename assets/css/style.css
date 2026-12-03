@@ -1202,3 +1202,9 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .home-work .filters button { background: var(--white); }
 .home-work .filters button.active, .home-work .filters button:hover { background: var(--brand-ink); color: #fff; }
 .home-why { background: var(--white); }
+/* Home: service areas on white */
+.home-areas { background: var(--white); }
+.home-areas .area-card { background: #f6f6f4; border: 1px solid rgba(18,20,19,.08); box-shadow: none; }
+.home-areas .area-card .area-btn { background: var(--white); border-color: rgba(18,20,19,.08); }
+.home-areas .area-card .area-chips.light .area-btn { background: transparent; border-color: var(--line-2); }
+.home-areas .area-card .area-btn.active { background: var(--brand); border-color: var(--brand); }
