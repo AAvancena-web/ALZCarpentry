@@ -895,3 +895,102 @@ main > .hero:first-child, main > .page-hero:first-child { margin-top: -93px; }
 .hero .quote-card { padding: 26px 28px; }
 .hero .quote-card .field textarea { min-height: 76px; }
 .page-hero:not(.simple)::after { display: none; }
+
+/* =====================================================================
+   v4 — strategy: positioning, peace of mind, audiences, credentials
+   ===================================================================== */
+/* Banner headline: Building Better Homes */
+.hero h1 .h1-main { display: block; font-size: clamp(3.2rem, 6.4vw, 7.6rem); line-height: .9; color: var(--white); letter-spacing: -.005em; }
+.hero h1 .h1-main em { font-style: normal; color: var(--yellow); position: relative; display: inline-block; }
+.hero h1 .h1-main em::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .02em; height: .12em; background: var(--yellow); opacity: .35; transform: skewX(-24deg) scaleX(0); transform-origin: left; animation: underline 1s .9s var(--ease) forwards; }
+@keyframes underline { to { transform: skewX(-24deg) scaleX(1); } }
+.hero h1 { margin-bottom: 18px; }
+.rot-line { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; font-family: var(--display); text-transform: uppercase; font-weight: 700; animation: rise .9s .3s var(--ease) both; }
+.rot-label { color: #bdb8af; letter-spacing: .14em; font-size: clamp(.95rem, 1.2vw, 1.2rem); }
+.hero .rot-line .rotator { display: grid; font-size: clamp(1.7rem, 2.6vw, 2.9rem); line-height: 1; color: var(--yellow); }
+.hero .rot-line .rotator span { white-space: nowrap; }
+@media (min-width: 1920px) { .hero h1 .h1-main { font-size: 8.6rem; } }
+@media (max-width: 620px) {
+  .hero h1 .h1-main { font-size: clamp(2.8rem, 13vw, 3.6rem); }
+  .hero .rot-line .rotator { font-size: 1.5rem; }
+  .hero .rot-line .rotator span { white-space: normal; }
+}
+
+/* Peace-of-mind promises */
+.promises { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.promise { background: var(--paper); border-radius: 14px; padding: 26px 22px 24px; position: relative; overflow: hidden; transition: transform .4s var(--ease), box-shadow .4s, background .3s; }
+.on-paper2 .promise { background: var(--white); }
+.promise::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.promise:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.35); background: var(--white); }
+.promise:hover::after { transform: scaleX(1); }
+.fear { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a3463a; margin-bottom: 14px; }
+.fear::before { content: "✕"; display: grid; place-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(163,70,58,.12); font-size: .7rem; }
+.fear s { text-decoration-thickness: 2px; text-decoration-color: rgba(163,70,58,.6); }
+.promise h3 { font-size: 1.5rem; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+.promise h3::before { content: "✓"; flex: none; width: 28px; height: 28px; margin-top: -2px; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-content: center; font-size: 1rem; font-family: var(--body); font-weight: 800; }
+.promise p { color: var(--muted); font-size: .97rem; margin: 0; }
+
+/* Credentials */
+.creds-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+.creds-head h2 { margin: 0; }
+.creds-head .lead { max-width: 30em; margin: 0; }
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cred { border: 1px solid var(--line-light); border-radius: 14px; padding: 30px 26px; background: rgba(255,255,255,.03); transition: transform .4s var(--ease), border-color .3s, background .3s; }
+.cred svg { width: 46px; height: 46px; color: var(--yellow); padding: 10px; border-radius: 12px; background: rgba(255,198,26,.12); margin-bottom: 18px; transition: transform .4s var(--ease); }
+.cred:hover { transform: translateY(-6px); border-color: var(--yellow); background: rgba(255,198,26,.05); }
+.cred:hover svg { transform: rotate(-8deg) scale(1.08); }
+.cred h3 { font-size: 1.55rem; margin-bottom: 8px; }
+.cred p { margin: 0; font-size: .96rem; }
+.creds-note { margin: 26px 0 0; font-size: .9rem; opacity: .75; }
+.creds-light .cred { background: var(--white); border-color: var(--line); }
+.creds-light .cred p { color: var(--muted); }
+.creds-light .cred svg { color: var(--ink); background: var(--yellow); }
+
+/* Audiences */
+.audiences { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.aud { background: var(--white); border-radius: 14px; padding: 28px 22px; display: flex; flex-direction: column; transition: transform .4s var(--ease), box-shadow .4s, background .3s, color .3s; }
+.aud-n { font-family: var(--display); font-weight: 800; color: var(--timber); font-size: 1rem; letter-spacing: .14em; margin-bottom: 14px; }
+.aud h3 { font-size: 1.55rem; margin-bottom: 10px; }
+.aud p { color: var(--muted); font-size: .96rem; flex: 1; transition: color .3s; }
+.aud-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.aud-links a { font-size: .8rem; font-weight: 600; text-decoration: none; padding: 5px 10px; border-radius: 100px; background: var(--paper); transition: background .2s, color .2s; }
+.aud:hover { transform: translateY(-6px); background: var(--ink); color: var(--white); box-shadow: 0 30px 50px -24px rgba(0,0,0,.55); }
+.aud:hover p { color: #cfc9bf; }
+.aud:hover .aud-n { color: var(--yellow); }
+.aud:hover .aud-links a { background: rgba(255,255,255,.1); color: var(--white); }
+.aud .aud-links a:hover { background: var(--yellow); color: var(--ink); }
+
+/* Meet Ali signature */
+.sig { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; }
+.sig-name { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 2.6rem; color: var(--timber); line-height: 1; }
+.sig span:last-child { font-size: .9rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+
+/* Final quote */
+.final-quote { background: radial-gradient(900px 500px at 10% 0%, rgba(255,198,26,.12), transparent 60%), var(--ink); }
+.final-quote h2 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); }
+.fq-points { display: grid !important; gap: 12px !important; margin: 26px 0 30px !important; }
+.fq-points li { color: #e7e3dc; font-size: 1.05rem; }
+.fq-phone { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--white); font-family: var(--display); font-weight: 800; font-size: 2.2rem; }
+.fq-phone small { display: block; font-size: .8rem; letter-spacing: .14em; color: var(--yellow); font-weight: 700; }
+.fq-phone .ph-ico { width: 58px; height: 58px; }
+.fq-phone .ph-ico svg { width: 24px; height: 24px; }
+.fq-phone:hover .ph-ico { background: var(--yellow); color: var(--ink); }
+.final-quote .quote-card { border-radius: 14px; border-top: 0; }
+.final-quote .quote-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 14px 14px 0 0; background: repeating-linear-gradient(-66deg, var(--yellow) 0 18px, var(--ink) 18px 26px); }
+.ft-tag { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); margin-bottom: 8px; }
+
+@media (max-width: 1280px) {
+  .promises, .audiences { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1100px) { .creds { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .promises, .audiences { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .promises, .audiences, .creds { grid-template-columns: 1fr; }
+  .fq-phone { font-size: 1.8rem; }
+}
+.quote-card p, .on-dark .quote-card p { color: var(--muted); }
+.promise { min-width: 0; }
+.promise h3 { font-size: clamp(1.2rem, 1.25vw, 1.5rem); overflow-wrap: anywhere; }
+.hero h1 .h1-top { letter-spacing: .14em; font-size: clamp(.95rem, 1.25vw, 1.35rem); }

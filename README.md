@@ -12,5 +12,5 @@ Static website for ALZ Carpentry (Greensborough VIC). Plain HTML/CSS/JS, no buil
 ## Before going live
 - **Quote forms** post to FormSubmit (`SITE["form_action"]` in `_src/content.py`). The first enquiry triggers a one-off activation email to alzcarpentry187@gmail.com; click it once. Swap for another handler if preferred.
 - **Live Google reviews**: paste the Trustindex embed script into the `ti-widget-slot` div (see `reviews_section` in `build.py`) if you want the live feed alongside the built-in review cards.
-- Confirm licence number (if it should be displayed) and team names with Ali.
+- Add the licence number to `CREDENTIALS["licence_no"]` in `_src/content.py` once Ali confirms it; it then shows in the "Protected From Start to Finish" block.
 - Point `www.alzcarpentrymelb.com.au` at the host (GitHub Pages: Settings → Pages → deploy from `main`, root; add the custom domain).

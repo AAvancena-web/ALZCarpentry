@@ -507,3 +507,40 @@ GALLERY = {
     39: ("extensions", "Roof truss framing"),
     40: ("renovations", "Barn-style sliding door"),
 }
+
+# ---------------------------------------------------------------- Strategy-driven content
+TAGLINE = "Building Better Homes"
+POSITIONING = "Quality Carpentry, Home Extensions & Renovations Across Melbourne's North and North-East"
+
+# The five things customers worry about when hiring a builder, and how ALZ answers each one.
+PROMISES = [
+    ("Poor workmanship", "Craftsmanship you can see",
+     "Licensed carpenters, quality materials and a workmanship warranty on every job. If something isn't right, we come back and fix it."),
+    ("Unexpected costs", "A fixed, written quote",
+     "You get a clear scope and price before we start. If anything needs to change, we talk to you first. No surprise invoices."),
+    ("Project delays", "Realistic timelines",
+     "We give you an honest schedule up front, plan the trades in the right order, and tell you early if the weather or council moves anything."),
+    ("Unreliable contractors", "We turn up when we say",
+     f"{14} years of building in Melbourne's north-east, and most of our new work comes from referrals. Our reputation lives in your street."),
+    ("Poor communication", "One point of contact: Ali",
+     "You deal with Ali from the first visit to handover. Calls get returned, and you always know what's happening next."),
+]
+
+# Who ALZ works with (from the target audience brief), with the services that matter to each.
+AUDIENCES = [
+    ("Established homeowners", "Extend, renovate or finally fix what's been bugging you for years. We help you love the home you're already in.",
+     ["home-extensions", "house-renovations", "bathroom-laundry-renovations"]),
+    ("Growing families", "Another bedroom, an open-plan living area or a second storey, without the cost and upheaval of moving.",
+     ["home-extensions", "building-restructuring", "house-renovations"]),
+    ("Outdoor entertainers", "Decks, pergolas and verandahs built for Melbourne summers and long weekends with friends.",
+     ["decks-pergolas", "verandahs", "timber-restoration"]),
+    ("Property investors", "Repairs, refreshes and upgrades that protect your asset and help it rent or sell for more.",
+     ["weatherboards-fascia", "painting", "timber-flooring"]),
+    ("Builders & contractors", "Reliable carpentry crew for framing, lock-up and fix-out. We read the plans and keep your schedule on track.",
+     ["carpentry", "building-restructuring", "doors-windows"]),
+]
+
+# Licensing / insurance / warranty block. Add the licence number when Ali confirms it and it will appear on the site.
+CREDENTIALS = {
+    "licence_no": "",   # e.g. "DB-U 12345" — shown on the site when filled in
+}
