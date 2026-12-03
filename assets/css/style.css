@@ -1112,3 +1112,14 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 }
 @media (max-width: 520px) { .final .cinfo { grid-template-columns: 1fr; } }
 .final-copy::after { background: linear-gradient(160deg, rgba(18,20,19,.92) 0%, rgba(18,20,19,.78) 55%, rgba(18,20,19,.58) 100%); }
+/* Free quote: full-bleed two columns, no surrounding background */
+.final { background: var(--white); padding: 0; }
+.final > .wrap { width: 100%; max-width: none; }
+.final-card { border-radius: 0; box-shadow: none; }
+.final-copy { padding: clamp(64px, 8vw, 120px) clamp(32px, 5vw, 96px) clamp(64px, 8vw, 120px) max(32px, calc((100vw - var(--wrap)) / 2)); }
+.final-form .quote-card { padding: clamp(56px, 7vw, 110px) max(32px, calc((100vw - var(--wrap)) / 2)) clamp(56px, 7vw, 110px) clamp(32px, 5vw, 96px); }
+.final-card.reveal { transform: none; }
+@media (max-width: 960px) {
+  .final-copy { padding: 56px 24px; }
+  .final-form .quote-card { padding: 44px 24px 56px; }
+}
