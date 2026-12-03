@@ -1532,3 +1532,32 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .btn:not(.nav-quote) { min-height: 56px; }
 .site-footer { padding-top: 0; }
 .site-footer .site-map + .ft-top { padding-top: 80px; }
+
+/* =====================================================================
+   CTA hover (after dmtradies.com.au): the fill shrinks into a tile
+   around the arrow, the button lifts and the arrow nudges right.
+   ===================================================================== */
+.btn:has(> .i-arrow) { position: relative; isolation: isolate; overflow: hidden; padding-right: 8px !important; gap: 12px;
+  transition: transform .25s, box-shadow .25s, color .35s, border-color .25s; }
+.btn:has(> .i-arrow)::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 6px;
+  transition: inset .5s cubic-bezier(.65,.05,.25,1), border-radius .5s; }
+.btn:has(> .i-arrow) > .i-arrow { width: 40px !important; height: 40px !important; padding: 11px !important; flex: 0 0 40px; margin: 0 !important; }
+.btn:has(> .i-arrow) > .i-arrow path { transition: transform .4s cubic-bezier(.65,.05,.25,1); }
+.btn:has(> .i-arrow):hover > .i-arrow path, .btn:has(> .i-arrow):focus-visible > .i-arrow path { transform: translateX(2px); }
+.btn:has(> .i-arrow):hover::before, .btn:has(> .i-arrow):focus-visible::before { inset: 8px 8px 8px calc(100% - 48px); }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+
+/* Primary: yellow fill over a white base */
+.btn.btn-primary:has(> .i-arrow), .btn.btn-brand:has(> .i-arrow),
+.btn.btn-primary:has(> .i-arrow):hover, .btn.btn-brand:has(> .i-arrow):hover { background: #fff !important; color: var(--brand-ink) !important; border: 1.5px solid var(--brand); }
+.btn.btn-primary:has(> .i-arrow)::before, .btn.btn-brand:has(> .i-arrow)::before { background: var(--brand); }
+.btn.btn-primary:has(> .i-arrow):hover, .btn.btn-brand:has(> .i-arrow):hover { box-shadow: 0 16px 30px -16px rgba(255,198,26,.9); }
+
+/* Secondary: white fill over a black base */
+.btn.btn-secondary:has(> .i-arrow), .btn.btn-secondary:has(> .i-arrow):hover { background: var(--brand-ink) !important; border: 1.5px solid #fff !important; }
+.btn.btn-secondary:has(> .i-arrow) { color: var(--brand-ink) !important; }
+.btn.btn-secondary:has(> .i-arrow)::before { background: #fff; }
+.btn.btn-secondary:has(> .i-arrow):hover { color: #fff !important; box-shadow: 0 16px 30px -16px rgba(0,0,0,.6); }
+.btn.btn-secondary:has(> .i-arrow):hover > .i-arrow { color: var(--brand-ink) !important; }
+@media (prefers-reduced-motion: reduce) { .btn:has(> .i-arrow)::before, .btn:has(> .i-arrow) > .i-arrow path { transition: none; } }
+.btn-block:has(> .i-arrow) { justify-content: space-between !important; padding-left: 28px; }
