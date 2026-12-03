@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, AREAS_PRIMARY,
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
-                     AUDIENCES, CREDENTIALS)
+                     AUDIENCES, CREDENTIALS, HOME_CARDS)
 from icons import ICON
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -318,6 +318,9 @@ def page_home():
     services = "".join(f"""<a class="svc-card reveal" href="{svc_url(p, s)}">
   <div class="svc-img"><img src="{p.u('assets/img/' + s['img'])}" alt="{E(s['name'])}" loading="lazy"></div>
   <div class="svc-body"><span class="mono">0{i + 1}</span><h3>{E(nm(s))}</h3><p>{E(s['short'])}</p><span class="link-arrow">Explore {ICON['arrow']}</span></div></a>""" for i, s in enumerate(MAIN))
+    home_cards = "".join(f"""<a class="svc-card svc-12 reveal" href="{p.u('services/' + slug + '/')}">
+  <div class="svc-img"><img src="{p.u('assets/img/' + img)}" alt="{E(title)}" loading="lazy"></div>
+  <div class="svc-body"><h3>{E(title)}</h3><p>{E(tag)}</p><span class="link-arrow">View service {ICON['arrow']}</span></div></a>""" for title, tag, slug, img in HOME_CARDS)
     work = gallery_items(p, [17, 29, 3, 24, 22], label=True)
     areas = "".join(f'<span class="{"home" if a == "Greensborough" else ""}">{a}</span>' for a in AREAS_PRIMARY)
     sec_areas = ", ".join(AREAS_SECONDARY)
@@ -349,8 +352,7 @@ def page_home():
 
 <section class="sec"><div class="wrap">
   {sec_head("01", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
-  <div class="svc-grid">{services}</div>
-  <div class="svc-grid-sm">{small_cards(p, OTHER)}</div>
+  <div class="svc-grid12">{home_cards}</div>
 </div></section>
 
 <section class="sec sec-beige"><div class="wrap">

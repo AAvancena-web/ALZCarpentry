@@ -91,7 +91,7 @@
   }
 
   // Quiet reveal on scroll, lightly staggered within a group
-  document.querySelectorAll('.svc-grid, .svc-grid-sm, .why-list, .gr-grid, .steps-row, .aud-grid').forEach(function (g) {
+  document.querySelectorAll('.svc-grid, .svc-grid-sm, .svc-grid12, .why-list, .gr-grid, .steps-row, .aud-grid').forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (c, i) { c.style.transitionDelay = Math.min(i * 90, 450) + 'ms'; });
   });
   var targets = document.querySelectorAll('.reveal');

@@ -652,3 +652,12 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
   .tb-ico svg { width: 22px; height: 22px; }
   .trustbar .tb-item b { font-size: 1.1rem; }
 }
+/* Home: 12 service cards, 4 x 3 */
+.svc-grid12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 24px; }
+.svc-12 .svc-img { aspect-ratio: 4/3.2; }
+.svc-12 .svc-body { padding-top: 18px; }
+.svc-12 .svc-body h3 { font-size: 1.3rem; margin: 0 0 6px; }
+.svc-12 .svc-body p { margin-bottom: 12px; }
+@media (max-width: 1100px) { .svc-grid12 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .svc-grid12 { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; } }
+@media (max-width: 480px) { .svc-grid12 { grid-template-columns: 1fr; } }

@@ -556,3 +556,20 @@ AUDIENCES = [
 CREDENTIALS = {
     "licence_no": "",   # e.g. "DB-U 12345" — shown on the site when filled in
 }
+
+# Home page service cards (12), in the client's order with the original site's taglines.
+# (title, tagline, service slug the card links to, image under assets/img/)
+HOME_CARDS = [
+    ("Decks & Pergolas", "Transform your outdoors with style", "decks-pergolas", "services/decks-pergolas.jpg"),
+    ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "services/home-extensions.jpg"),
+    ("Plastering Services", "Perfect finishes, every time", "plastering", "services/plastering.jpg"),
+    ("Bathroom & Laundry Renovations", "Spaces with style and function", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
+    ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "timber-restoration", "services/timber-restoration.jpg"),
+    ("Weatherboards & Fascia Replacements", "Protecting and perfecting your exterior", "weatherboards-fascia", "services/weatherboards-fascia.jpg"),
+    ("Local Painters", "Best Melbourne painters", "painting", "services/painting.jpg"),
+    ("Timber Flooring", "Natural elegance", "timber-flooring", "services/timber-flooring.jpg"),
+    ("House Renovations", "Transforming homes, enhancing lives", "house-renovations", "services/house-renovations.jpg"),
+    ("Building Construction Walls", "Redefining spaces", "building-restructuring", "services/building-restructuring.jpg"),
+    ("Quality Verandahs", "Outdoor elegance", "verandahs", "services/verandahs.jpg"),
+    ("Quality Pergolas", "Enhancing your outdoor experience", "decks-pergolas", "services/pergolas.jpg"),
+]
