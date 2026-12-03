@@ -713,27 +713,32 @@ def page_about():
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vicons = ["hammer", "clock", "shield", "award"]
     vals_html = "".join(f'<div class="val-card reveal"><span class="val-ico">{ICON[vicons[i]]}<i>{i + 1:02d}</i></span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
-    aud = "".join(f'<div class="aud reveal"><h3>{E(w)}</h3><p>{E(t)}</p></div>' for w, t, _ in AUDIENCES)
+    aud = "".join(f'''<div class="aud-card reveal"><span class="aud-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><p>{E(t)}</p>
+<div class="aud-tags">{"".join(f'<a href="{svc_url(p, SVC[k])}">{E(nm(SVC[k]))}</a>' for k in ks if k in SVC)}</div></div>''' for i, (w, t, ks) in enumerate(AUDIENCES))
+    stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
+    stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
     body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/kitchen.jpg") + f"""
-<section class="sec sec-first"><div class="wrap split">
-  <figure class="split-img reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy"></figure>
+<section class="sec ab-story"><div class="wrap split">
+  <figure class="ab-photo reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy">
+    <figcaption><b>{S['years']}</b><span>Years of<br>experience</span></figcaption></figure>
   <div class="reveal">
     <span class="idx mono">Our story</span><h2>From decks to full renovations</h2>
-    <p>Ali started ALZ with decks and general carpentry and has grown it into a full renovation team. Today we build extensions, bathrooms, flooring and complete home makeovers.</p>
-    <p>What hasn't changed is how we work. Ali visits every site, gives you a clear quote and timeline before anything starts, and stays your point of contact until the job is done and you're happy with it.</p>
+    <p class="lead">Ali started ALZ with decks and general carpentry and has grown it into a full renovation team.</p>
+    <p>Today we build extensions, bathrooms, flooring and complete home makeovers. What hasn't changed is how we work: Ali visits every site, gives you a clear quote and timeline before anything starts, and stays your point of contact until the job is done and you're happy with it.</p>
+    <div class="ab-stats">{stats_html}</div>
     <p class="sig">Ali <small class="mono">Owner, ALZ Carpentry</small></p>
   </div>
 </div></section>
+{how_section(p)}
 <section class="sec values-sec"><div class="wrap">
   {sec_head("", "Values", "What we stand for", "Four simple rules we hold ourselves to on every job.", center=True)}
   <div class="val-grid">{vals_html}</div>
 </div></section>
-<section class="sec"><div class="wrap">
-  {sec_head("03", "Who we help", "A renovation partner for every stage of home life")}
-  <div class="aud-grid">{aud}</div>
+<section class="sec aud-sec"><div class="wrap">
+  {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
+  <div class="aud-grid2">{aud}</div>
 </div></section>
-{why_section(p)}
-{how_section(p)}"""
+<div class="ab-why">{why_section(p)}</div>"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))

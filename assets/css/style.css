@@ -1638,3 +1638,39 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .val-card p { color: var(--muted); margin: 0; line-height: 1.65; }
 @media (max-width: 1100px) { .val-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .val-grid { grid-template-columns: 1fr; } }
+
+/* ===== About page: alternating sections ===== */
+.ab-story { background: #fff; }
+.ab-photo { position: relative; margin: 0 28px 28px 0; }
+.ab-photo::before { content: ""; position: absolute; inset: 28px -28px -28px 28px; border: 3px solid var(--brand); border-radius: 14px; z-index: 0; }
+.ab-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/4.2; object-fit: cover; border-radius: 14px; display: block; }
+.ab-photo figcaption { position: absolute; z-index: 2; left: -18px; bottom: 36px; background: var(--brand-ink); color: #fff; border-radius: 12px; padding: 18px 22px; display: flex; align-items: center; gap: 14px; box-shadow: 0 24px 40px -20px rgba(0,0,0,.5); }
+.ab-photo figcaption b { font-size: 2.8rem; line-height: 1; color: var(--brand); font-weight: 800; }
+.ab-photo figcaption span { font-size: .86rem; line-height: 1.3; color: #d9d4cb; }
+.ab-story .lead { color: var(--ink); font-weight: 500; }
+.ab-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 30px 0 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ab-stat { padding: 20px 14px; text-align: center; }
+.ab-stat + .ab-stat { border-left: 1px solid var(--line); }
+.ab-stat b { display: block; font-size: 1.9rem; font-weight: 800; color: var(--brand-ink); line-height: 1.1; }
+.ab-stat span { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.ab-story .sig { color: var(--brand-ink); }
+@media (max-width: 700px) { .ab-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .ab-stat:nth-child(3) { border-left: 0; } .ab-stat:nth-child(n+3) { border-top: 1px solid var(--line); } .ab-photo figcaption { left: 12px; } }
+
+/* Who we help: white section, grey cards */
+.aud-sec { background: #fff; }
+.aud-sec .sec-head { text-align: center; margin-left: auto; margin-right: auto; }
+.aud-grid2 { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 24px; }
+.aud-card { grid-column: span 2; background: #f1f1ef; border-radius: 14px; padding: 34px 30px; text-align: center; border-top: 4px solid var(--brand); transition: transform .35s var(--ease), box-shadow .35s; }
+.aud-card:nth-child(4) { grid-column: 2 / span 2; }
+.aud-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -34px rgba(18,20,19,.45); }
+.aud-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); font-size: .85rem; margin-bottom: 18px; }
+.aud-card h3 { font-size: 1.35rem; margin: 0 0 10px; }
+.aud-card p { color: var(--muted); margin: 0 0 18px; }
+.aud-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.aud-tags a { font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; border: 1px solid rgba(18,20,19,.1); transition: background .2s, border-color .2s; }
+.aud-tags a:hover { background: var(--brand); border-color: var(--brand); }
+@media (max-width: 1000px) { .aud-grid2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .aud-card, .aud-card:nth-child(4) { grid-column: auto; } }
+@media (max-width: 600px) { .aud-grid2 { grid-template-columns: 1fr; } }
+
+/* Why ALZ on About sits on grey so it stands apart from the white section above */
+.ab-why .home-why, .ab-why .sec.home-why { background: #f1f1ef !important; }
