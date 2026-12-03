@@ -398,6 +398,15 @@ SERVICES = [
 
 # ---------------------------------------------------------------- Reviews (Google, via Trustindex)
 REVIEWS = [
+    ("Ahmet Tekeci", "Highly recommend Alz Carpentry! Professional, reliable and great attention to detail. Quality workmanship and a pleasure to deal with."),
+    ("Jodie Peel", "We’re so grateful to Ali from ALZ Carpentry for the beautiful work he did on our ceiling. He was punctual, respectful, and explained everything clearly. The repair is flawless, and he left everything tidy. It’s rare to find someone who cares this much about their work. Absolutely five stars."),
+    ("Khodar Assaad", "I had a great experience with ALZ Carpentry. The workmanship was excellent and the attention to detail really stood out. Everything was done professionally, on time, and the communication throughout the job was clear and easy. The final result looked amazing and you can tell they take pride in their work. I’d definitely recommend ALZ Carpentry to anyone looking for reliable and high-quality carpentry services."),
+    ("Hussein Zelif", "Highly recommend ALZ Carpentry. They did an amazing job on my house renovation with great attention to detail and professional workmanship. Reliable, friendly, and the final result looked perfect."),
+    ("Safar Sami", "I’m really happy with the carpentry work that was completed by ALZ Carpentry. The craftsmanship is excellent, and the attention to detail really shows in the final result. Everything was done neatly, on time, and exactly as discussed."),
+    ("Lyndon T", "Al did a great job replacing my rotted post in my house eaves. Thanks Al for the help."),
+    ("a0tv", "Top quality work, very professional and reliable. Highly recommended Ali and his team."),
+    ("Shadi Khalil", "Awesome crew. Honest, reliable and a heart of gold."),
+    ("Yusef Sarary", "Great job on my house, really happy with the results. Definitely recommend."),
     ("Naomi Soumaya", "What really stood out to me was Ali's exceptional attention to detail. Whether it was the perfect alignment of shelves, the smoothness of the finish, or the way everything was perfectly measured and installed, it was clear that he truly cares about the quality of his work. Ali was respectful of my home, always keeping the work area tidy and cleaning up thoroughly at the end of each day."),
     ("Hisham Al Souss", "I recently had an extension built by ALZ Carpentry, and I am very happy with the results. From the initial design to the final finishing touches, everything was handled professionally and efficiently."),
     ("Vimukthi Liyanaarachchi", "Superb service by Ali. The job was done perfectly. Very easy dealing with him as well. His follow-ups are amazing and he always makes sure to communicate diligently."),
