@@ -214,3 +214,14 @@
 
   var yEl = document.getElementById('year'); if (yEl) yEl.textContent = new Date().getFullYear();
 })();
+
+/* "Also servicing" view more toggle */
+document.querySelectorAll('.area-more').forEach(function (b) {
+  var list = document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    list.classList.toggle('chips-collapsed', !open);
+    b.firstChild.nodeValue = (open ? b.dataset.less : b.dataset.more) + ' ';
+  });
+});

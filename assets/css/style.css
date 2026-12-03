@@ -1675,3 +1675,10 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* Why ALZ on About sits on grey so it stands apart from the white section above */
 .ab-why .home-why, .ab-why .sec.home-why { background: #f1f1ef !important; }
 .faq-call { margin: 32px 0 24px; max-width: 460px; }
+
+/* Also servicing: show 8, expand on demand */
+.chips-collapsed .area-btn:nth-child(n+9) { display: none; }
+.area-more { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 0; font: 600 .9rem var(--sans); color: var(--brand); cursor: pointer; border-bottom: 1.5px solid currentColor; }
+.area-more svg { width: 16px; height: 16px; transition: transform .25s; }
+.area-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.area-more:hover { color: #fff; }

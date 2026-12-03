@@ -445,7 +445,9 @@ def why_section(p, title="Why choose ALZ Carpentry?"):
 
 def areas_section(p):
     areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
-    sec_areas = "".join(area_btn(a) for a in AREAS_SECONDARY + AREAS_ALSO)
+    allsec = AREAS_SECONDARY + AREAS_ALSO
+    sec_areas = "".join(area_btn(a) for a in allsec)
+    extra = len(allsec) - 8
     return f"""<section class="sec home-areas"><div class="wrap areas-grid">
   <div class="reveal">
     <span class="idx mono">Service areas</span>
@@ -455,7 +457,8 @@ def areas_section(p):
       <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
       <div class="area-chips">{areas}</div>
       <div class="area-card-head sub"><span class="mono">Also servicing</span></div>
-      <div class="area-chips light">{sec_areas}</div>
+      <div class="area-chips light chips-collapsed" id="also-areas">{sec_areas}</div>
+      <button class="area-more" type="button" aria-expanded="false" aria-controls="also-areas" data-more="View {extra} more" data-less="Show less">View {extra} more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="area-cta">
       <a class="btn btn-primary" href="{p.u('service-areas/')}">All service areas {ICON['arrow']}</a>
