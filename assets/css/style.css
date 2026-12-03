@@ -1561,3 +1561,10 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .btn.btn-secondary:has(> .i-arrow):hover > .i-arrow { color: var(--brand-ink) !important; }
 @media (prefers-reduced-motion: reduce) { .btn:has(> .i-arrow)::before, .btn:has(> .i-arrow) > .i-arrow path { transition: none; } }
 .btn-block:has(> .i-arrow) { justify-content: space-between !important; padding-left: 28px; }
+
+/* Balanced CTA size: 48px tall everywhere */
+.btn:not(.nav-quote) { min-height: 48px; padding-top: 10px; padding-bottom: 10px; }
+.btn:has(> .i-arrow) { padding-top: 7px; padding-bottom: 7px; padding-right: 7px !important; }
+.btn:has(> .i-arrow) > .i-arrow { width: 34px !important; height: 34px !important; padding: 9px !important; flex: 0 0 34px; }
+.btn:has(> .i-arrow):hover::before, .btn:has(> .i-arrow):focus-visible::before { inset: 7px 7px 7px calc(100% - 41px); border-radius: 5px; }
+.btn:not(:has(> .i-arrow)) { padding-left: 24px; padding-right: 24px; }
