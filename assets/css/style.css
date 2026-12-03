@@ -1430,3 +1430,9 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .gr-nav[disabled] { opacity: 0; pointer-events: none; }
 @media (max-width: 1100px) { .gr-prev { left: -12px; } .gr-next { right: -12px; } }
 @media (max-width: 620px) { .gr-prev { left: -8px; } .gr-next { right: -8px; } }
+/* Footer socials on yellow */
+.site-footer .socials a { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.site-footer .socials a:hover, .site-footer .socials a:last-child:hover { background: #fff; color: var(--brand-ink); border-color: #fff; transform: translateY(-3px); }
+/* Keep the back-to-top button clear of the footer's bottom line */
+.ft-bottom { padding-right: 84px; }
+@media (max-width: 960px) { .ft-bottom { padding-right: 0; padding-bottom: 84px; } }
