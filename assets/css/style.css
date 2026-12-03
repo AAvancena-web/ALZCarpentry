@@ -1303,3 +1303,10 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .ft-map-label:hover em { color: var(--timber); }
 .ft-bottom { margin-top: 40px; }
 @media (max-width: 620px) { .ft-map iframe { height: 260px; } .ft-map-label em { display: none; } }
+/* Map strip above the footer (original contact-page style) */
+.ft-map { display: none; }
+.site-map { position: relative; }
+.site-map iframe { display: block; width: 100%; height: 440px; border: 0; filter: grayscale(.6) sepia(.12); }
+.map-card-wrap { position: absolute; left: 0; right: 0; bottom: 28px; pointer-events: none; }
+.map-card-wrap .ft-map-label { position: static; display: inline-flex; pointer-events: auto; }
+@media (max-width: 620px) { .site-map iframe { height: 340px; } .map-card-wrap { bottom: 16px; } }

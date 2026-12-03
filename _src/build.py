@@ -151,6 +151,11 @@ def footer(p):
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{E(nm(s))}</a></li>' for s in PAGES)
     hours = "".join(f"<li>{d}: {h}</li>" for d, h in S["hours"])
     return f"""</main>
+<section class="map-full site-map">
+  <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=14&output=embed"></iframe>
+  <div class="wrap map-card-wrap"><a class="ft-map-label" href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener">{ICON['pin']}<span><b>ALZ Carpentry</b>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span><em>Get directions →</em></a></div>
+</section>
 <footer class="site-footer">
   <div class="wrap ft-top">
     <div class="ft-brand">
@@ -172,11 +177,6 @@ def footer(p):
       <li><a href="mailto:{S['email']}">{S['email']}</a></li>
       <li>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</li>
       {hours}</ul></div>
-  </div>
-  <div class="wrap ft-map">
-    <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=13&output=embed"></iframe>
-    <a class="ft-map-label" href="https://www.google.com/maps/search/?api=1&query=14+St+Helena+Rd,+Greensborough+VIC+3088" target="_blank" rel="noopener">{ICON['pin']}<span><b>ALZ Carpentry</b>{S['street']}, {S['suburb']} {S['state']} {S['postcode']}</span><em>Get directions →</em></a>
   </div>
   <div class="wrap ft-bottom mono">
     <span>© <span id="year">2026</span> ALZ Carpentry · ABN {S['abn']}</span>
