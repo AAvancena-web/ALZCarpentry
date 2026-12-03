@@ -655,10 +655,11 @@ def page_service(s):
     prose = service_bands(p, s)
     others = "".join(f'<a href="{svc_url(p, x)}">{E(nm(x))}</a>' for x in PAGES if x is not s)
     gal = ""
-    if s["gallery"]:
+    recent = recent_work(s)
+    if recent:
         gal = f"""<section class="sec sec-showcase"><div class="wrap">
   {sec_head("", "Recent work", E(nm(s)) + " projects", "")}
-  <div class="showcase sc3">{gallery_items(p, s['gallery'][:6], label=False)}</div>
+  <div class="showcase sc3">{gallery_items(p, recent, label=False)}</div>
   {sec_cta(p.u("projects/"), "View all projects")}</div></section>"""
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u("")}">Home</a> / <a href="{p.u("services/")}">Services</a> / <span>{E(nm(s))}</span></nav>'
     service_ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": s["name"],
@@ -677,36 +678,48 @@ def page_service(s):
           + header(p, "services") + body + footer(p, s['cta']))
 
 
+LAUNDRY_IMG = "https://images.unsplash.com/photo-1682888818612-1c18ebecf3ec?w=1600&q=80&auto=format&fit=crop"
+# One photo per body section on service pages (grouped pages use the photo inside each section).
+BAND_IMGS = {
+    "home-extensions": ["services/home-extensions.jpg", "blog/blog-home-extension.jpg", "gallery/project-27.jpg", "gallery/project-28.jpg"],
+    "house-renovations": ["services/house-renovations.jpg", "gallery/project-40.jpg", "blog/blog-fine-carpentry.jpg", "services/timber-flooring.jpg"],
+    "decks-pergolas": ["services/decks-pergolas.jpg", "gallery/project-33.jpg", "services/pergolas.jpg", "gallery/project-15.jpg"],
+    "bathroom-laundry-renovations": ["services/bathroom-laundry.jpg", LAUNDRY_IMG, "services/plastering.jpg", "blog/blog-small-bathroom.jpg"],
+    "carpentry-framing": ["gallery/project-30.jpg", "gallery/project-35.jpg", "gallery/project-39.jpg"],
+    "timber-flooring": ["services/timber-flooring.jpg", "gallery/project-33.jpg", "blog/blog-timber-flooring.jpg", "gallery/project-23.jpg"],
+}
+# "Recent work" photos per service, chosen so they don't repeat the section photos above them.
+RECENT_OVERRIDE = {"decks-pergolas": [17, 6, 13, 16, 12, 36]}
+
+
+def recent_work(s):
+    if s["slug"] in RECENT_OVERRIDE:
+        return RECENT_OVERRIDE[s["slug"]]
+    used = {f"gallery/project-{n:02d}.jpg" for n in GALLERY} & set(BAND_IMGS.get(s["slug"], []))
+    nums = [n for n in s["gallery"] if f"gallery/project-{n:02d}.jpg" not in used]
+    return nums[:6] if len(nums) >= 3 else []
+
+
 def service_bands(p, s):
-    """Each body section as a full-width band, styled like the services/about splits:
-    eyebrow + heading + content, alternating backgrounds, photo on alternate sides where one is available."""
-    shown = set(s["gallery"][:6])
-    hero = hero_bg(s["img"])
-    pool = [x for x in [s.get("img2"), s["img"]] if x and x != hero] + [f"gallery/project-{n:02d}.jpg" if isinstance(n, int) else n for n in s["gallery"] if n not in shown]
-    n = len(s["body"])
+    """Each body section as a full-width band with a photo, alternating sides and backgrounds,
+    ending with a call to action, in the same style as the services and about pages."""
+    imgs = list(BAND_IMGS.get(s["slug"], []))
+    cta = f"""<div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>"""
     out = ""
     for i, sec in enumerate(s["body"]):
         h2, blocks = sec[0], list(sec[1])
         sid = f' id="{sec[2]}"' if len(sec) > 2 else ""
-        photo = None
-        if blocks and blocks[0][0] == "img":
-            photo = blocks.pop(0)[1]
+        photo = blocks.pop(0)[1] if blocks and blocks[0][0] == "img" else (imgs[i] if i < len(imgs) else None)
         blocks = [b for b in blocks if b[0] != "img"]
-        if photo is None and i % 2 == 0 and pool:
-            photo = pool.pop(0)
+        if photo is None:
+            raise SystemExit(f"No photo for {s['slug']} section {i + 1}: add one to BAND_IMGS")
         inner = "".join(block_html(k, d) for k, d in blocks).replace("{IMG}", p.u("assets/img/"))
+        src = photo if photo.startswith("http") else p.u("assets/img/" + photo)
         alt = " svx-alt" if i % 2 else ""
-        head_html = f'<span class="idx mono">{i + 1:02d} / {n:02d}</span><h2>{E(h2)}</h2>'
-        if photo:
-            src = photo if photo.startswith("http") else p.u("assets/img/" + photo)
-            out += f"""<section class="svx svc-band{alt}"{sid}><div class="wrap svx-grid svc-band-grid{' rev' if i % 2 else ''}">
-  <div class="svx-img svc-band-img reveal"><img src="{src}" alt="{E(h2)} by ALZ Carpentry" loading="lazy"><span class="svx-num mono">{i + 1:02d}</span></div>
-  <div class="svx-body prose svc-band-body reveal">{head_html}{inner}</div>
-</div></section>"""
-        else:
-            out += f"""<section class="svx svc-band svc-band-text{alt}"{sid}><div class="wrap svc-text-grid">
-  <div class="svc-text-head reveal">{head_html}</div>
-  <div class="prose svc-band-body reveal">{inner}</div>
+        long = " svc-band-long" if len(blocks) > 3 else ""
+        out += f"""<section class="svx svc-band{alt}{long}"{sid}><div class="wrap svx-grid svc-band-grid{' rev' if i % 2 else ''}">
+  <div class="svx-img svc-band-img reveal"><img src="{src}" alt="{E(h2)} by ALZ Carpentry" loading="lazy"></div>
+  <div class="svx-body prose svc-band-body reveal"><h2>{E(h2)}</h2>{inner}{cta}</div>
 </div></section>"""
     return out
 
@@ -740,7 +753,6 @@ def page_services():
         rows += f"""<section class="svx{' svx-alt' if i % 2 else ''}" id="{x['slug']}"><div class="wrap svx-grid{' rev' if i % 2 else ''}">
   <a class="svx-img reveal" href="{svc_url(p, x)}"><img src="{p.u('assets/img/' + x['img'])}" alt="{E(nm(x))} by ALZ Carpentry" loading="lazy"><span class="svx-num mono">{i + 1:02d}</span></a>
   <div class="svx-body reveal">
-    <span class="idx mono">{i + 1:02d} / {len(PAGES):02d}</span>
     <h2>{E(nm(x))}</h2>
     <p class="svx-tag">{E(x['tagline'])}</p>
     <p class="lead">{E(x['intro'])}</p>

@@ -2014,3 +2014,24 @@ body .proj-tabs button { padding: 13px 20px; font-size: 1.02rem; }
 @media (min-width: 1200px) { body .proj-tabs { flex-wrap: nowrap; } body .proj-tabs button { flex: 1 1 auto; white-space: nowrap; padding: 13px 14px; } }
 .faq-more .btn { flex: none; white-space: nowrap; }
 @media (max-width: 620px) { body .gr-pill { flex-wrap: wrap; justify-content: center; max-width: 100%; row-gap: 4px; } body .gr-pill b, body .gr-pill .gr-sum-stars { font-size: 1rem; } body .gr-pill small { font-size: .9rem; } }
+
+/* ===== Dec 2026 round 3: spacing fixes ===== */
+.proj-sec .g-group { margin: 72px 0 24px; }
+.proj-sec .proj-tabs-wrap + .g-group { margin-top: 0; }
+.proj-tabs-label { margin-bottom: 16px; }
+.hero-inner .jump + .btn-row { margin-top: 18px; }
+.sec-grey + .ig-sec, .ab-why2 + .ig-sec { padding-top: 0; }
+/* Service page bands: CTA at the end of each section */
+.svc-band-body .ab-cta { margin-top: 32px; }
+.svc-band-body h2 { margin-top: 0; }
+main:has(> section:last-child:is(.sec-grey, .ab-why2)) + .ig-sec { padding-top: 0; }
+.svc-band-grid { align-items: center; }
+.svc-band-img { position: relative; top: 0; }
+body .home-work .filters button { font: 600 1rem var(--sans); padding: 12px 20px; background: #fff; color: var(--ink); border: 1.5px solid rgba(18,20,19,.12); border-radius: 12px; }
+body .home-work .filters button:hover { background: #fff6d6; border-color: var(--brand); color: var(--ink); }
+body .home-work .filters button.active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); box-shadow: 0 10px 22px -12px rgba(242,182,0,.9); }
+body .home-work .filters { gap: 10px; }
+.proj-sec { padding-bottom: 80px; }
+.svx-body > h2:first-child { margin-top: 0; }
+.svc-band-long .svc-band-grid { align-items: start; }
+@media (min-width: 961px) { .svc-band-long .svc-band-img { position: sticky; top: 120px; } }
