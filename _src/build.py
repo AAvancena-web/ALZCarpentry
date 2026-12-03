@@ -497,12 +497,25 @@ def side_services(p, cur=None):
 <a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>"""
 
 
+# Full-width banners need large, sharp photos (1400px+). Smaller images are swapped for a sharp one.
+HERO_HI = {"home/hero.jpg", "home/kitchen.jpg", "home/section.jpg", "services/building-restructuring.jpg", "services/timber-restoration.jpg"}
+HERO_MAP = {"gallery/project-36.jpg": "services/building-restructuring.jpg", "services/house-renovations.jpg": "home/kitchen.jpg",
+            "services/bathroom-laundry.jpg": "home/section.jpg", "services/decks-pergolas.jpg": "services/timber-restoration.jpg",
+            "gallery/project-39.jpg": "home/hero.jpg", "services/timber-flooring.jpg": "home/section.jpg",
+            "services/weatherboards-fascia.jpg": "services/timber-restoration.jpg"}
+
+
+def hero_bg(img):
+    return img if img in HERO_HI else HERO_MAP.get(img, "home/section.jpg")
+
+
 def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a free quote", btns=None, rating=True):
     if btns is None:
         btns = f"""<div class="btn-row">
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-secondary btn-lg" href="{p.u('projects/')}">Our projects {ICON['arrow']}</a>
       </div>"""
+    img = hero_bg(img)
     return f"""<section class="hero hero-home hero-inner">
   <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/' + img)}" alt="" fetchpriority="high"></div>
   <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -543,7 +556,7 @@ def page_home():
     tabs = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
     body = f"""
 <section class="hero hero-home">
-  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/services/home-extensions.jpg')}" alt="" fetchpriority="high"></div>
+  <div class="hero-bgimg" aria-hidden="true"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="" fetchpriority="high"></div>
   <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -663,7 +676,7 @@ def page_service(s):
 
 
 # ---------------------------------------------------------------- other pages
-def page_hero(p, crumb, title, lead, buttons=True, img="services/home-extensions.jpg", form=True, reviews=True, extra="", btns=None, rating=True):
+def page_hero(p, crumb, title, lead, buttons=True, img="services/house-renovations.jpg", form=True, reviews=True, extra="", btns=None, rating=True):
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <span>{crumb}</span></nav>'
     if form:
         return form_hero(p, crumbs, title, lead, img, extra=extra, btns=btns, rating=rating) + ("\n" + intro_strip(p) if reviews else "")
@@ -697,7 +710,7 @@ def page_services():
     <div class="btn-row ab-cta"><a class="btn btn-primary" href="{svc_url(p, x)}">Explore {E(nm(x)).lower()} {ICON['arrow']}</a><a class="ab-call" href="#quote">Get a free quote →</a></div>
   </div>
 </div></section>"""
-    body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="services/house-renovations.jpg") + f"""
+    body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="home/hero.jpg") + f"""
 {rows}
 {how_section(p)}
 {why_section(p, photo_right=len(PAGES) % 2 == 1)}
@@ -739,14 +752,14 @@ def page_about():
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vicons = ["hammer", "clock", "shield", "award"]
     vals_html = "".join(f'<div class="val-item"><span class="val-ico">{ICON[vicons[i]]}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(vals))
-    aud_imgs = ["services/house-renovations.jpg", "services/home-extensions.jpg", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
+    aud_imgs = ["services/house-renovations.jpg", "gallery/project-36.jpg", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
     aud_svc = [SVC[next(k for k in ks if k in SVC)] for _, _, ks in AUDIENCES]
     aud = "".join(f'''<a class="aud-panel" href="{svc_url(p, aud_svc[i])}"><img src="{p.u('assets/img/' + aud_imgs[i])}" alt="" loading="lazy">
 <span class="aud-panel-in"><span class="aud-panel-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><span class="aud-panel-desc">{E(t)}</span>
 <span class="aud-panel-go">Explore {E(nm(aud_svc[i]))} {ICON['arrow']}</span></span></a>''' for i, (w, t, ks) in enumerate(AUDIENCES))
     stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="services/house-renovations.jpg") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="services/building-restructuring.jpg") + f"""
 <section class="sec ab-story"><div class="wrap split">
   {framed_photo(p.u('assets/img/home/kitchen.jpg'), "Kitchen renovation with timber joinery", S['years'], "Years of<br>experience")}
   <div class="reveal">
