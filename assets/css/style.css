@@ -1165,3 +1165,11 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .final .final-form .btn.btn-primary:hover { background: #ffd23f; color: var(--brand-ink); border-color: #ffd23f; box-shadow: 0 16px 30px -14px rgba(255,198,26,.7); }
 .final .final-form .btn.btn-primary .i-arrow { background: var(--brand-ink); color: var(--brand); }
 .site-footer::before { top: 0; }
+/* Bigger, bolder menu */
+@media (min-width: 961px) {
+  .nav > a, .nav .dd > button { font-size: 1.08rem; font-weight: 600; letter-spacing: -.005em; padding: 10px 15px; }
+  .nav .dd > button svg { width: 13px; height: 13px; }
+  .hdr-phone { font-size: 1.05rem; font-weight: 700; }
+}
+@media (min-width: 961px) and (max-width: 1280px) { .nav > a, .nav .dd > button { font-size: 1rem; padding: 10px 10px; } }
+@media (min-width: 1281px) { .nav > a, .nav .dd > button { font-size: 1.15rem; font-weight: 700; } }
