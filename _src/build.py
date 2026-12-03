@@ -308,6 +308,7 @@ def page_home():
         <span class="hb hb-years"><b>{S['years']}</b><span>Years of<br>Experience</span></span>
         <span class="hb">{ICON['award']}<span>Quality Workmanship <i>|</i> Quality Service</span></span>
       </div>
+      <p class="hero-kicker">Home Extension Services Melbourne <span>|</span> Alz Carpentry</p>
       <h1>Transform Your Home with Our <em>Home Extension Services</em> in Melbourne</h1>
       <p class="hero-sub">Alz Carpentry offers a full range of specialised home improvement services, each delivered with craftsmanship and precision.</p>
       <div class="btn-row">
