@@ -302,7 +302,7 @@ SERVICES = [
     {
         "slug": "plastering", "name": "Plastering",
         "short": "New plaster, patching and decorative finishes for walls and ceilings.",
-        "img": "gallery/project-14.jpg",
+        "img": "https://images.unsplash.com/photo-1733431772808-82d878e59000?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Plastering Services Melbourne | Repairs & New Plaster | ALZ Carpentry",
         "meta_desc": "Plaster repairs, new installations and decorative finishes for walls and ceilings across Melbourne. Smooth, durable results. Free quotes.",
         "tagline": "Transforming spaces, one coat at a time",

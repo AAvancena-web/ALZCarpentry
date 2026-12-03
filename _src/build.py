@@ -679,17 +679,18 @@ def page_service(s):
 
 
 LAUNDRY_IMG = "https://images.unsplash.com/photo-1682888818612-1c18ebecf3ec?w=1600&q=80&auto=format&fit=crop"
+BATHROOM_IMG = "https://images.unsplash.com/photo-1661107259637-4e1c55462428?w=1600&q=80&auto=format&fit=crop"
 # One photo per body section on service pages (grouped pages use the photo inside each section).
 BAND_IMGS = {
-    "home-extensions": ["services/home-extensions.jpg", "blog/blog-home-extension.jpg", "gallery/project-27.jpg", "gallery/project-28.jpg"],
+    "home-extensions": ["services/home-extensions.jpg", "blog/blog-home-extension.jpg", "services/building-restructuring.jpg", "gallery/project-36.jpg"],
     "house-renovations": ["services/house-renovations.jpg", "gallery/project-40.jpg", "blog/blog-fine-carpentry.jpg", "services/timber-flooring.jpg"],
-    "decks-pergolas": ["services/decks-pergolas.jpg", "gallery/project-33.jpg", "services/pergolas.jpg", "gallery/project-15.jpg"],
-    "bathroom-laundry-renovations": ["services/bathroom-laundry.jpg", LAUNDRY_IMG, "services/plastering.jpg", "blog/blog-small-bathroom.jpg"],
-    "carpentry-framing": ["gallery/project-30.jpg", "gallery/project-35.jpg", "gallery/project-39.jpg"],
-    "timber-flooring": ["services/timber-flooring.jpg", "gallery/project-33.jpg", "blog/blog-timber-flooring.jpg", "gallery/project-23.jpg"],
+    "decks-pergolas": ["services/decks-pergolas.jpg", "gallery/project-33.jpg", "services/pergolas.jpg", "gallery/project-36.jpg"],
+    "bathroom-laundry-renovations": ["services/bathroom-laundry.jpg", LAUNDRY_IMG, BATHROOM_IMG, "blog/blog-small-bathroom.jpg"],
+    "carpentry-framing": ["services/building-restructuring.jpg", "gallery/project-35.jpg", "gallery/project-39.jpg"],
+    "timber-flooring": ["services/timber-flooring.jpg", "gallery/project-33.jpg", "blog/blog-timber-flooring.jpg", "services/house-renovations.jpg"],
 }
 # "Recent work" photos per service, chosen so they don't repeat the section photos above them.
-RECENT_OVERRIDE = {"decks-pergolas": [17, 6, 13, 16, 12, 36]}
+RECENT_OVERRIDE = {"decks-pergolas": [17, 6, 13, 16, 12, 15]}
 
 
 def recent_work(s):
