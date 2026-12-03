@@ -1696,3 +1696,22 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 @media (max-width: 760px) { .aud-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .aud-grid2 { grid-template-columns: 1fr; } }
 .aud-card h3 { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
+
+/* About: image-then-content splits */
+.ab-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(48px, 6vw, 110px); align-items: center; }
+.ab-split .ab-photo img { aspect-ratio: 4/4.4; }
+.values-sec .ab-split > div, .ab-why2 .ab-split > div { text-align: left; }
+.val-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 30px; margin-top: 30px; }
+.val-item { display: flex; gap: 16px; align-items: flex-start; }
+.val-item .val-ico { width: 52px; height: 52px; margin: 0; flex: none; }
+.val-item .val-ico svg { width: 22px; height: 22px; }
+.val-item h3 { font-size: 1.2rem; margin: 2px 0 6px; }
+.val-item p { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.6; }
+.ab-why2 { background: #f1f1ef; }
+.ab-why-list { display: grid; gap: 0; margin-top: 26px; border-top: 1px solid var(--line); }
+.ab-why-item { display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ab-why-item .aud-num { margin: 0; flex: none; }
+.ab-why-item h3 { font-size: 1.15rem; margin: 2px 0 4px; }
+.ab-why-item p { margin: 0; color: var(--muted); font-size: .96rem; }
+@media (max-width: 960px) { .ab-split { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .val-list { grid-template-columns: 1fr; } }

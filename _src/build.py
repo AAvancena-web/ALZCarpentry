@@ -430,16 +430,22 @@ def write(path, content):
 
 
 
-def why_section(p, title="Why choose ALZ Carpentry?"):
-    return f"""<section class="sec home-why"><div class="wrap why-grid">
-  <div class="why-intro reveal">
-    <span class="idx mono">Why ALZ</span>
-    <h2>{title}</h2>
+def why_section(p, title="Why choose ALZ Carpentry?", img="gallery/project-35.jpg", cls="sec home-why"):
+    items = [
+        (f"{S['years']} years' experience", f"Ali has built and renovated homes across Melbourne's north and north-east for {S['years']} years, and visits every site himself."),
+        ("Workmanship you can see", "Square cuts, clean joins and finishes you'll notice every day, done properly the first time."),
+        ("Clear communication", "One point of contact, fixed written quotes, honest timelines and calls that get returned."),
+        ("Licensed, insured &amp; guaranteed", "Fully insured on every job and backed by our workmanship warranty."),
+    ]
+    why_html = "".join(f'<div class="ab-why-item"><span class="aud-num mono">{i + 1:02d}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(items))
+    return f"""<section class="{cls} why-split"><div class="wrap split ab-split">
+  {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", S['review_count'], "Five-star<br>Google reviews")}
+  <div class="reveal">
+    <span class="idx mono">Why ALZ</span><h2>{title}</h2>
     <p class="lead">Hiring a builder shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
-    <figure class="why-photo"><img src="{p.u('assets/img/gallery/project-35.jpg')}" alt="ALZ Carpentry on site" loading="lazy"><figcaption class="mono">On site · Melbourne north-east</figcaption></figure>
-    <div class="why-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a></div>
+    <div class="ab-why-list">{why_html}</div>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>
   </div>
-  <div class="why-list">{why_items()}</div>
 </div></section>"""
 
 
@@ -681,7 +687,7 @@ def page_services():
   {sec_head("", "Services", "What we build", "Every service, one team. We handle the whole job, from first measure to final clean-up.")}
   <div class="svc-grid12">{home_service_cards(p)}</div>
 </div></section>
-{why_section(p)}
+{why_section(p, cls="sec ab-why2")}
 {how_section(p)}
 """
     write(p.path, head(p, "Our Services | Carpentry, Extensions & Renovations Melbourne | ALZ Carpentry",
@@ -709,6 +715,10 @@ def page_gallery():
                        "projects/") + header(p, "projects") + body + footer(p, "Like what you see?"))
 
 
+def framed_photo(src, alt, big, small, cls=""):
+    return f'<figure class="ab-photo reveal {cls}"><img src="{src}" alt="{alt}" loading="lazy"><figcaption><b>{big}</b><span>{small}</span></figcaption></figure>'
+
+
 def page_about():
     p = Page("about-us/index.html", 1)
     vals = [("Craftsmanship", "Accurate measurements, square cuts and clean finishes, because the details are what you notice every day."),
@@ -716,15 +726,14 @@ def page_about():
             ("Honesty", "Upfront pricing and straight advice, even if that means telling you what you don't need."),
             ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
     vicons = ["hammer", "clock", "shield", "award"]
-    vals_html = "".join(f'<div class="val-card reveal"><span class="val-ico">{ICON[vicons[i]]}<i>{i + 1:02d}</i></span><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(vals))
+    vals_html = "".join(f'<div class="val-item"><span class="val-ico">{ICON[vicons[i]]}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(vals))
     aud = "".join(f'''<div class="aud-card reveal"><span class="aud-num mono">{i + 1:02d}</span><h3>{E(w)}</h3><p>{E(t)}</p>
 <div class="aud-tags">{"".join(f'<a href="{svc_url(p, SVC[k])}">{E(nm(SVC[k]))}</a>' for k in ks if k in SVC)}</div></div>''' for i, (w, t, ks) in enumerate(AUDIENCES))
     stats = [(f"{S['years']}+", "Years building homes"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/kitchen.jpg") + f"""
+    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience building better homes across Melbourne's north and north-east.", img="home/section.jpg") + f"""
 <section class="sec ab-story"><div class="wrap split">
-  <figure class="ab-photo reveal"><img src="{p.u('assets/img/home/kitchen.jpg')}" alt="Kitchen renovation with timber joinery" loading="lazy">
-    <figcaption><b>{S['years']}</b><span>Years of<br>experience</span></figcaption></figure>
+  {framed_photo(p.u('assets/img/home/kitchen.jpg'), "Kitchen renovation with timber joinery", S['years'], "Years of<br>experience")}
   <div class="reveal">
     <span class="idx mono">Our story</span><h2>From decks to full renovations</h2>
     <p class="lead">Ali started ALZ with decks and general carpentry and has grown it into a full renovation team.</p>
@@ -735,17 +744,21 @@ def page_about():
   </div>
 </div></section>
 {how_section(p)}
-<section class="sec values-sec"><div class="wrap">
-  {sec_head("", "Values", "What we stand for", "Four simple rules we hold ourselves to on every job.", center=True)}
-  <div class="val-grid">{vals_html}</div>
-  {sec_cta(p.u("projects/"), "See our work")}
+<section class="sec values-sec"><div class="wrap split ab-split">
+  {framed_photo(p.u('assets/img/home/hero.jpg'), "Timber framing by ALZ Carpentry", "100%", "Licensed &amp;<br>fully insured")}
+  <div class="reveal">
+    <span class="idx mono">Values</span><h2>What we stand for</h2>
+    <p class="lead">Four simple rules we hold ourselves to on every job.</p>
+    <div class="val-list">{vals_html}</div>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="{p.u('projects/')}">See our work {ICON['arrow']}</a></div>
+  </div>
 </div></section>
 <section class="sec aud-sec"><div class="wrap">
   {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
   <div class="aud-grid2">{aud}</div>
   {sec_cta(p.u("services/"), "Explore our services")}
 </div></section>
-<div class="ab-why">{why_section(p)}</div>"""
+{why_section(p, img="home/facebook-project-1.jpg", cls="sec ab-why2")}"""
     write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
                        "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
