@@ -983,3 +983,52 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 .cinfo li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
 .cinfo li:hover { transform: translateY(-3px); }
 @media (max-width: 520px) { .cinfo { grid-template-columns: 1fr; } .cinfo li { flex-direction: row; align-items: center; } }
+
+/* =====================================================================
+   Unified CTA system
+   Primary  = ALZ yellow, black text, arrow in a black circle
+   Secondary = solid white, fine border, same arrow circle
+   ===================================================================== */
+.btn { gap: 14px; padding: 15px 28px; border-radius: 100px; font-weight: 700; letter-spacing: .07em; box-shadow: 0 10px 24px -16px rgba(18,20,19,.55); transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease), box-shadow .3s var(--ease); }
+.btn:has(> .i-arrow) { padding-right: 8px; }
+.btn > .i-arrow { width: 36px; height: 36px; padding: 9px; margin: -6px 0; border-radius: 50%; background: var(--brand-ink); color: var(--brand); flex: none; transition: transform .4s var(--ease), background .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover > .i-arrow { transform: translateX(3px) rotate(-30deg); }
+.btn > svg:first-child:not(.i-arrow) { width: 18px; height: 18px; }
+.btn-lg { padding: 17px 30px; font-size: .98rem; }
+.btn-lg:has(> .i-arrow) { padding-right: 9px; }
+.btn-lg > .i-arrow { width: 40px; height: 40px; padding: 10px; }
+.btn-sm { padding: 11px 20px; font-size: .82rem; box-shadow: none; }
+
+/* Primary (every context) */
+.btn.btn-primary, .btn.btn-brand,
+.site-header .btn-primary, .hero .btn-primary, .page-hero .btn-primary, .hero-form .btn-primary,
+.final .quote-card .btn-primary, .how .sec-cta .btn {
+  background: var(--brand); color: var(--brand-ink); border-color: var(--brand);
+}
+.btn.btn-primary:hover, .btn.btn-brand:hover,
+.site-header .btn-primary:hover, .hero .btn-primary:hover, .page-hero .btn-primary:hover, .hero-form .btn-primary:hover,
+.final .quote-card .btn-primary:hover, .how .sec-cta .btn:hover {
+  background: #ffd23f; color: var(--brand-ink); border-color: #ffd23f; box-shadow: 0 16px 30px -14px rgba(255,198,26,.7);
+}
+
+/* Secondary (every context) */
+.btn.btn-outline, .btn.btn-light, .btn.btn-ghost-light,
+.hero .btn-outline, .page-hero .btn-outline {
+  background: var(--white); color: var(--brand-ink); border: 1.5px solid rgba(18,20,19,.14);
+}
+.btn.btn-outline:hover, .btn.btn-light:hover, .btn.btn-ghost-light:hover,
+.hero .btn-outline:hover, .page-hero .btn-outline:hover {
+  background: var(--white); color: var(--brand-ink); border-color: var(--brand-ink); box-shadow: 0 16px 30px -16px rgba(18,20,19,.5);
+}
+.btn.btn-outline > svg:first-child:not(.i-arrow), .btn.btn-light > svg:first-child:not(.i-arrow), .btn.btn-ghost-light > svg:first-child:not(.i-arrow) { color: var(--brand-ink); }
+
+/* Yellow quote section: primary buttons sit inside the white form card, so they stay yellow */
+.final .btn.btn-primary:not(.btn-block) { background: var(--brand-ink); color: var(--brand); border-color: var(--brand-ink); }
+.final .btn.btn-primary:not(.btn-block) > .i-arrow { background: var(--brand); color: var(--brand-ink); }
+.btn-block { justify-content: space-between; padding-left: 28px; }
+.btn-block:has(> .i-arrow) { padding-right: 9px; }
+
+/* Text links used as CTAs */
+.link-arrow svg { transition: transform .3s var(--ease); }
+.link-arrow:hover svg { transform: translateX(4px); }
