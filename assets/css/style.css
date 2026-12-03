@@ -1452,3 +1452,30 @@ details p { color: var(--muted); padding: 0 48px 24px 0; margin: 0; animation: f
 /* CTAs: slightly rounded corners */
 .btn, .btn-sm, .btn-lg, .btn-block, .nav > a.nav-quote { border-radius: 8px; }
 .btn > .i-arrow { border-radius: 6px; }
+
+/* =====================================================================
+   Button hierarchy
+   Primary   = solid ALZ yellow, 8px corners (Get a Quote, Call, Request my free quote…)
+   Secondary = outlined rectangle, same 8px corners (Our services, View all…)
+   Filters   = full pills, so they never look like buttons
+   Inputs    = 6px corners
+   ===================================================================== */
+.btn.btn-secondary { background: var(--white); color: var(--brand-ink); border: 1.5px solid var(--brand-ink); box-shadow: none; }
+.btn.btn-secondary .i-arrow { background: transparent; color: var(--brand-ink); border: 1.5px solid var(--brand-ink); padding: 7.5px; }
+.btn.btn-secondary:hover { background: var(--brand-ink); color: #fff; border-color: var(--brand-ink); box-shadow: 0 14px 28px -16px rgba(18,20,19,.5); }
+.btn.btn-secondary:hover .i-arrow { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+/* on dark backgrounds */
+.hero .btn.btn-secondary, .page-hero .btn.btn-secondary, .how .btn.btn-secondary, .cta-band .btn.btn-secondary, .sec-showcase .btn.btn-secondary { background: var(--brand-ink); color: #fff; border-color: rgba(255,255,255,.55); }
+.hero .btn.btn-secondary .i-arrow, .page-hero .btn.btn-secondary .i-arrow, .how .btn.btn-secondary .i-arrow, .cta-band .btn.btn-secondary .i-arrow, .sec-showcase .btn.btn-secondary .i-arrow { color: #fff; border-color: rgba(255,255,255,.55); }
+.hero .btn.btn-secondary:hover, .page-hero .btn.btn-secondary:hover, .how .btn.btn-secondary:hover, .cta-band .btn.btn-secondary:hover, .sec-showcase .btn.btn-secondary:hover { background: #fff; color: var(--brand-ink); border-color: #fff; }
+.hero .btn.btn-secondary:hover .i-arrow, .page-hero .btn.btn-secondary:hover .i-arrow { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+/* existing outline/light buttons follow the secondary style */
+.btn.btn-outline, .btn.btn-light, .btn.btn-ghost-light { background: var(--white); color: var(--brand-ink); border: 1.5px solid var(--brand-ink); }
+.hero .btn.btn-outline, .page-hero .btn.btn-outline, .cta-band .btn.btn-ghost-light { background: var(--brand-ink); color: #fff; border-color: rgba(255,255,255,.55); }
+.hero .btn.btn-outline > svg, .page-hero .btn.btn-outline > svg, .cta-band .btn.btn-ghost-light > svg { color: #fff; }
+.hero .btn.btn-outline:hover, .page-hero .btn.btn-outline:hover, .cta-band .btn.btn-ghost-light:hover { background: #fff; color: var(--brand-ink); border-color: #fff; }
+.hero .btn.btn-outline:hover > svg, .page-hero .btn.btn-outline:hover > svg, .cta-band .btn.btn-ghost-light:hover > svg { color: var(--brand-ink); }
+/* filter + suburb chips stay pills */
+.filters button, .area-btn, .jump a, .svc-more a, .area-chips span { border-radius: 999px; }
+/* form fields: 6px */
+.field input, .field select, .field textarea { border-radius: 6px; }
