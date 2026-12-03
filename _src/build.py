@@ -132,6 +132,7 @@ def header(p, active=""):
     {nav('projects/', 'Projects', 'projects')}
     {nav('service-areas/', 'Areas', 'areas')}
     {nav('faqs/', 'FAQs', 'faqs')}
+    {nav('contact/', 'Contact', 'contact')}
     <a class="nav-quote" href="{p.u('contact/')}">Get a Quote</a>
   </nav>
   <div class="hdr-cta">
