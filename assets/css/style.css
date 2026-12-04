@@ -2117,3 +2117,82 @@ body .home-work .filters { gap: 10px; }
   .final-copy > * { max-width: 100%; }
   .final-copy .fq-contact, .final-copy .contact-rows { width: 100%; }
 }
+
+/* ===== Dec 2026 round 8 ===== */
+/* Hamburger -> X */
+.menu-toggle { width: 44px; height: 44px; padding: 10px; position: relative; }
+.mt-bars { position: relative; display: block; width: 24px; height: 18px; }
+.mt-bars i { position: absolute; left: 0; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease), opacity .2s, top .3s var(--ease); }
+.mt-bars i:nth-child(1) { top: 0; } .mt-bars i:nth-child(2) { top: 7.75px; } .mt-bars i:nth-child(3) { top: 15.5px; }
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(1) { top: 7.75px; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .mt-bars i:nth-child(3) { top: 7.75px; transform: rotate(-45deg); }
+
+/* Floating "Call now" button (replaces the two-button bottom bar) */
+.mobile-bar { display: none !important; }
+.call-float { display: none; }
+@media (max-width: 960px) {
+  body { padding-bottom: 0 !important; }
+  .call-float { display: inline-flex; align-items: center; gap: 10px; position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 95;
+    background: var(--brand); color: var(--brand-ink); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .95rem; text-decoration: none;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 16px 34px -12px rgba(0,0,0,.55), 0 0 0 4px rgba(255,198,26,.25); white-space: nowrap; }
+  .call-float svg { width: 20px; height: 20px; }
+  .call-float:active { transform: translateX(-50%) scale(.97); }
+  body.menu-open .call-float { display: none; }
+  .to-top { bottom: 18px !important; }
+}
+
+/* Reviews: "Read more reviews" reveals more on the page */
+.gr-load { cursor: pointer; border: 0; }
+.gr-off { display: none !important; }
+@media (min-width: 761px) { .gr-carousel:not(.gr-expanded) .gr-off { display: flex !important; } }
+.gr-carousel.gr-expanded, .reviews-sec .gr-carousel.gr-expanded { padding: 0 !important; }
+.gr-carousel.gr-expanded .gr-nav { display: none !important; }
+.gr-carousel.gr-expanded .gr-track { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+@media (max-width: 1100px) { .gr-carousel.gr-expanded .gr-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Trust strip: one item per row on phones */
+@media (max-width: 620px) {
+  .trustbar .tb-grid, .trust-tiles .tt-row { grid-template-columns: 1fr !important; }
+  .trustbar .tb-item, .trustbar .tb-item:first-child, .trustbar .tb-item:nth-child(4), .trust-tiles .tt { grid-column: auto !important; border-left: 0 !important; border-top: 1px solid var(--line); }
+  .trustbar .tb-item:first-child, .trust-tiles .tt:first-child { border-top: 0; }
+  .trust-tiles .tt { justify-content: center; }
+}
+
+@media (max-width: 760px) {
+  /* Reviews: stacked list of 4, centred text */
+  .gr-carousel, .reviews-sec .gr-carousel { padding: 0 !important; }
+  .gr-nav { display: none !important; }
+  .gr-track { grid-auto-flow: row !important; grid-template-columns: 1fr !important; grid-auto-columns: auto !important; overflow: visible !important; gap: 16px !important; }
+  .gr { text-align: center; align-items: center; }
+  .gr .gr-stars, .gr header { justify-content: center; }
+  .gr header { width: 100%; }
+  .gr-who { text-align: left; }
+  /* How it works: plain stacked steps, no timeline animation */
+  .how-line, .how-ico { display: none !important; }
+  .how-step, .how-step.done, .how-step.active { flex-direction: column; align-items: stretch; text-align: center; }
+  .how-step .how-card, .how-step.active .how-card { transform: none !important; background: #fff; box-shadow: none; }
+  .how-step.active .how-card .mono { color: var(--timber); }
+  .how-step.active .how-card h3, .how-step.active .how-card p { color: inherit; }
+  .how-step .how-card h3 { color: var(--ink); }
+  .how-step .how-card p { color: var(--ink-2); }
+  /* CTA boxes centred */
+  .faq-more, .post-cta, .side-call, .sec-cta, .final-cta { flex-direction: column; align-items: center !important; text-align: center; }
+  .faq-more .btn, .post-cta .btn { margin-inline: auto; }
+  /* Footer centred */
+  .site-footer .ft-top, .site-footer .ft-top > div, .ft-bottom { text-align: center; }
+  .ft-top img { margin-inline: auto; }
+  .ft-badges li, .socials, .ft-links a, .ft-bottom { justify-content: center; }
+  .ft-badges { justify-items: center; }
+  .ft-links a .ft-chev { display: none; }
+  .ft-contact { justify-items: center; }
+  .ft-contact a, .ft-contact li > div { justify-content: center; text-align: left; }
+  .ft-bottom { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .ft-links a:hover { transform: none; }
+}
+/* FAQ answers use the full width */
+details p, .faq-block details p { padding-right: 0 !important; max-width: none !important; }
+@media (max-width: 760px) {
+  .gr-carousel .gr-nav, .gr-carousel .gr-nav:disabled { display: none !important; }
+  .gr .gr-more { align-self: center; }
+}

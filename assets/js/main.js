@@ -8,6 +8,8 @@
   if (toggle && nav) toggle.addEventListener('click', function () {
     var open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('menu-open', open);
   });
 
   // Services dropdown
@@ -78,7 +80,7 @@
       hsteps.forEach(function (s, i) { s.classList.toggle('done', i <= k); s.classList.toggle('active', i === k); });
       if (line) line.style.setProperty('--prog', n > 1 ? Math.max(0, k) / (n - 1) : 1);
     }
-    if (reduce) { setStep(n - 1); hsteps.forEach(function (s) { s.classList.remove('active'); }); }
+    if (reduce || window.innerWidth <= 760) { setStep(n - 1); hsteps.forEach(function (s) { s.classList.remove('active'); }); }
     else {
       var k = -1, timer = null, hovering = false;
       function tick() {
@@ -115,6 +117,25 @@
       });
     });
   }
+
+  // Reviews: show a few, "Read more reviews" reveals 4 more each time (desktop switches the carousel to a grid)
+  document.querySelectorAll('.reviews-sec, .reviews-all').forEach(function (sec) {
+    var cards = Array.prototype.slice.call(sec.querySelectorAll('.gr')), btn = sec.querySelector('.gr-load'), car = sec.querySelector('.gr-carousel');
+    if (!btn) return;
+    var shown = parseInt(sec.getAttribute('data-initial') || '4', 10);
+    function apply() {
+      cards.forEach(function (c, i) { c.classList.toggle('gr-off', i >= shown); });
+      btn.hidden = shown >= cards.length;
+      if (btn.parentNode) btn.parentNode.hidden = btn.hidden;
+    }
+    btn.addEventListener('click', function () {
+      if (car) car.classList.add('gr-expanded');
+      var first = cards[shown]; shown += 4; apply();
+      if (first) { first.classList.add('in', 'visible', 'is-in'); }
+      cards.forEach(function (c) { c.classList.add('in', 'visible', 'is-in'); });
+    });
+    apply();
+  });
 
   // Reviews carousel arrows
   document.querySelectorAll('.gr-carousel').forEach(function (c) {
