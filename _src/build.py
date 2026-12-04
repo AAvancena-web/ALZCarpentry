@@ -301,7 +301,7 @@ def gallery_items(p, nums, label=True):
     for n in nums:
         cat, alt = GALLERY[n]
         src = p.u(f"assets/img/gallery/project-{n:02d}.jpg")
-        tag = f'<span class="g-tag">{E(GALLERY_CATS[cat])}</span>' if label else ""
+        tag = ""  # no category label over the photos
         out.append(f'<a href="{src}" data-cat="{cat}"><img src="{src}" alt="{E(alt)}" loading="lazy" width="500" height="500">{tag}</a>')
     return "".join(out)
 
