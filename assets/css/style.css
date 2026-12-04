@@ -2049,3 +2049,15 @@ body .home-work .filters { gap: 10px; }
 @media (min-width: 961px) { .svc-band-long .svc-band-img.ab-photo { position: sticky; top: 120px; } }
 @media (max-width: 960px) { .svx-grid.rev > .ab-photo { order: 0; } }
 @media (max-width: 620px) { .ab-photo { margin: 0 18px 22px 0; } .ab-photo::before { inset: 18px -18px -18px 18px; } .ab-photo figcaption { padding: 12px 16px; bottom: 24px; } .ab-photo figcaption b { font-size: 2rem; } .ab-photo figcaption b svg { width: 30px; height: 30px; } }
+
+/* ===== Dec 2026 round 6 ===== */
+/* FAQ: "View all FAQs" sits under the questions */
+.faq-right .faq-btn { margin-top: 32px; }
+/* Hero: Google badge in the "Excellent on Google" style */
+.hero .hero-g { margin-top: 30px; color: #fff; }
+.hero .hero-g > svg { width: 52px; height: 52px; padding: 11px; background: #fff; border: 0; }
+.hero .hero-g .stars { font-size: 1.15rem; }
+.hero .hero-g b { font-size: 1.15rem; color: #fff; }
+.hero .hero-g small { font-size: .98rem; color: #c9c4bb; }
+.hero .hero-g:hover b { color: var(--brand); }
+@media (max-width: 620px) { .hero .hero-g { gap: 12px; } .hero .hero-g > svg { width: 44px; height: 44px; padding: 9px; } .hero .hero-g .stars { font-size: .95rem; letter-spacing: 0; } .hero .hero-g b { font-size: 1rem; white-space: nowrap; } .hero .hero-g small { font-size: .88rem; } }

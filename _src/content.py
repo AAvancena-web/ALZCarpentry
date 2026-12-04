@@ -161,7 +161,7 @@ SERVICES = [
     {
         "slug": "carpentry-framing", "name": "Carpentry & Framing",
         "short": "Framing, lock-up, fixing and carports by licensed carpenters.",
-        "img": "gallery/project-39.jpg",
+        "img": "https://images.unsplash.com/photo-1676802037786-3697d60497ae?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Carpenters Melbourne | Framing, Lock-Up, Fixing & Carports | ALZ Carpentry",
         "meta_desc": "Licensed carpenters in Greensborough for framing, lock-up, fix-out and carports across Melbourne's north and north-east. Free quotes: 0403 302 608.",
         "tagline": "The structure everything else depends on",
@@ -242,7 +242,7 @@ SERVICES = [
     {
         "slug": "timber-restoration", "name": "Timber Restoration",
         "short": "Repairs and refinishing for weathered or rotting timber.",
-        "img": "services/timber-restoration.jpg",
+        "img": "https://images.unsplash.com/photo-1788399629860-042a6c4a0ff6?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Timber Restoration Melbourne | Rot Repairs & Refinishing | ALZ Carpentry",
         "meta_desc": "Timber rot repairs, restoration and refinishing for weatherboards, fascias, windows, fences and cladding across Melbourne. Free quotes.",
         "tagline": "Restore timber's natural beauty",
@@ -272,7 +272,7 @@ SERVICES = [
     {
         "slug": "doors-windows", "name": "Doors & Windows Replacement", "nav": "Doors & Windows",
         "short": "Energy-efficient replacements, including for heritage homes.",
-        "img": "gallery/project-40.jpg",
+        "img": "https://images.unsplash.com/photo-1506636366880-b083d2cb2f34?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Doors & Windows Replacement Melbourne | ALZ Carpentry",
         "meta_desc": "Energy-efficient door and window replacement across Melbourne, including heritage homes. Precise installation by licensed carpenters. Free quotes.",
         "tagline": "Warmer, quieter, more secure",
@@ -326,7 +326,7 @@ SERVICES = [
     {
         "slug": "painting", "name": "Painting",
         "short": "Interior and exterior painting for homes and businesses.",
-        "img": "services/painting.jpg",
+        "img": "https://images.unsplash.com/photo-1511822148790-e7b58ba14c72?w=1600&q=80&auto=format&fit=crop",
         "meta_title": "Painters Melbourne | Interior & Exterior Painting | ALZ Carpentry",
         "meta_desc": "Local Melbourne painters for interior and exterior residential and commercial painting. Thorough prep, quality paints, tidy finish. Free quotes.",
         "tagline": "Your trusted choice for painting excellence",
