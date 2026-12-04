@@ -2204,3 +2204,9 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
 .gr-load { background: none; border: 0; padding: 4px 2px; font: 700 1.05rem var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 7px; cursor: pointer; text-transform: none; letter-spacing: 0; box-shadow: none; }
 .gr-load:hover { color: var(--timber); }
 .gr-foot { margin-top: 36px; text-align: center; }
+/* Mobile header: phone icon on a yellow circle */
+@media (max-width: 960px) {
+  .hdr-cta .hdr-phone { width: 42px; height: 42px; border-radius: 50%; background: var(--brand); color: var(--brand-ink) !important; display: grid; place-content: center; padding: 0; margin-right: 6px; }
+  .hdr-cta .hdr-phone svg { width: 20px; height: 20px; color: var(--brand-ink); stroke: currentColor; }
+  .hdr-cta .hdr-phone span { display: none; }
+}
