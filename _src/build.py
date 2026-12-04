@@ -141,7 +141,7 @@ def header(p, active=""):
   <div class="hdr-cta">
     <a class="hdr-phone" href="tel:{S['phone_tel']}">{ICON['phone']}<span>{S['phone']}</span></a>
     <a class="btn btn-primary" href="{p.u('contact/')}"{' aria-current="page"' if active == "contact" else ""}>Get a Quote {ICON['arrow']}</a>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">{ICON['menu']}</button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span class="mt-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </div></header>
 <main id="main">
@@ -202,10 +202,7 @@ def footer(p, quote="Get your free, fixed quote"):
     <span>Licensed · Fully insured · Workmanship warranty</span>
   </div>
 </footer>
-<div class="mobile-bar">
-  <a class="call" href="tel:{S['phone_tel']}">{ICON['phone']} Call Ali</a>
-  <a class="quote" href="{p.u('contact/')}">Get a Quote</a>
-</div>
+<a class="call-float" href="tel:{S['phone_tel']}">{ICON['phone']} Call now</a>
 <script src="{p.u('assets/js/main.js')}" defer></script>
 </body>
 </html>
@@ -285,7 +282,7 @@ def review_cards(items):
 
 def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our clients say"):
     items = items or REVIEWS[:4]
-    summary = f"""<a class="gr-pill" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<b>Excellent</b><span class="gr-sum-stars">★★★★★</span><small>{S['review_count']} Google reviews</small></a>"""
+    summary = f"""<a class="gr-pill" href="{p.u('reviews/')}">{ICON['g']}<b>Excellent</b><span class="gr-sum-stars">★★★★★</span><small>{S['review_count']} Google reviews</small></a>"""
     return f"""<section class="{cls} reviews-sec" id="reviews"><div class="wrap">
   {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
@@ -295,7 +292,7 @@ def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our 
     <div class="gr-grid gr-track" tabindex="0" aria-label="Customer reviews">{review_cards(items + [r for r in REVIEWS if r not in items])}</div>
     <button class="gr-nav gr-next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="sec-foot gr-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all {S['review_count']} reviews on Google {ICON['arrow']}</a></div>
+  <div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div>
 </div></section>"""
 
 
@@ -376,7 +373,7 @@ def final_quote(p, num="10", title="Get your free, fixed quote", default="", for
     <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
     <ul class="ticks">{lis}</ul>
     {contact_rows()}
-    <a class="fq-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
+    <a class="fq-rating" href="{p.u('reviews/')}">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
   </div>
   <div class="final-form"><div class="fq-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{quote_form(p, default=default, form_id=form_id, tag="h3")}</div>
 </div></div></{tag}>"""
@@ -541,7 +538,7 @@ def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a 
       <p class="hero-sub">{lead}</p>
       {extra}
       {btns}
-      {f'<a class="fq-rating hero-g" href="{S["google"]}" target="_blank" rel="noopener">{ICON["g"]}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S["review_count"]} reviews from local homeowners</small></span></a>' if rating else ''}
+      {f'<a class="fq-rating hero-g" href="{p.u("reviews/")}">{ICON["g"]}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S["review_count"]} reviews from local homeowners</small></span></a>' if rating else ''}
     </div>
     <div class="hero-form">{quote_form(p, title=form_title, default=default, tag="h2")}</div>
   </div>
@@ -585,7 +582,7 @@ def page_home():
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
       </div>
-      <a class="fq-rating hero-g" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
+      <a class="fq-rating hero-g" href="{p.u('reviews/')}">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
     </div>
     <div class="hero-form">{quote_form(p, title="Get a free quote", tag="h2")}</div>
   </div>
@@ -862,8 +859,8 @@ def page_about():
 def page_reviews():
     p = Page("reviews/index.html", 1)
     body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.", reviews=False) + "\n" + trust_bar("to-white") + f"""
-<section class="sec sec-first"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
-<div class="sec-foot"><a class="btn btn-primary" href="{S['google']}" target="_blank" rel="noopener">Read all reviews on Google {ICON['arrow']}</a></div></div></section>
+<section class="sec sec-first reviews-all" data-initial="8"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
+<div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>
