@@ -719,7 +719,7 @@ def service_bands(p, s):
         alt = " svx-alt" if i % 2 else ""
         long = " svc-band-long" if len(blocks) > 3 else ""
         out += f"""<section class="svx svc-band{alt}{long}"{sid}><div class="wrap svx-grid svc-band-grid{' rev' if i % 2 else ''}">
-  <div class="svx-img svc-band-img reveal"><img src="{src}" alt="{E(h2)} by ALZ Carpentry" loading="lazy"></div>
+  {framed(src, E(h2) + " by ALZ Carpentry", i, right=bool(i % 2), cls="svc-band-img")}
   <div class="svx-body prose svc-band-body reveal"><h2>{E(h2)}</h2>{inner}{cta}</div>
 </div></section>"""
     return out
@@ -752,7 +752,7 @@ def page_services():
         if x.get("children"):
             subs = '<div class="svx-subs">' + "".join(f'<a href="{svc_url(p, x)}#{c}">{E(SVC[c]["name"])}</a>' for c in x["children"]) + "</div>"
         rows += f"""<section class="svx{' svx-alt' if i % 2 else ''}" id="{x['slug']}"><div class="wrap svx-grid{' rev' if i % 2 else ''}">
-  <a class="svx-img reveal" href="{svc_url(p, x)}"><img src="{p.u('assets/img/' + x['img'])}" alt="{E(nm(x))} by ALZ Carpentry" loading="lazy"><span class="svx-num mono">{i + 1:02d}</span></a>
+  {framed(x['img'] if x['img'].startswith('http') else p.u('assets/img/' + x['img']), E(nm(x)) + " by ALZ Carpentry", i, right=bool(i % 2), href=svc_url(p, x), cls="svx-frame")}
   <div class="svx-body reveal">
     <h2>{E(nm(x))}</h2>
     <p class="svx-tag">{E(x['tagline'])}</p>
@@ -790,6 +790,20 @@ def page_gallery():
     write(p.path, head(p, "Projects | ALZ Carpentry Melbourne",
                        "Photos of decks, pergolas, extensions, carports, weatherboards and renovations completed by ALZ Carpentry across Melbourne's north and north-east.",
                        "projects/") + header(p, "projects") + body + footer(p, "Like what you see?"))
+
+
+def badge(i):
+    """Rotating trust badges for framed photos, so neighbouring photos don't repeat the same line."""
+    return [(ICON['award'], "Workmanship<br>warranty on every job"), ("100%", "Licensed &amp;<br>fully insured"),
+            (S['years'], "Years of<br>experience"), (S['review_count'], "Five-star<br>Google reviews")][i % 4]
+
+
+def framed(src, alt, i, right=False, href=None, cls="", loading='loading="lazy"'):
+    big, small = badge(i)
+    img = f'<img src="{src}" alt="{alt}" {loading}>'
+    if href:
+        img = f'<a class="ab-photo-link" href="{href}">{img}</a>'
+    return f'<figure class="ab-photo reveal {cls}{" ab-photo-right" if right else ""}">{img}<figcaption><b>{big}</b><span>{small}</span></figcaption></figure>'
 
 
 def framed_photo(src, alt, big, small, cls=""):
@@ -853,7 +867,7 @@ def page_reviews():
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>
-  <figure class="split-img reveal"><img src="{p.u('assets/img/gallery/project-11.jpg')}" alt="Weatherboard facade before and after" loading="lazy"></figure>
+  {framed(p.u('assets/img/gallery/project-11.jpg'), "Weatherboard facade before and after", 1, right=True)}
 </div></section>
 """
     write(p.path, head(p, "Reviews | ALZ Carpentry Melbourne",
@@ -988,7 +1002,7 @@ def page_post(b):
     body = form_hero(p, crumbs, E(b['title']), E(b['excerpt']), b['img'], default=svc['name'] if not svc.get('group') else '') + "\n" + intro_strip(p) + f"""
 <section class="sec sec-first"><div class="wrap content-grid">
   <article class="prose post reveal">
-    <figure class="post-img"><img src="{p.u('assets/img/' + b['img'])}" alt="{E(b['title'])}" fetchpriority="high"></figure>
+    {framed(p.u('assets/img/' + b['img']), E(b['title']), 0, cls="post-frame", loading='fetchpriority="high"')}
     {prose}
     <div class="post-cta"><div><b>Planning a project?</b><span>Get a free, fixed quote from Ali.</span></div><a class="btn btn-primary" href="{p.u('contact/')}">Get a quote {ICON['arrow']}</a></div>
   </article>
