@@ -10,7 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, AREAS_PRIMARY,
+from content import (SITE, SERVICES, REVIEWS, TESTIMONIAL, FAQ_GROUPS, HOME_FAQS, HOME_FAQ_ITEMS, AREAS_PRIMARY,
                      AREAS_SECONDARY, AREAS_ALSO, GALLERY, GALLERY_CATS, POSITIONING, PROMISES,
                      AUDIENCES, CREDENTIALS, HOME_CARDS, BA_HORIZONTAL, BA_VERTICAL, SERVICE_GROUPS, TOP_REVIEWS)
 from icons import ICON
@@ -21,6 +21,7 @@ E = html.escape
 S = SITE
 TOP = [r for n in TOP_REVIEWS for r in REVIEWS if r[0] == n]
 FAQ = {k: (q, a) for _, items in FAQ_GROUPS for k, q, a in items}
+FAQ.update({k: (q, a) for k, q, a in HOME_FAQ_ITEMS})
 SVC = {s["slug"]: s for s in SERVICES}
 CHILD_OF = {c: g["slug"] for g in SERVICE_GROUPS for c in g["children"]}
 
@@ -160,14 +161,14 @@ def insta_section(p):
 </div></section>"""
 
 
-def footer(p, quote="Get your free, fixed quote"):
+def footer(p, quote="Get your free, fixed quote", lead=None):
     chev = '<svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
     hours = "Mon–Fri 7am–5pm<br>Sat 9am–5pm<br>Sun by appointment"
     return f"""</main>
 {insta_section(p) if quote else ""}
 <footer class="site-footer">
-{final_quote(p, "", quote, form_id="quote-footer", tag="div") if quote else ""}
+{final_quote(p, "", quote, form_id="quote-footer", tag="div", lead=lead) if quote else ""}
 <div class="map-full site-map">
   <iframe title="Map of ALZ Carpentry, 14 St Helena Rd, Greensborough" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=14+St+Helena+Rd,+Greensborough+VIC+3088&z=14&output=embed"></iframe>
@@ -363,14 +364,14 @@ def contact_rows():
     return '<ul class="cinfo">' + "".join(f'<li><span class="ci-ico">{ICON[i]}</span><span class="ci-txt"><small>{l}</small><span>{v}</span></span></li>' for i, l, v in rows) + "</ul>"
 
 
-def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote", tag="section"):
+def final_quote(p, num="10", title="Get your free, fixed quote", default="", form_id="quote", tag="section", lead=None):
     pts = ["Free on-site visit and measure", "Clear written quote with a fixed price", "Reply within one business day"]
     lis = "".join(f"<li>{ICON['check']} {E(x)}</li>" for x in pts)
     return f"""<{tag} class="final ft-quote" id="get-quote"><div class="wrap"><div class="final-card reveal">
   <div class="final-copy" style="--fq-img:url('{p.u('assets/img/home/section.jpg')}')">
     <span class="idx mono">Free quote</span>
     <h2>{E(title)}</h2>
-    <p class="lead">Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation.</p>
+    <p class="lead">{E(lead) if lead else "Tell us what you're planning. Ali will come out, take a look and give you a clear price, with no pressure and no obligation."}</p>
     <ul class="ticks">{lis}</ul>
     {contact_rows()}
     <a class="fq-rating" href="{p.u('reviews/')}">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
@@ -440,8 +441,9 @@ def write(path, content):
 
 
 
-def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cls="sec home-why", photo_right=True):
-    items = [
+def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cls="sec home-why", photo_right=True, items=None,
+                lead="Hiring a tradie shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own."):
+    items = items or [
         (f"{S['years']} years' experience", f"Ali has built and renovated homes across Melbourne's north and north-east for {S['years']} years, and visits every site himself."),
         ("Workmanship you can see", "Square cuts, clean joins and finishes you'll notice every day, done properly the first time."),
         ("Clear communication", "One point of contact, fixed written quotes, honest timelines and calls that get returned."),
@@ -452,14 +454,14 @@ def why_section(p, title="Why choose ALZ Carpentry?", img="home/section.jpg", cl
   {framed_photo(p.u('assets/img/' + img), "ALZ Carpentry project", ICON['award'], "Workmanship<br>warranty on every job", cls="ab-photo-right" if photo_right else "")}
   <div class="reveal">
     <span class="idx mono">Why ALZ</span><h2>{title}</h2>
-    <p class="lead">Hiring a tradie shouldn't feel like a gamble. With ALZ you deal with Ali, an experienced local carpenter who treats your home like his own.</p>
+    {f'<p class="lead">{lead}</p>' if lead else ''}
     <div class="ab-why-list">{why_html}</div>
     <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>
   </div>
 </div></section>"""
 
 
-def areas_section(p):
+def areas_section(p, title="Local to Melbourne's north &amp; north-east", lead=None):
     areas = "".join(area_btn(a, a == "Greensborough") for a in AREAS_PRIMARY)
     allsec = AREAS_SECONDARY + AREAS_ALSO
     sec_areas = "".join(area_btn(a) for a in allsec)
@@ -467,8 +469,8 @@ def areas_section(p):
     return f"""<section class="sec home-areas"><div class="wrap areas-grid">
   <div class="reveal">
     <span class="idx mono">Service areas</span>
-    <h2>Local to Melbourne's north &amp; north-east</h2>
-    <p class="lead">Based in {S['suburb']}, so quotes are quick and we're on site on time.</p>
+    <h2>{title}</h2>
+    <p class="lead">{lead or f"Based in {S['suburb']}, so quotes are quick and we're on site on time."}</p>
     <div class="area-card">
       <div class="area-card-head"><span class="mono">Core areas</span><span class="area-tap">{ICON['pin']} Tap a suburb to view it on the map</span></div>
       <div class="area-chips">{areas}</div>
@@ -576,11 +578,12 @@ def page_home():
         <span class="hb hb-years"><b>{S['years']}</b><span>Years of Experience</span></span>
         <span class="hb">{ICON['award']}<span>Quality Workmanship <i>|</i> Quality Service</span></span>
       </div>
-      <h1>Expert <em>Carpentry</em> for Your Melbourne Home</h1>
-      <p class="hero-sub">Ali is a qualified local carpenter with {S['years']} years on the tools. From decks and pergolas to framing, extensions and fine finishing, every job is built with craftsmanship and precision.</p>
+      <h1><em>Carpentry</em>, Extensions &amp; Renovations Across Melbourne</h1>
+      <p class="hero-sub">From a new deck out the back to a full home extension, Alz Carpentry builds it properly the first time. We're a local, licensed and insured team based in Greensborough, working across Melbourne's northern and eastern suburbs.</p>
+      <ul class="ticks hero-ticks">{"".join(f"<li>{ICON['check']} {x}</li>" for x in ["Licensed and fully insured", "Workmanship warranty on every job", "Free, no-obligation quotes"])}</ul>
       <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
-        <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
+        <a class="btn btn-primary btn-lg" href="#quote">Get a free quote {ICON['arrow']}</a>
+        <a class="btn btn-secondary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
       </div>
       <a class="fq-rating hero-g" href="{p.u('reviews/')}">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
     </div>
@@ -592,8 +595,18 @@ def page_home():
 
 {reviews_section(p, "", TOP)}
 
+<section class="sec home-intro"><div class="wrap split ab-split ab-split-rev">
+  {framed(p.u('assets/img/services/house-renovations.jpg'), "Renovated living area by Alz Carpentry", 0, right=True)}
+  <div class="reveal">
+    <span class="idx mono">About Alz Carpentry</span><h2>Building better homes in Melbourne's north and east</h2>
+    <p class="lead">Most of our work comes from referrals, and we'd like to keep it that way. That means turning up when we say we will, keeping the site tidy and finishing every job to a standard we're proud to put our name on.</p>
+    <p>Whether you need more room for a growing family, a bathroom that finally works, or somewhere to entertain outside, we handle the job from first measure to final clean-up. One team, one point of contact, no runaround.</p>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call <b>{S['phone']}</b></a></div>
+  </div>
+</div></section>
+
 <section class="sec sec-white home-services"><div class="wrap">
-  {sec_head("01", "Services", "Carpentry services", "Every service, one team. We handle the whole job, from first measure to final clean-up.", extra="")}
+  {sec_head("01", "Services", "Our services", "", extra="")}
   <div class="svc-grid12">{home_cards}</div>
   {sec_cta(p.u("services/"), "View all services")}
 </div></section>
@@ -605,12 +618,25 @@ def page_home():
   {sec_cta(p.u("projects/"), "View all projects")}
 </div></section>
 
-{why_section(p)}
+{why_section(p, "Why Melbourne homeowners choose Alz Carpentry", lead="", items=[
+    ("One team for the whole job", "Carpentry, framing, plastering, flooring and finishing, with no juggling of separate trades."),
+    ("Straight answers", "Clear quotes, realistic timelines and regular updates while we work."),
+    ("Built to last", "Quality materials and proper techniques, backed by a workmanship warranty."),
+    ("Respect for your home", "We protect your property and clean up at the end of every day.")])}
 
+<section class="sec sec-grey home-doors"><div class="wrap split ab-split ab-split-rev">
+  {framed("https://images.unsplash.com/photo-1506636366880-b083d2cb2f34?w=1600&q=80&auto=format&fit=crop", "Timber front doors", 2, right=True)}
+  <div class="reveal">
+    <span class="idx mono">Doors &amp; windows</span><h2>Doors &amp; windows replacement</h2>
+    <p class="lead">Draughty windows or a front door that sticks? We supply and install energy-efficient doors and windows that improve insulation, security and street appeal.</p>
+    <p>We also work on heritage homes, matching replacements to the character of the property.</p>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="{p.u('services/exterior-carpentry/')}#doors-windows">Doors &amp; windows {ICON['arrow']}</a><a class="ab-call" href="#quote">Get a free quote →</a></div>
+  </div>
+</div></section>
 
 {how_section(p)}
 
-{areas_section(p)}
+{areas_section(p, "Areas we service", "Based in Greensborough, we work across Melbourne's north and east, including Eltham, Diamond Creek, Bundoora, Reservoir, Preston, Northcote, Thornbury, Doncaster, Templestowe, Ringwood, Box Hill and surrounding suburbs.")}
 
 <section class="sec sec-grey home-blog"><div class="wrap">
   {sec_head("", "Blog", "Ideas &amp; advice", "Practical tips to help you plan your next project.")}
@@ -618,12 +644,12 @@ def page_home():
   {sec_cta(p.u('blog/'), "View all articles")}
 </div></section>
 
-{faq_section(p, HOME_FAQS[:6])}
+{faq_section(p, HOME_FAQS)}
 
 """
-    write("index.html", head(p, "Carpenter Melbourne | Qualified Local Carpentry | Alz Carpentry",
-                             "Qualified local carpenter for decks, pergolas, framing, extensions and renovations across Melbourne's north and north-east. 14 years' experience, licensed, insured, workmanship warranty. Free fixed quotes: 0403 302 608.",
-                             "", [faq_ld(HOME_FAQS[:6])]) + header(p) + body + footer(p))
+    write("index.html", head(p, "Carpentry, Extensions & Renovations Melbourne | Alz Carpentry",
+                             "Greensborough-based carpenters building decks, extensions and renovations across Melbourne's north and east. Licensed, insured, free quotes. Call 0403 302 608.",
+                             "", [faq_ld(HOME_FAQS)]) + header(p) + body + footer(p, "Ready to start your project?", lead="Tell us what you're planning and we'll come out, take a look and give you a clear, free quote. Call 0403 302 608 or send us a message."))
 
 
 # ---------------------------------------------------------------- service pages
@@ -815,7 +841,7 @@ def page_about():
     vals = [("Craftsmanship", "Accurate measurements, square cuts and clean finishes, because the details are what you notice every day."),
             ("Reliability", "We show up on time, return calls and stick to the plan."),
             ("Honesty", "Upfront pricing and straight advice, even if that means telling you what you don't need."),
-            ("Respect", "Your home is treated like our own, with a tidy site at the end of every day.")]
+            ("Respect", "Your home is treated like our own.")]
     vicons = ["hammer", "clock", "shield", "award"]
     vals_html = "".join(f'<div class="val-item"><span class="val-ico">{ICON[vicons[i]]}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(vals))
     aud_imgs = ["services/house-renovations.jpg", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop", "services/decks-pergolas.jpg", "services/weatherboards-fascia.jpg", "services/building-restructuring.jpg"]
@@ -825,13 +851,13 @@ def page_about():
 <span class="aud-panel-go">Explore {E(nm(aud_svc[i]))} {ICON['arrow']}</span></span></a>''' for i, (w, t, ks) in enumerate(AUDIENCES))
     stats = [(f"{S['years']}+", "Years as a carpenter"), (S["review_count"], "Five-star Google reviews"), ("100%", "Licensed &amp; insured"), ("1", "Point of contact: Ali")]
     stats_html = "".join(f'<div class="ab-stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
-    body = page_hero(p, "About Us", "Meet Ali &amp; the team", f"ALZ Carpentry is a Greensborough-based carpentry and renovation business led by Ali, with {S['years']} years' experience as a carpenter across Melbourne's north and north-east.", img="services/building-restructuring.jpg") + f"""
+    body = page_hero(p, "About Us", "About Alz Carpentry", "Alz Carpentry is a Greensborough-based carpentry and renovation business led by Ali. We started with decks and general carpentry and have grown into a full renovation team. Today we deliver extensions, bathrooms, flooring and complete home makeovers across Melbourne.", img="services/building-restructuring.jpg") + f"""
 <section class="sec ab-story"><div class="wrap split">
   {framed_photo(p.u('assets/img/home/kitchen.jpg'), "Kitchen renovation with timber joinery", S['years'], "Years of<br>experience")}
   <div class="reveal">
-    <span class="idx mono">Our story</span><h2>From decks to full renovations</h2>
-    <p class="lead">Ali started ALZ with decks and general carpentry and has grown it into a full renovation team.</p>
-    <p>Today we build extensions, bathrooms, flooring and complete home makeovers. What hasn't changed is how we work: Ali visits every site, gives you a clear quote and timeline before anything starts, and stays your point of contact until the job is done and you're happy with it.</p>
+    <span class="idx mono">How we work</span><h2>How we work</h2>
+    <p class="lead">Every project starts with a proper conversation. We visit your home, listen to what you want, and give you a clear quote and timeline before any work begins.</p>
+    <p>Once we start, you deal with the same people from day one to handover. We keep you updated, keep the site safe and tidy, and don't consider the job done until you're happy with it.</p>
     <div class="ab-stats">{stats_html}</div>
     <p class="sig">Ali <small class="mono">Owner, ALZ Carpentry</small></p>
     <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Get a free quote {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} Or call Ali on <b>{S['phone']}</b></a></div>
@@ -847,6 +873,12 @@ def page_about():
     <div class="btn-row ab-cta"><a class="btn btn-primary" href="{p.u('projects/')}">See our work {ICON['arrow']}</a></div>
   </div>
 </div></section>
+<section class="sec sec-white ab-local"><div class="wrap ab-local-in reveal">
+  <span class="idx mono">Licensed, insured &amp; local</span>
+  <h2>Licensed, insured and local</h2>
+  <p class="lead">Our carpenters are licensed and experienced, and we're fully insured on every job. As a local business, our reputation lives in the suburbs we work in, so we build like our neighbours are watching.</p>
+  <div class="btn-row ab-cta"><a class="btn btn-primary" href="#quote">Talk to us about your project {ICON['arrow']}</a><a class="ab-call" href="tel:{S['phone_tel']}">{ICON['phone']} <b>{S['phone']}</b></a></div>
+</div></section>
 <section class="sec aud-sec"><div class="wrap">
   {sec_head("", "Who we help", "A renovation partner for every stage of home life", "Whatever stage your home is at, we have the right team and the right trade for it.", center=True)}
 </div>
@@ -854,8 +886,8 @@ def page_about():
   <div class="wrap">{sec_cta(p.u("services/"), "Explore our services")}</div>
 </section>
 {why_section(p, cls="sec ab-why2", photo_right=False)}"""
-    write(p.path, head(p, "About Ali & the Team | ALZ Carpentry, Building Better Homes",
-                       "Meet ALZ Carpentry, a licensed and insured carpentry and renovation team led by Ali, based in Greensborough and servicing Melbourne's north and north-east.",
+    write(p.path, head(p, "About Alz Carpentry | Local Melbourne Carpenters",
+                       "Meet Alz Carpentry, a licensed and insured carpentry and renovation team based in Greensborough, servicing Melbourne's north and east.",
                        "about-us/") + header(p, "about") + body + footer(p, "Talk to Ali about your project"))
 
 

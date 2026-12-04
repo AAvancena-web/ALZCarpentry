@@ -40,7 +40,7 @@ SERVICES = [
         "meta_desc": "Need more space? ALZ Carpentry builds single and double-storey home extensions across Melbourne's north and north-east. Permits handled. Free quotes.",
         "tagline": "Love your location. Need more room.",
         "h1": "Home Extensions in Melbourne",
-        "intro": "An extension gives you the space you need without the cost and stress of moving. We design and build extensions that look like they've always been part of your home.",
+        "intro": "Love your location but running out of room? An extension gives you the space you need without the cost and stress of moving. We design and build extensions that look like they've always been part of your home.",
         "points": ["Single and double-storey extensions", "Help with permits and approvals", "Seamless match to your existing home"],
         "body": [
             ("Types of Extensions We Build", [("defs", [
@@ -51,7 +51,7 @@ SERVICES = [
             ])]),
             ("Blending Old and New", [("p", "A good extension shouldn't look like an add-on. We match rooflines, cladding, window styles and floor levels so the new space flows naturally from the old, whether your home is a period weatherboard or a modern brick build.")]),
             ("Our Extension Process", [("steps", [
-                ("Site visit and consultation", "We look at your home and discuss your ideas and budget."),
+                ("Site visit and consultation", "We look at your home, discuss your ideas and budget."),
                 ("Design and quote", "A clear scope, timeline and fixed quote."),
                 ("Permits and approvals", "We guide you through council and building permits."),
                 ("Construction", "Framing, roofing, cladding, plastering and finishing, all by one team."),
@@ -117,14 +117,21 @@ SERVICES = [
                 ]),
                 ("p", "We'll talk you through the cost and upkeep of each so you can choose what suits your budget and lifestyle."),
             ]),
-            ("Pergolas for Shade and Shelter", [
-                ("p", "A pergola turns a deck into a space you can use year-round. We build freestanding or attached pergolas for patios, decks, gardens and pool areas."),
+            ("Add a Pergola for Shade and Shelter", [
+                ("p", "A pergola turns a deck into a space you can use year-round. We build open-slat, louvred and roofed pergolas that tie in with your deck and home."),
+                ("p", "A pergola gives you shade, shelter and a defined outdoor space you'll use all year round. We design and build custom pergolas for patios, decks, gardens and pool areas."),
+                ("ul", ["Custom designs to suit your space", "Open, louvred and roofed options", "Premium quality at a fair price"]),
+                ("h3", "Pergola Types"),
                 ("defs", [
                     ("Open-slat timber", "Classic look with dappled shade, ideal for climbing plants."),
                     ("Louvred", "Adjustable blades so you control sun and rain."),
                     ("Roofed", "Polycarbonate or Colorbond roofing for full weather protection."),
+                    ("Freestanding or attached", "Next to the house, over a deck, or as a feature in the garden."),
                 ]),
-                ("p", "Because we build both, a new deck and pergola come together as one job, with one team."),
+                ("h3", "Designed to Fit Your Outdoor Space"),
+                ("p", "We start with a consultation to understand how you'll use the area, whether that's dining, lounging, a poolside cabana or a spot for the barbecue. Then we design the size, height and finish to suit your home and yard."),
+                ("h3", "Pair It With a Deck"),
+                ("p", "Many clients combine a pergola with a new deck for a complete outdoor living area. Because we build both, it all comes together as one job."),
             ]),
             ("After Your Deck Is Built", [("p", "We'll show you how to care for your new deck, from cleaning to re-oiling or sealing, so it looks good for years. If you ever have a question, just call.")]),
         ],
@@ -152,7 +159,7 @@ SERVICES = [
                 ("Plumbing, electrical and waterproofing", "Done properly, to code."),
                 ("Tiling, fixtures and finishing", "Then a full clean before handover."),
             ])]),
-            ("Small Space? No Problem", [("p", "Small bathrooms and laundries are a speciality. Wall-hung vanities, niches, sliding doors and clever storage make even the tightest room feel bigger.")]),
+            ("Small Space? No Problem", [("p", "Small bathrooms and laundries are our speciality. Wall-hung vanities, niches, sliding doors and clever storage make even the tightest room feel bigger.")]),
         ],
         "cta": "Start your bathroom or laundry renovation",
         "gallery": [],
@@ -458,8 +465,17 @@ FAQ_GROUPS = [
         ("quote", "How do I get a quote?", "Call Ali on 0403 302 608, email alzcarpentry187@gmail.com or fill in the quote form on this site. Quotes are free."),
     ]),
 ]
-# Home page shows these seven
-HOME_FAQS = ["deck-materials", "deck-custom", "ext-time", "cabinetry", "floor-types", "design", "warranty"]
+# Home page shows the seven questions from the original homepage
+HOME_FAQ_ITEMS = [
+    ("h-decking", "What types of decking do you offer?", "We build custom decks in hardwood timber, composite and PVC, often paired with a pergola. We'll talk you through the look, cost and upkeep of each so you can choose what suits your budget and lifestyle."),
+    ("h-size", "Can you handle both small and large renovation projects?", "Yes. We take on everything from repairs and single-room updates to whole-home renovations and extensions, with one team and one point of contact from start to finish."),
+    ("h-custom", "Do you provide custom carpentry solutions?", "Yes. From framing and fix-out to bespoke cabinetry, shelving, built-in robes, screens and gates, we build to suit your space and the way you use it."),
+    ("h-ext-process", "What is the process for getting a home extension?", "We start with a site visit and consultation, then give you a clear scope, timeline and fixed quote. We guide you through permits and approvals, build the extension with one team, and finish with a final inspection and walkthrough."),
+    ("h-floor-quality", "How do you ensure the quality of your timber flooring installations?", "A great floor starts underneath. We check and level the subfloor, choose the right underlay and fixing method, and allow for expansion so your floor stays flat and quiet for years."),
+    ("h-design", "Can you assist with the design phase of my renovation project?", "Yes. We'll help you plan layouts, materials and finishes. For projects that need drawings, we can refer you to designers and architects we trust and work with them through the build."),
+    ("h-deck-time", "How long does a typical decking installation take?", "It depends on the size and design of the deck, the materials and the site. We'll give you a realistic timeline with your quote and keep you updated as the build progresses."),
+]
+HOME_FAQS = [k for k, _, _ in HOME_FAQ_ITEMS]
 
 # ---------------------------------------------------------------- Service areas
 AREAS_PRIMARY = ["Greensborough", "Eltham", "Diamond Creek", "Watsonia", "Bundoora", "Montmorency", "Rosanna",
@@ -559,18 +575,18 @@ CREDENTIALS = {
 # Home page service cards (12), in the client's order with the original site's taglines.
 # (title, tagline, service slug the card links to, image under assets/img/)
 HOME_CARDS = [
-    ("Decks & Pergolas", "Transform your outdoors with style", "decks-pergolas", "services/decks-pergolas.jpg"),
-    ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop"),
-    ("Plastering Services", "Perfect finishes, every time", "interior-improvements#plastering", "https://images.unsplash.com/photo-1733431772808-82d878e59000?w=1600&q=80&auto=format&fit=crop"),
-    ("Bathroom & Laundry Renovations", "Spaces with style and function", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
-    ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "exterior-carpentry#timber-restoration", "services/timber-restoration.jpg"),
-    ("Weatherboards & Fascia Replacements", "Protecting and perfecting your exterior", "exterior-carpentry#weatherboards-fascia", "services/weatherboards-fascia.jpg"),
-    ("Local Painters", "Best Melbourne painters", "interior-improvements#painting", "services/painting.jpg"),
-    ("Timber Flooring", "Natural elegance", "timber-flooring", "services/timber-flooring.jpg"),
-    ("House Renovations", "Transforming homes, enhancing lives", "house-renovations", "services/house-renovations.jpg"),
-    ("Building Construction Walls", "Redefining spaces", "interior-improvements#building-restructuring", "services/building-restructuring.jpg"),
-    ("Quality Verandahs", "Outdoor elegance", "exterior-carpentry#verandahs", "services/verandahs.jpg"),
-    ("Quality Pergolas", "Enhancing your outdoor experience", "decks-pergolas", "services/pergolas.jpg"),
+    ("Decks & Pergolas", "Custom timber and composite outdoor areas built for Melbourne weather.", "decks-pergolas", "services/decks-pergolas.jpg"),
+    ("Home Extensions", "Single and double-storey additions that blend with your existing home.", "home-extensions", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop"),
+    ("House Renovations", "Kitchens, living areas and whole-home makeovers.", "house-renovations", "services/house-renovations.jpg"),
+    ("Bathroom & Laundry Renovations", "Waterproofed, practical spaces you'll enjoy using.", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
+    ("Timber Flooring", "Hardwood, engineered and laminate floors, installed and refinished.", "timber-flooring", "services/timber-flooring.jpg"),
+    ("Weatherboards & Fascia", "Replacements that protect your home and lift its street appeal.", "exterior-carpentry#weatherboards-fascia", "services/weatherboards-fascia.jpg"),
+    ("Timber Restoration", "Repairs and refinishing for weathered or rotting timber.", "exterior-carpentry#timber-restoration", "https://images.unsplash.com/photo-1788399629860-042a6c4a0ff6?w=1600&q=80&auto=format&fit=crop"),
+    ("Plastering", "New plaster, patching and decorative finishes for walls and ceilings.", "interior-improvements#plastering", "https://images.unsplash.com/photo-1733431772808-82d878e59000?w=1600&q=80&auto=format&fit=crop"),
+    ("Painting", "Interior and exterior painting for homes and businesses.", "interior-improvements#painting", "https://images.unsplash.com/photo-1511822148790-e7b58ba14c72?w=1600&q=80&auto=format&fit=crop"),
+    ("Building Restructuring", "Wall removals, layout changes and structural upgrades.", "interior-improvements#building-restructuring", "services/building-restructuring.jpg"),
+    ("Verandahs", "Covered outdoor spaces designed to suit your home's style.", "exterior-carpentry#verandahs", "services/verandahs.jpg"),
+    ("Doors & Windows", "Energy-efficient replacements, including for heritage homes.", "exterior-carpentry#doors-windows", "https://images.unsplash.com/photo-1506636366880-b083d2cb2f34?w=1600&q=80&auto=format&fit=crop"),
 ]
 
 # Before/after photos grouped by layout (used to order the photo grids)
