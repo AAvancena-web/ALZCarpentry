@@ -88,7 +88,7 @@
         k = k >= n - 1 ? 0 : k + 1;
         if (k === 0) { setStep(-1); setTimeout(function () { setStep(0); }, 450); } else setStep(k);
       }
-      hsteps.forEach(function (s, i) {
+      if (window.innerWidth > 760) hsteps.forEach(function (s, i) {
         s.addEventListener('mouseenter', function () { hovering = true; k = i; setStep(i); });
         s.addEventListener('mouseleave', function () { hovering = false; });
       });

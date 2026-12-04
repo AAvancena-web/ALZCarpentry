@@ -260,7 +260,9 @@ def trust_bar(next_cls=""):
         (TB_ICONS["warranty"], "Warranty", "On all workmanship"),
     ]
     cells = "".join(f'<li class="tt reveal"><span class="tt-ico">{ic}</span><span class="tt-txt"><b>{a}</b><small>{b}</small></span></li>' for ic, a, b in items)
-    return f'<section class="trustbar trust-tiles {next_cls}"><div class="wrap"><ul class="tt-row">{cells}</ul></div></section>'
+    # duplicate set (hidden on desktop) lets the strip loop seamlessly as a ticker on phones
+    dups = "".join(f'<li class="tt tt-dup" aria-hidden="true"><span class="tt-ico">{ic}</span><span class="tt-txt"><b>{a}</b><small>{b}</small></span></li>' for ic, a, b in items)
+    return f'<section class="trustbar trust-tiles {next_cls}"><div class="wrap"><div class="tt-viewport"><ul class="tt-row">{cells}{dups}</ul></div></div></section>'
 
 
 GCOLORS = ["#1a73e8", "#e8710a", "#188038", "#d93025", "#9334e6", "#12b5cb", "#c5221f", "#b06000", "#5f6368"]
