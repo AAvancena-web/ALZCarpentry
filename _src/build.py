@@ -163,7 +163,7 @@ def insta_section(p):
 def footer(p, quote="Get your free, fixed quote"):
     chev = '<svg class="ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
     svc = "".join(f'<li><a href="{svc_url(p, s)}">{chev}{E(nm(s))}</a></li>' for s in PAGES)
-    hours = "<br>".join(f"{d}: {h}" for d, h in S["hours"])
+    hours = "Mon–Fri 7am–5pm<br>Sat 9am–5pm<br>Sun by appointment"
     return f"""</main>
 {insta_section(p) if quote else ""}
 <footer class="site-footer">
@@ -301,7 +301,7 @@ def gallery_items(p, nums, label=True):
     for n in nums:
         cat, alt = GALLERY[n]
         src = p.u(f"assets/img/gallery/project-{n:02d}.jpg")
-        tag = f'<span class="g-tag">{E(GALLERY_CATS[cat])}</span>' if label else ""
+        tag = ""  # no category label over the photos
         out.append(f'<a href="{src}" data-cat="{cat}"><img src="{src}" alt="{E(alt)}" loading="lazy" width="500" height="500">{tag}</a>')
     return "".join(out)
 
@@ -755,7 +755,7 @@ def page_services():
     <p class="svx-tag">{E(x['tagline'])}</p>
     <p class="lead">{E(x['intro'])}</p>
     <ul class="ticks">{ticks}</ul>{subs}
-    <div class="btn-row ab-cta"><a class="btn btn-primary" href="{svc_url(p, x)}">Explore {E(nm(x)).lower()} {ICON['arrow']}</a><a class="ab-call" href="#quote">Get a free quote →</a></div>
+    <div class="btn-row ab-cta"><a class="btn btn-primary" href="{svc_url(p, x)}"><span class="lbl-long">Explore {E(nm(x)).lower()}</span><span class="lbl-short">Explore service</span> {ICON['arrow']}</a><a class="ab-call" href="#quote">Get a free quote →</a></div>
   </div>
 </div></section>"""
     body = page_hero(p, "Our Services", "Our services", "One team for the whole job. From framing and fix-out to full extensions and renovations, we handle it all so you're not juggling trades.", img="home/hero.jpg") + f"""
@@ -771,7 +771,11 @@ def page_services():
 def page_gallery():
     p = Page("projects/index.html", 1)
     btns = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
-    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg") + f"""
+    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg",
+                     btns=f"""<div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
+        <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
+      </div>""") + f"""
 <section class="sec sec-first proj-sec"><div class="wrap">
   <div class="proj-tabs-wrap"><span class="proj-tabs-label mono">Filter by project type</span>
   <div class="filters proj-tabs" role="toolbar" aria-label="Filter projects">{btns}</div></div>
@@ -781,7 +785,6 @@ def page_gallery():
   <div class="gallery">{gallery_items(p, BA_VERTICAL)}</div>
   <h2 class="g-group">Completed projects</h2>
   <div class="gallery">{gallery_items(p, [n for n in sorted(GALLERY) if n not in BA_HORIZONTAL + BA_VERTICAL])}</div>
-  <p class="muted" style="margin-top:28px">Follow new projects on <a href="{S['instagram']}" target="_blank" rel="noopener">Instagram @alz_carpentry</a>.</p>
 </div></section>
 """
     write(p.path, head(p, "Projects | ALZ Carpentry Melbourne",
