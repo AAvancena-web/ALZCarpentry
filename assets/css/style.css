@@ -2279,3 +2279,8 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .svc-band-body .numbered li { grid-template-columns: 1fr !important; justify-items: center; gap: 2px; }
   .svc-band-body .numbered li::before { grid-row: auto !important; padding-top: 0; }
 }
+@media (max-width: 760px) {
+  .proj-tabs-wrap { text-align: center; }
+  .proj-tabs-label { margin-left: 0 !important; }
+  body .proj-tabs { justify-content: center; }
+}
