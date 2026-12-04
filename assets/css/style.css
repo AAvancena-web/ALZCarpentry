@@ -2285,3 +2285,23 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   body .proj-tabs { justify-content: center; }
 }
 @media (max-width: 760px) { .faq-jump { display: none !important; } }
+/* Contact page banner details on phones: centred cards, yellow icon on top, call card highlighted */
+@media (max-width: 760px) {
+  .hero-inner .cinfo { grid-template-columns: 1fr 1fr !important; gap: 10px; margin-top: 18px; text-align: center; }
+  .hero-inner .cinfo li { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 18px 12px !important; border-radius: 14px !important;
+    background: rgba(18,20,19,.55) !important; border: 1px solid rgba(255,255,255,.14) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .hero-inner .cinfo li:nth-child(n+2) { grid-column: 1 / -1; }
+  .hero-inner .cinfo li:nth-child(3), .hero-inner .cinfo li:nth-child(4) { grid-column: auto; }
+  .hero-inner .cinfo .ci-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--brand) !important; color: var(--brand-ink) !important; display: grid; place-content: center; margin: 0 !important; flex: none; }
+  .hero-inner .cinfo .ci-ico svg { width: 19px; height: 19px; color: var(--brand-ink); }
+  .hero-inner .cinfo .ci-txt { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+  .hero-inner .cinfo .ci-txt small { font-size: .72rem; letter-spacing: .12em; }
+  .hero-inner .cinfo .ci-txt span, .hero-inner .cinfo .ci-txt a { font-size: .98rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  /* primary action: call */
+  .hero-inner .cinfo li:first-child { grid-column: 1 / -1; background: var(--brand) !important; border-color: var(--brand) !important; flex-direction: row; justify-content: center; padding: 16px !important; }
+  .hero-inner .cinfo li:first-child .ci-ico { background: var(--brand-ink) !important; }
+  .hero-inner .cinfo li:first-child .ci-ico svg { color: var(--brand); }
+  .hero-inner .cinfo li:first-child .ci-txt { align-items: flex-start; text-align: left; }
+  .hero-inner .cinfo li:first-child small { color: var(--brand-ink) !important; opacity: .75; }
+  .hero-inner .cinfo li:first-child a { color: var(--brand-ink) !important; font-size: 1.25rem; font-weight: 800; }
+}

@@ -358,7 +358,7 @@ def contact_rows():
         ("phone", "Call Ali", f'<a href="tel:{S["phone_tel"]}">{S["phone"]}</a>'),
         ("mail", "Email", f'<a href="mailto:{S["email"]}">{S["email"]}</a>'),
         ("pin", "Address", f'{S["street"]}, {S["suburb"]} {S["state"]} {S["postcode"]}'),
-        ("clock", "Hours", "Mon–Fri 7am–5pm · Sat 9am–5pm · Sun by appointment"),
+        ("clock", "Hours", "Mon–Fri 7am–5pm<br>Sat 9am–5pm<br>Sun by appointment"),
     ]
     return '<ul class="cinfo">' + "".join(f'<li><span class="ci-ico">{ICON[i]}</span><span class="ci-txt"><small>{l}</small><span>{v}</span></span></li>' for i, l, v in rows) + "</ul>"
 
