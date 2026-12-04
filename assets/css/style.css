@@ -2326,3 +2326,31 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   body .home-work .filters button, body .proj-tabs button { font-size: .8rem !important; padding: 8px 12px !important; border-radius: 9px !important; border-width: 1px !important; }
   .home-work .filters { margin-bottom: 24px !important; }
 }
+/* Mobile: buttons stay on one line */
+@media (max-width: 760px) {
+  body .btn { white-space: nowrap; }
+  form .btn, .quote-card .btn, .btn-block { font-size: .85rem !important; letter-spacing: .04em !important; padding-left: 18px !important; padding-right: 18px !important; justify-content: center; gap: 10px; }
+}
+.lbl-short { display: none; }
+@media (max-width: 760px) { .lbl-long { display: none; } .lbl-short { display: inline; } }
+
+/* Footer contact on phones: same card style as the Contact page */
+@media (max-width: 760px) {
+  .ft-contact { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; width: 100%; justify-items: stretch !important; }
+  .ft-contact li { margin: 0; }
+  .ft-contact li:nth-child(1), .ft-contact li:nth-child(2) { grid-column: 1 / -1; }
+  .ft-contact a, .ft-contact li > div { height: 100%; flex-direction: column; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; text-align: center !important;
+    padding: 16px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); font-size: .92rem !important; line-height: 1.5 !important; }
+  .ft-contact a > span:last-child, .ft-contact li > div > span:last-child { padding-top: 0 !important; overflow-wrap: anywhere; }
+  .ft-contact .fc-ico { width: 40px; height: 40px; background: var(--brand) !important; border-color: var(--brand) !important; }
+  .ft-contact .fc-ico svg { width: 18px; height: 18px; color: var(--brand-ink) !important; }
+  /* phone: highlighted, horizontal */
+  .ft-contact li:first-child a { flex-direction: row; justify-content: center !important; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 800; font-size: 1.15rem !important; padding: 14px; }
+  .ft-contact li:first-child .fc-ico { background: var(--brand-ink) !important; border-color: var(--brand-ink) !important; }
+  .ft-contact li:first-child .fc-ico svg { color: var(--brand) !important; }
+}
+@media (max-width: 960px) {
+  .hdr-cta { gap: 4px !important; }
+  .hdr-cta .hdr-phone { margin-right: 0 !important; }
+  .hdr-cta .btn { display: none !important; }
+}
