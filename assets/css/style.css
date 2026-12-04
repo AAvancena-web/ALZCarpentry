@@ -2196,3 +2196,11 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .gr-carousel .gr-nav, .gr-carousel .gr-nav:disabled { display: none !important; }
   .gr .gr-more { align-self: center; }
 }
+
+/* ===== Dec 2026 round 9: reviews as a plain grid + text "Load more reviews" ===== */
+.gr-nav { display: none !important; }
+.gr-carousel, .gr-carousel.gr-expanded, .reviews-sec .gr-carousel { padding: 0 !important; margin-top: 0 !important; }
+.gr-carousel .gr-off { display: none !important; }
+.gr-load { background: none; border: 0; padding: 4px 2px; font: 700 1.05rem var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 7px; cursor: pointer; text-transform: none; letter-spacing: 0; box-shadow: none; }
+.gr-load:hover { color: var(--timber); }
+.gr-foot { margin-top: 36px; text-align: center; }

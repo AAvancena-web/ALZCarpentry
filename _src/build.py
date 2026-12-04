@@ -287,12 +287,10 @@ def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our 
   {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
   <div class="ti-widget-slot"></div>
-  <div class="gr-carousel">
-    <button class="gr-nav gr-prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="gr-carousel gr-expanded">
     <div class="gr-grid gr-track" tabindex="0" aria-label="Customer reviews">{review_cards(items + [r for r in REVIEWS if r not in items])}</div>
-    <button class="gr-nav gr-next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div>
+  <div class="sec-foot gr-foot"><button class="gr-load" type="button">Load more reviews</button></div>
 </div></section>"""
 
 
@@ -860,7 +858,7 @@ def page_reviews():
     p = Page("reviews/index.html", 1)
     body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.", reviews=False) + "\n" + trust_bar("to-white") + f"""
 <section class="sec sec-first reviews-all" data-initial="8"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
-<div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div></div></section>
+<div class="sec-foot gr-foot"><button class="gr-load" type="button">Load more reviews</button></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>

@@ -140,6 +140,7 @@
   // Reviews carousel arrows
   document.querySelectorAll('.gr-carousel').forEach(function (c) {
     var track = c.querySelector('.gr-track'), prev = c.querySelector('.gr-prev'), next = c.querySelector('.gr-next');
+    if (!prev || !next) return;
     function step() { var card = track.querySelector('.gr'); return card ? card.getBoundingClientRect().width + 20 : track.clientWidth; }
     function update() {
       prev.disabled = track.scrollLeft < 4;
