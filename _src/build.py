@@ -785,7 +785,6 @@ def page_gallery():
   <div class="gallery">{gallery_items(p, BA_VERTICAL)}</div>
   <h2 class="g-group">Completed projects</h2>
   <div class="gallery">{gallery_items(p, [n for n in sorted(GALLERY) if n not in BA_HORIZONTAL + BA_VERTICAL])}</div>
-  <p class="muted" style="margin-top:28px">Follow new projects on <a href="{S['instagram']}" target="_blank" rel="noopener">Instagram @alz_carpentry</a>.</p>
 </div></section>
 """
     write(p.path, head(p, "Projects | ALZ Carpentry Melbourne",

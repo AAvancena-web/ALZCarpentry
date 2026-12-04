@@ -2355,3 +2355,7 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .hdr-cta .btn { display: none !important; }
 }
 .g-tag { display: none !important; }
+@media (max-width: 760px) {
+  .proj-sec { padding-bottom: 36px !important; }
+  main:has(> section:last-child.proj-sec) + .ig-sec { padding-top: 44px; }
+}
