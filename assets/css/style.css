@@ -2371,3 +2371,5 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   /* blog article meta centred */
   .hero-copy .post-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
 }
+/* Contact page banner (phones): hide the contact cards; details remain in the footer */
+@media (max-width: 760px) { .hero-inner .cinfo { display: none !important; } }
