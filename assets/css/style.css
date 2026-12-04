@@ -2256,3 +2256,16 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .blog-body, .svc-body { text-align: center; display: flex; flex-direction: column; align-items: center; }
   .blog-body .link-arrow, .svc-body .link-arrow { align-self: center; }
 }
+@media (max-width: 760px) {
+  .values-sec .ab-split > div, .ab-why2 .ab-split > div, .why-split .ab-split > div { text-align: center !important; }
+  .val-list > *, .val-list .val-item { text-align: center !important; display: flex; flex-direction: column; align-items: center; }
+}
+@media (max-width: 760px) {
+  /* Who we help: one card per row */
+  .aud-sec .aud-panels, .aud-panels { flex-direction: column; overflow: visible; scroll-snap-type: none; gap: 14px; padding: 0 !important; height: auto; }
+  .aud-panel, .aud-panels:hover .aud-panel, .aud-panels .aud-panel:hover, .aud-sec .aud-panel { flex: none !important; width: 100%; height: 300px; border-radius: 14px !important; }
+  .aud-panel-in { text-align: center; align-items: center; }
+  .aud-panel-desc { max-width: none; }
+  /* Projects page group headings + note */
+  .proj-sec .g-group, .proj-sec .muted { text-align: center; }
+}
