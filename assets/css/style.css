@@ -2305,3 +2305,24 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .hero-inner .cinfo li:first-child small { color: var(--brand-ink) !important; opacity: .75; }
   .hero-inner .cinfo li:first-child a { color: var(--brand-ink) !important; font-size: 1.25rem; font-weight: 800; }
 }
+
+/* ===== Dec 2026 round 10: tighter mobile sizes ===== */
+@media (max-width: 760px) {
+  /* banner badges above the title */
+  .hero-badges { gap: 8px; margin-bottom: 20px; }
+  body .hb { font-size: .8rem; padding: 6px 12px 6px 7px; gap: 7px; }
+  body .hb svg { width: 15px; height: 15px; }
+  body .hb > svg, body .hb .hb-ico { width: 24px; height: 24px; }
+  body .hb-years b { font-size: .85rem !important; padding: 2px 8px; }
+  body .hb-years span { font-size: .8rem !important; }
+  /* "Excellent ★★★★★ | 28 Google reviews" on one line */
+  body .gr-pill { flex-wrap: nowrap !important; white-space: nowrap; gap: 7px; padding: 8px 14px; max-width: 100%; }
+  body .gr-pill svg { width: 18px; height: 18px; flex: none; }
+  body .gr-pill b { font-size: .88rem !important; }
+  body .gr-pill .gr-sum-stars { font-size: .82rem !important; letter-spacing: 0; }
+  body .gr-pill small { font-size: .8rem !important; padding-left: 7px; }
+  /* filter tabs (homepage + Projects page) */
+  body .home-work .filters, body .proj-tabs { gap: 6px !important; }
+  body .home-work .filters button, body .proj-tabs button { font-size: .8rem !important; padding: 8px 12px !important; border-radius: 9px !important; border-width: 1px !important; }
+  .home-work .filters { margin-bottom: 24px !important; }
+}

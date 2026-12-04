@@ -561,7 +561,7 @@ CREDENTIALS = {
 HOME_CARDS = [
     ("Decks & Pergolas", "Transform your outdoors with style", "decks-pergolas", "services/decks-pergolas.jpg"),
     ("Home Extensions", "Expanding your living space with excellence", "home-extensions", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop"),
-    ("Plastering Services", "Perfect finishes, every time", "interior-improvements#plastering", "gallery/project-14.jpg"),
+    ("Plastering Services", "Perfect finishes, every time", "interior-improvements#plastering", "https://images.unsplash.com/photo-1733431772808-82d878e59000?w=1600&q=80&auto=format&fit=crop"),
     ("Bathroom & Laundry Renovations", "Spaces with style and function", "bathroom-laundry-renovations", "services/bathroom-laundry.jpg"),
     ("Timber Restoration Works", "Craftsmanship you can trust in Melbourne", "exterior-carpentry#timber-restoration", "services/timber-restoration.jpg"),
     ("Weatherboards & Fascia Replacements", "Protecting and perfecting your exterior", "exterior-carpentry#weatherboards-fascia", "services/weatherboards-fascia.jpg"),
