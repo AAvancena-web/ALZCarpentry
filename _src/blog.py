@@ -88,7 +88,7 @@ POSTS = [
         "slug": "art-of-fine-carpentry",
         "title": "The Art of Fine Carpentry: Craftsmanship and Techniques",
         "category": "Carpentry",
-        "img": "blog/blog-fine-carpentry.jpg",
+        "img": "https://images.unsplash.com/photo-1631396326838-de37e5f8bcbc?w=1600&q=80&auto=format&fit=crop",
         "excerpt": "What separates good carpentry from great carpentry? A look at the details that make a finished job last, and look right, for years.",
         "service": "carpentry-framing",
         "body": [

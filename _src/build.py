@@ -493,9 +493,9 @@ def faq_section(p, keys, cls="sec home-faq"):
   <div class="reveal"><span class="idx mono">FAQs</span><h2>Common questions</h2>
     <p class="lead">Straight answers to what homeowners ask us most.</p>
     <div class="side-card side-call faq-call"><span class="mono">Still have questions?</span><b>Talk to Ali</b><p>Can't find the answer you need? Give Ali a call for straight advice and a free on-site quote.</p>
-      <a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div>
+      <a class="btn btn-primary btn-block" href="tel:{S['phone_tel']}">{ICON['phone']} {S['phone']}</a></div></div>
+  <div class="faq-right reveal"><div class="faq-list">{faq_details(keys)}</div>
     <a class="btn btn-primary faq-btn" href="{p.u('faqs/')}">View all FAQs {ICON['arrow']}</a></div>
-  <div class="faq-list reveal">{faq_details(keys)}</div>
 </div></section>"""
 
 
@@ -513,8 +513,8 @@ def side_services(p, cur=None):
 
 
 # Full-width banners need large, sharp photos (1400px+). Smaller images are swapped for a sharp one.
-HERO_HI = {"https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1575517112311-c371a9d614a8?w=1600&q=80&auto=format&fit=crop", "home/hero.jpg", "home/kitchen.jpg", "home/section.jpg", "services/building-restructuring.jpg", "services/timber-restoration.jpg"}
-HERO_MAP = {"gallery/project-36.jpg": "services/building-restructuring.jpg", "services/house-renovations.jpg": "home/kitchen.jpg",
+HERO_HI = {"https://images.unsplash.com/photo-1506636366880-b083d2cb2f34?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1511822148790-e7b58ba14c72?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1788399629860-042a6c4a0ff6?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1572534382964-664044795b84?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1575517112311-c371a9d614a8?w=1600&q=80&auto=format&fit=crop", "home/hero.jpg", "home/kitchen.jpg", "home/section.jpg", "services/building-restructuring.jpg", "services/timber-restoration.jpg"}
+HERO_MAP = {"https://images.unsplash.com/photo-1676802037786-3697d60497ae?w=1600&q=80&auto=format&fit=crop": "home/hero.jpg", "gallery/project-36.jpg": "services/building-restructuring.jpg", "services/house-renovations.jpg": "home/kitchen.jpg",
             "services/bathroom-laundry.jpg": "home/section.jpg", "services/decks-pergolas.jpg": "services/timber-restoration.jpg",
             "gallery/project-39.jpg": "home/hero.jpg", "services/timber-flooring.jpg": "home/section.jpg",
             "services/weatherboards-fascia.jpg": "services/timber-restoration.jpg"}
@@ -541,7 +541,7 @@ def form_hero(p, crumbs, h1, lead, img, extra="", default="", form_title="Get a 
       <p class="hero-sub">{lead}</p>
       {extra}
       {btns}
-      {f'<a class="hero-rating" href="{S["google"]}" target="_blank" rel="noopener">{ICON["g"]}<span><span class="stars">★★★★★</span> <b>{S["review_count"]} Google reviews</b></span></a>' if rating else ''}
+      {f'<a class="fq-rating hero-g" href="{S["google"]}" target="_blank" rel="noopener">{ICON["g"]}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S["review_count"]} reviews from local homeowners</small></span></a>' if rating else ''}
     </div>
     <div class="hero-form">{quote_form(p, title=form_title, default=default, tag="h2")}</div>
   </div>
@@ -585,7 +585,7 @@ def page_home():
         <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
         <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
       </div>
-      <a class="hero-rating" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span> <b>{S['review_count']} Google reviews</b></span></a>
+      <a class="fq-rating hero-g" href="{S['google']}" target="_blank" rel="noopener">{ICON['g']}<span><span class="stars">★★★★★</span><b>Excellent on Google</b><small>{S['review_count']} reviews from local homeowners</small></span></a>
     </div>
     <div class="hero-form">{quote_form(p, title="Get a free quote", tag="h2")}</div>
   </div>
@@ -682,12 +682,12 @@ LAUNDRY_IMG = "https://images.unsplash.com/photo-1682888818612-1c18ebecf3ec?w=16
 BATHROOM_IMG = "https://images.unsplash.com/photo-1661107259637-4e1c55462428?w=1600&q=80&auto=format&fit=crop"
 # One photo per body section on service pages (grouped pages use the photo inside each section).
 BAND_IMGS = {
-    "home-extensions": ["services/home-extensions.jpg", "blog/blog-home-extension.jpg", "services/building-restructuring.jpg", "gallery/project-36.jpg"],
-    "house-renovations": ["services/house-renovations.jpg", "gallery/project-40.jpg", "blog/blog-fine-carpentry.jpg", "services/timber-flooring.jpg"],
-    "decks-pergolas": ["services/decks-pergolas.jpg", "gallery/project-33.jpg", "services/pergolas.jpg", "gallery/project-36.jpg"],
+    "home-extensions": ["https://images.unsplash.com/photo-1630597603185-7f5af3bf04c6?w=1600&q=80&auto=format&fit=crop", "blog/blog-home-extension.jpg", "services/building-restructuring.jpg", "https://images.unsplash.com/photo-1771366260867-7e07094579d7?w=1600&q=80&auto=format&fit=crop"],
+    "house-renovations": ["services/house-renovations.jpg", "https://images.unsplash.com/photo-1663131073253-0e19e0eb5c55?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1505798577917-a65157d3320a?w=1600&q=80&auto=format&fit=crop", "services/timber-flooring.jpg"],
+    "decks-pergolas": ["services/decks-pergolas.jpg", "https://images.unsplash.com/photo-1573869908170-64b53a60d8da?w=1600&q=80&auto=format&fit=crop", "services/pergolas.jpg", "https://images.unsplash.com/photo-1613544723371-23b514a78c85?w=1600&q=80&auto=format&fit=crop"],
     "bathroom-laundry-renovations": ["services/bathroom-laundry.jpg", LAUNDRY_IMG, BATHROOM_IMG, "blog/blog-small-bathroom.jpg"],
-    "carpentry-framing": ["services/building-restructuring.jpg", "gallery/project-35.jpg", "gallery/project-39.jpg"],
-    "timber-flooring": ["services/timber-flooring.jpg", "gallery/project-33.jpg", "blog/blog-timber-flooring.jpg", "services/house-renovations.jpg"],
+    "carpentry-framing": ["services/building-restructuring.jpg", "https://images.unsplash.com/photo-1587582423116-ec07293f0395?w=1600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=1600&q=80&auto=format&fit=crop"],
+    "timber-flooring": ["services/timber-flooring.jpg", "https://images.unsplash.com/photo-1761053133165-0f3acdaf1770?w=1600&q=80&auto=format&fit=crop", "blog/blog-timber-flooring.jpg", "services/house-renovations.jpg"],
 }
 # "Recent work" photos per service, chosen so they don't repeat the section photos above them.
 RECENT_OVERRIDE = {"decks-pergolas": [17, 6, 13, 16, 12, 15]}
@@ -867,7 +867,7 @@ def page_reviews():
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>
-  {framed(p.u('assets/img/gallery/project-11.jpg'), "Weatherboard facade before and after", 1, right=True)}
+  {framed("https://images.unsplash.com/photo-1787094673073-2f2c9a413469?w=1600&q=80&auto=format&fit=crop", "Period weatherboard home", 1, right=True)}
 </div></section>
 """
     write(p.path, head(p, "Reviews | ALZ Carpentry Melbourne",
@@ -996,7 +996,7 @@ def page_post(b):
     prose = "".join(blog_block(k, d) for k, d in b["body"])
     others = [x for x in POSTS if x is not b][:3]
     art_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["excerpt"],
-              "image": f"{S['domain']}/assets/img/{b['img']}", "author": {"@type": "Organization", "name": S["name"]},
+              "image": b['img'] if b['img'].startswith('http') else f"{S['domain']}/assets/img/{b['img']}", "author": {"@type": "Organization", "name": S["name"]},
               "publisher": {"@type": "Organization", "name": S["name"]}, "mainEntityOfPage": f"{S['domain']}/blog/{b['slug']}/"}
     crumbs = f'<nav class="crumbs mono" aria-label="Breadcrumb"><a href="{p.u('')}">Home</a> / <a href="{p.u('blog/')}">Blog</a> / <span>{E(b['category'])}</span></nav><span class="post-meta"><span class="blog-cat">{E(b['category'])}</span><span class="mono">{read_mins(b)} min read · By ALZ Carpentry</span></span>'
     body = form_hero(p, crumbs, E(b['title']), E(b['excerpt']), b['img'], default=svc['name'] if not svc.get('group') else '') + "\n" + intro_strip(p) + f"""
