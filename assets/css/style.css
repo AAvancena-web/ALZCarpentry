@@ -2284,3 +2284,4 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .proj-tabs-label { margin-left: 0 !important; }
   body .proj-tabs { justify-content: center; }
 }
+@media (max-width: 760px) { .faq-jump { display: none !important; } }
