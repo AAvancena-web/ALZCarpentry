@@ -2035,3 +2035,17 @@ body .home-work .filters { gap: 10px; }
 .svx-body > h2:first-child { margin-top: 0; }
 .svc-band-long .svc-band-grid { align-items: start; }
 @media (min-width: 961px) { .svc-band-long .svc-band-img { position: sticky; top: 120px; } }
+
+/* ===== Dec 2026 round 5: framed photos (yellow offset outline + badge) on content images ===== */
+.svx-grid.rev > .ab-photo { order: 2; }
+.ab-photo-link { display: block; position: relative; z-index: 1; border-radius: 14px; overflow: hidden; }
+.ab-photo-link img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.ab-photo-link:hover img { transform: scale(1.04); }
+.svc-band-img.ab-photo, .svx-frame { position: relative; top: 0; aspect-ratio: auto; overflow: visible; box-shadow: none; border-radius: 0; }
+.svc-band .ab-photo img, .svx-frame img { aspect-ratio: 4/3.6; }
+.ab-photo-right { margin: 0 28px 28px 0; }
+.post-frame { margin: 0 28px 56px 0; }
+.post-frame img { aspect-ratio: 16/9; }
+@media (min-width: 961px) { .svc-band-long .svc-band-img.ab-photo { position: sticky; top: 120px; } }
+@media (max-width: 960px) { .svx-grid.rev > .ab-photo { order: 0; } }
+@media (max-width: 620px) { .ab-photo { margin: 0 18px 22px 0; } .ab-photo::before { inset: 18px -18px -18px 18px; } .ab-photo figcaption { padding: 12px 16px; bottom: 24px; } .ab-photo figcaption b { font-size: 2rem; } .ab-photo figcaption b svg { width: 30px; height: 30px; } }
