@@ -3,6 +3,19 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hoverable = window.matchMedia('(hover: hover) and (min-width: 961px)').matches;
 
+  // Mobile banners: size the photo to the text area so it isn't blown up behind the quote form
+  function sizeHeroImg() {
+    document.querySelectorAll('.hero.hero-photo').forEach(function (h) {
+      var copy = h.querySelector('.hero-copy');
+      if (!copy) return;
+      if (window.innerWidth <= 760) {
+        var hr = h.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+        h.style.setProperty('--hero-img-h', Math.round(cr.bottom - hr.top + 90) + 'px');
+      } else h.style.removeProperty('--hero-img-h');
+    });
+  }
+  sizeHeroImg(); window.addEventListener('resize', sizeHeroImg); window.addEventListener('load', sizeHeroImg);
+
   // Mobile menu
   var toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('.nav');
   if (toggle && nav) toggle.addEventListener('click', function () {
