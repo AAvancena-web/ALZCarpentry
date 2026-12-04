@@ -771,7 +771,11 @@ def page_services():
 def page_gallery():
     p = Page("projects/index.html", 1)
     btns = '<button class="active" data-filter="all">All</button>' + "".join(f'<button data-filter="{k}">{E(v)}</button>' for k, v in GALLERY_CATS.items())
-    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg") + f"""
+    body = page_hero(p, "Our Projects", "Our projects", "Real jobs by Ali and the team: decks and pergolas, extensions, carports, weatherboards and renovations, including before-and-afters. Tap any photo to enlarge.", img="services/decks-pergolas.jpg",
+                     btns=f"""<div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="tel:{S['phone_tel']}">{ICON['phone']} Call {S['phone']}</a>
+        <a class="btn btn-secondary btn-lg" href="{p.u('services/')}">Our services {ICON['arrow']}</a>
+      </div>""") + f"""
 <section class="sec sec-first proj-sec"><div class="wrap">
   <div class="proj-tabs-wrap"><span class="proj-tabs-label mono">Filter by project type</span>
   <div class="filters proj-tabs" role="toolbar" aria-label="Filter projects">{btns}</div></div>
