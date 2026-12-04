@@ -2061,3 +2061,59 @@ body .home-work .filters { gap: 10px; }
 .hero .hero-g small { font-size: .98rem; color: #c9c4bb; }
 .hero .hero-g:hover b { color: var(--brand); }
 @media (max-width: 620px) { .hero .hero-g { gap: 12px; } .hero .hero-g > svg { width: 44px; height: 44px; padding: 9px; } .hero .hero-g .stars { font-size: .95rem; letter-spacing: 0; } .hero .hero-g b { font-size: 1rem; white-space: nowrap; } .hero .hero-g small { font-size: .88rem; } }
+
+/* ===== Dec 2026 round 7 ===== */
+/* Google reviews: arrows either side of the cards */
+.gr-carousel, .reviews-sec .gr-carousel { padding: 0 72px !important; margin-top: 0 !important; }
+.gr-nav, .gr-prev, .gr-next { top: 50% !important; transform: translateY(-50%) !important; }
+.gr-prev { left: 0 !important; right: auto !important; }
+.gr-next { right: 0 !important; left: auto !important; }
+.gr-nav:hover { transform: translateY(-50%) scale(1.06) !important; }
+@media (max-width: 1100px) { .gr-carousel, .reviews-sec .gr-carousel { padding: 0 60px !important; } }
+@media (max-width: 620px) { .gr-carousel, .reviews-sec .gr-carousel { padding: 0 46px !important; } .gr-nav { width: 38px !important; height: 38px !important; } }
+
+/* Banner topic chips: readable on hover */
+.hero-inner .jump a:hover, .jump a:hover { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+/* Stacked (tablet/mobile) layouts: text first, then the image */
+@media (max-width: 960px) {
+  .svx-grid > .ab-photo, .svx-grid > .svx-img, .split > .ab-photo, .split > figure,
+  .ab-split > .ab-photo, .ab-split-rev > .ab-photo, .svx-grid.rev > .ab-photo { order: 2 !important; }
+  .svx-grid, .split { row-gap: 40px; }
+}
+
+/* Mobile: centre text content (lists, FAQs, forms and cards stay left-aligned) */
+@media (max-width: 760px) {
+  .hero-copy, .page-hero .wrap, .sec-head, .svx-body, .svc-band-body, .split > div, .ab-split > div,
+  .areas-grid > div:first-child, .faq-grid > div:first-child, .final-copy, .ig-head, .how .sec-head,
+  .sec-cta, .sec-foot, .faq-jump, .faq-block-head { text-align: center; }
+  .sec-head { align-items: center !important; }
+  .sec-head .lead, .sec-head h2 { margin-inline: auto; }
+  .hero-badges, .btn-row, .ab-cta, .jump, .hero-inner .jump, .svx-subs, .area-chips, .area-card-head, .crumbs { justify-content: center; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .hero-sub, .lead { margin-inline: auto; }
+  /* lists stay left-aligned but sit centred as a block */
+  .hero-copy .ticks, .svx-body .ticks, .svc-band-body .ticks, .final-copy .ticks, .split .ticks { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  .svc-band-body .defs, .svc-band-body .numbered, .ab-why-list, .ab-stats, .contact-rows, .faq-list, .area-card, .final-copy .fq-contact { text-align: left; }
+  .svc-band-body h3 { text-align: center; }
+  .ab-why-item { text-align: left; }
+  .svx-tag { margin-inline: auto; }
+  .svc-text-head::after { margin-inline: auto; }
+  .faq-block-head { justify-content: center; flex-wrap: wrap; }
+  .faq-right .faq-btn, .faq-grid .faq-call { margin-inline: auto; }
+  .faq-right { text-align: center; }
+  .faq-right .faq-list { text-align: left; }
+  .final-copy .fq-rating, .hero-g { text-align: left; }
+  .ab-signature, .ab-owner { text-align: center; }
+  blockquote.pull { text-align: center; }
+}
+@media (max-width: 760px) {
+  .faq-grid > .reveal:first-child { align-items: center !important; }
+  .final .final-copy .idx { display: flex; justify-content: center; }
+  .final .final-copy h2::after { margin-inline: auto; }
+  .final .final-copy .ticks { width: fit-content; max-width: 100%; margin: 24px auto 0; }
+  .final .final-copy .fq-rating { margin-inline: auto; }
+  .final-copy { display: flex; flex-direction: column; align-items: center; }
+  .final-copy > * { max-width: 100%; }
+  .final-copy .fq-contact, .final-copy .contact-rows { width: 100%; }
+}
