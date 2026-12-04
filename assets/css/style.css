@@ -2269,3 +2269,7 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   /* Projects page group headings + note */
   .proj-sec .g-group, .proj-sec .muted { text-align: center; }
 }
+/* Breadcrumbs on banners: inactive links white, current page stays yellow */
+.hero .crumbs, .page-hero .crumbs, .hero .crumbs a, .page-hero .crumbs a { color: #fff !important; }
+.hero .crumbs a:hover, .page-hero .crumbs a:hover { color: var(--brand) !important; }
+.hero .crumbs span, .page-hero .crumbs span { color: var(--brand) !important; }
