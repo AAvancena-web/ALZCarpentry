@@ -2273,3 +2273,9 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
 .hero .crumbs, .page-hero .crumbs, .hero .crumbs a, .page-hero .crumbs a { color: #fff !important; }
 .hero .crumbs a:hover, .page-hero .crumbs a:hover { color: var(--brand) !important; }
 .hero .crumbs span, .page-hero .crumbs span { color: var(--brand) !important; }
+@media (max-width: 760px) {
+  .svc-band-body .defs, .svc-band-body .numbered, .svc-band-body .defs div, .svc-band-body .numbered li { text-align: center !important; }
+  .svc-band-body .defs div { grid-template-columns: 1fr !important; justify-items: center; }
+  .svc-band-body .numbered li { grid-template-columns: 1fr !important; justify-items: center; gap: 2px; }
+  .svc-band-body .numbered li::before { grid-row: auto !important; padding-top: 0; }
+}
