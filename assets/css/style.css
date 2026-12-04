@@ -2359,3 +2359,15 @@ details p, .faq-block details p { padding-right: 0 !important; max-width: none !
   .proj-sec { padding-bottom: 36px !important; }
   main:has(> section:last-child.proj-sec) + .ig-sec { padding-top: 44px; }
 }
+
+/* ===== Dec 2026 round 12: mobile banner photos ===== */
+@media (max-width: 760px) {
+  /* photo covers only the text area of the banner (height set by script; 720px fallback) and fades into the dark behind the form */
+  .hero.hero-photo { background: #121413; }
+  .hero-photo .hero-bgimg { bottom: auto; height: var(--hero-img-h, 720px); }
+  .hero-photo .hero-bgimg img { animation: none !important; transform: none !important; object-position: center 35%; }
+  .hero-photo .hero-bgimg::after { background: linear-gradient(180deg, rgba(18,20,19,.62) 0%, rgba(18,20,19,.55) 45%, rgba(18,20,19,.82) 80%, #121413 100%) !important; }
+  .page-hero.hero-photo .hero-bgimg { height: 100%; }
+  /* blog article meta centred */
+  .hero-copy .post-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+}
