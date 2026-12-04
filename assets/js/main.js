@@ -88,7 +88,7 @@
         k = k >= n - 1 ? 0 : k + 1;
         if (k === 0) { setStep(-1); setTimeout(function () { setStep(0); }, 450); } else setStep(k);
       }
-      hsteps.forEach(function (s, i) {
+      if (window.innerWidth > 760) hsteps.forEach(function (s, i) {
         s.addEventListener('mouseenter', function () { hovering = true; k = i; setStep(i); });
         s.addEventListener('mouseleave', function () { hovering = false; });
       });
@@ -140,6 +140,7 @@
   // Reviews carousel arrows
   document.querySelectorAll('.gr-carousel').forEach(function (c) {
     var track = c.querySelector('.gr-track'), prev = c.querySelector('.gr-prev'), next = c.querySelector('.gr-next');
+    if (!prev || !next) return;
     function step() { var card = track.querySelector('.gr'); return card ? card.getBoundingClientRect().width + 20 : track.clientWidth; }
     function update() {
       prev.disabled = track.scrollLeft < 4;

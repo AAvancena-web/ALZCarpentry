@@ -260,7 +260,9 @@ def trust_bar(next_cls=""):
         (TB_ICONS["warranty"], "Warranty", "On all workmanship"),
     ]
     cells = "".join(f'<li class="tt reveal"><span class="tt-ico">{ic}</span><span class="tt-txt"><b>{a}</b><small>{b}</small></span></li>' for ic, a, b in items)
-    return f'<section class="trustbar trust-tiles {next_cls}"><div class="wrap"><ul class="tt-row">{cells}</ul></div></section>'
+    # duplicate set (hidden on desktop) lets the strip loop seamlessly as a ticker on phones
+    dups = "".join(f'<li class="tt tt-dup" aria-hidden="true"><span class="tt-ico">{ic}</span><span class="tt-txt"><b>{a}</b><small>{b}</small></span></li>' for ic, a, b in items)
+    return f'<section class="trustbar trust-tiles {next_cls}"><div class="wrap"><div class="tt-viewport"><ul class="tt-row">{cells}{dups}</ul></div></div></section>'
 
 
 GCOLORS = ["#1a73e8", "#e8710a", "#188038", "#d93025", "#9334e6", "#12b5cb", "#c5221f", "#b06000", "#5f6368"]
@@ -287,12 +289,10 @@ def reviews_section(p, num="", items=None, cls="sec sec-white", title="What our 
   {sec_head(num, "Google reviews", title, "", extra=summary)}
   <!-- Trustindex Google reviews widget: paste the embed <script> from your Trustindex dashboard here for the live feed. -->
   <div class="ti-widget-slot"></div>
-  <div class="gr-carousel">
-    <button class="gr-nav gr-prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="gr-carousel gr-expanded">
     <div class="gr-grid gr-track" tabindex="0" aria-label="Customer reviews">{review_cards(items + [r for r in REVIEWS if r not in items])}</div>
-    <button class="gr-nav gr-next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div>
+  <div class="sec-foot gr-foot"><button class="gr-load" type="button">Load more reviews</button></div>
 </div></section>"""
 
 
@@ -358,7 +358,7 @@ def contact_rows():
         ("phone", "Call Ali", f'<a href="tel:{S["phone_tel"]}">{S["phone"]}</a>'),
         ("mail", "Email", f'<a href="mailto:{S["email"]}">{S["email"]}</a>'),
         ("pin", "Address", f'{S["street"]}, {S["suburb"]} {S["state"]} {S["postcode"]}'),
-        ("clock", "Hours", "Mon–Fri 7am–5pm · Sat 9am–5pm · Sun by appointment"),
+        ("clock", "Hours", "Mon–Fri 7am–5pm<br>Sat 9am–5pm<br>Sun by appointment"),
     ]
     return '<ul class="cinfo">' + "".join(f'<li><span class="ci-ico">{ICON[i]}</span><span class="ci-txt"><small>{l}</small><span>{v}</span></span></li>' for i, l, v in rows) + "</ul>"
 
@@ -860,7 +860,7 @@ def page_reviews():
     p = Page("reviews/index.html", 1)
     body = page_hero(p, "Reviews", "What our clients say", f"{S['review_count']} Google reviews from local clients. Clients mention Ali's attention to detail, tidy work sites, quick quotes and fair pricing.", reviews=False) + "\n" + trust_bar("to-white") + f"""
 <section class="sec sec-first reviews-all" data-initial="8"><div class="wrap"><div class="gr-grid">{review_cards(REVIEWS)}</div>
-<div class="sec-foot gr-foot"><button class="btn btn-primary gr-load" type="button">Read more reviews {ICON['arrow']}</button></div></div></section>
+<div class="sec-foot gr-foot"><button class="gr-load" type="button">Load more reviews</button></div></div></section>
 <section class="sec sec-beige"><div class="wrap split">
   <div class="reveal"><span class="idx mono">Client story</span><h2>Weatherboards &amp; windows replaced</h2>
   <blockquote class="pull">“{E(TESTIMONIAL[1])}”</blockquote><p><b>{TESTIMONIAL[0]}</b></p></div>
